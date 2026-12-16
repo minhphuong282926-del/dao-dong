@@ -613,6 +613,10 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
 @media (prefers-reduced-motion:reduce){.drawer,#spot{transition:none}}
 /* màn hình cảm ứng: nút bấm tối thiểu 44 px */
 @media (pointer:coarse){.seg button,.views button{min-height:44px}.pchip,.gchip,.ibtn,#presetSel,.msel{height:44px}.pchip{line-height:42px}.ibtn.sq,#btnTheory,#btnHelp{min-width:44px}.pb{width:44px;height:44px}.pb.main{width:48px;height:48px}.mini,.stTop .mini{width:44px;height:44px}.stp{width:44px;height:44px}.pp-r{grid-template-columns:44px minmax(0,1fr) 44px}.tg{min-height:44px}.pp-opts button,.tbtn,.pp-lv button{min-height:44px}}
+.seg button[aria-pressed=true],.gtog[aria-expanded=true],.pb.main{background-image:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0) 55%,rgba(0,30,60,.14))}
+.seg button,.gchip,.pb,.ibtn{transition:background-color .18s,border-color .18s,box-shadow .18s,color .18s}
+body:not(.proj) .seg button[aria-pressed=true]{box-shadow:0 0 16px rgba(56,214,255,.28)}
+body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px rgba(0,0,0,.35)}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
@@ -1221,7 +1225,7 @@ const motorP = mkMotor(); motorP.scale.setScalar(.62); G_pd.add(motorP);
 const shelfP = new THREE.Mesh(new THREE.BoxGeometry(1.75, .06, .62), M.dark); shelfP.position.set(-1.25, -.49, 0); motorP.add(shelfP); shelfP.scale.set(1.45, 1.6, 1.6);
 const armP = new THREE.Mesh(new THREE.BoxGeometry(.1, .1, 1), M.metal); G_pd.add(armP);
 const springP = mkSpring(9, .07, .014, 260, 6, M.spring); G_pd.add(springP);
-const swArea = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffd84a, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); swArea.position.set(PIV.x, PIV.y, -.05); G_pd.add(swArea); let swKey = '';   // vùng dao động tô vàng nhạt
+const swArea = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffe05c, vertexColors: true, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); swArea.position.set(PIV.x, PIV.y, -.05); G_pd.add(swArea); let swKey = '';   // vùng dao động tô vàng nhạt
 const bobGlow = glow(0x4f8cff, 1, .18); bob.add(bobGlow);
 const hitBob = new THREE.Mesh(new THREE.SphereGeometry(.45, 14, 10), M.hit); bob.add(hitBob);
 const vertL = mkLine([PIV.clone(), V3(0, -.98, 0)], lineMat(0x9fdcff, .45, true)); G_pd.add(vertL);
@@ -1336,8 +1340,8 @@ function updateScene() {
     fLblP.position.set(bx + tdir.x * sf * lf + nx * .46, by + tdir.y * sf * lf + ny * .46, 0); fLblP.userData.want = fArrP.visible && lf > .22;
     // tắt dần: hai vạch biên độ góc và cung quỹ đạo co lại theo đường bao
     const env = envAmp(); envMark(env);
-    swArea.visible = S.show.labels; M.string.color.set(S.proj ? 0x2a3c55 : 0xdfeaf8); swArea.material.opacity = S.proj ? .5 : .28;
-    { const am = swAmp(), k = Lw.toFixed(3) + '|' + am.toFixed(3); if (k !== swKey) { swKey = k; swArea.geometry.dispose(); swArea.geometry = new THREE.CircleGeometry(Lw, 48, -Math.PI / 2 - am, 2 * am); } }
+    swArea.visible = S.show.labels; M.string.color.set(S.proj ? 0x2a3c55 : 0xdfeaf8); swArea.material.opacity = S.proj ? .62 : .58; swArea.material.color.set(S.proj ? 0xffcd32 : 0xffe05c);
+    { const am = swAmp(), k = Lw.toFixed(3) + '|' + am.toFixed(3); if (k !== swKey) { swKey = k; swArea.geometry.dispose(); swArea.geometry = new THREE.CircleGeometry(Lw, 48, -Math.PI / 2 - am, 2 * am); { const n = swArea.geometry.attributes.position.count, c = new Float32Array(n * 4).fill(1); c[3] = 0; swArea.geometry.setAttribute('color', new THREE.BufferAttribute(c, 4)); } } }
     if (env != null && S.show.labels) { const am = Math.min(Math.PI / 2, env), r = Lw + .25; setLine(ampL1, [PIV.clone(), V3(PIV.x + r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(ampL2, [PIV.clone(), V3(PIV.x - r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(pathArc, arcPts(PIV.x, PIV.y, Lw, -am, am, 64, 0, true)); }
     const ra = Math.min(.75, Lw * .45);
     setLine(angArc, arcPts(PIV.x, PIV.y, ra, 0, th, 32, 0, true));
@@ -1479,7 +1483,9 @@ function setDim(v, keep) {
 function arrow2(x1, y1, x2, y2, col, lw = 2.6) {
   const g = g2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 3) return;
   const ux = dx / L, uy = dy / L, h = Math.min(Math.max(10, lw * 2.7), L * .5);
-  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round';
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  if (lw > 2.4) { g.strokeStyle = S.proj ? 'rgba(255,255,255,.75)' : 'rgba(3,8,16,.6)'; g.lineWidth = lw + 2.4; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * h * .7, y2 - uy * h * .7); g.stroke(); g.lineWidth = 2.6; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); g.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); g.closePath(); g.stroke(); }
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
   g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * h * .7, y2 - uy * h * .7); g.stroke();
   g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); g.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); g.closePath(); g.fill();
 }
@@ -1591,6 +1597,7 @@ function draw2D() {
   const bg = g.createLinearGradient(0, 0, 0, H);
   if (S.proj) { bg.addColorStop(0, '#f6f9fc'); bg.addColorStop(1, '#e2eaf3'); } else { bg.addColorStop(0, '#0a1628'); bg.addColorStop(1, '#03070f'); }
   g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  { const q = g.createRadialGradient(W * .5, H * .38, 0, W * .5, H * .38, Math.max(W, H) * .62); q.addColorStop(0, S.proj ? 'rgba(255,255,255,.9)' : 'rgba(52,120,190,.2)'); q.addColorStop(1, S.proj ? 'rgba(255,255,255,0)' : 'rgba(52,120,190,0)'); g.fillStyle = q; g.fillRect(0, 0, W, H); }
   g.strokeStyle = S.proj ? 'rgba(20,40,70,.06)' : 'rgba(120,210,255,.045)'; g.lineWidth = 1;
   for (let x = 12; x < W; x += 24) { g.beginPath(); g.moveTo(x + .5, 0); g.lineTo(x + .5, H); g.stroke(); }
   for (let y = 12; y < H; y += 24) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
@@ -1700,8 +1707,12 @@ function draw2DSpring() {
 }
 /* ---- Khảo sát dao động điều hoà: viên bi trên trục Ox và đường tròn lượng giác, không vẽ lò xo ---- */
 function ball2(x, y, rr) {
-  const g = g2, gr = g.createRadialGradient(x - rr * .35, y - rr * .4, rr * .08, x, y, rr); gr.addColorStop(0, '#a9c8ff'); gr.addColorStop(.28, '#3f76e8'); gr.addColorStop(.7, '#1741b0'); gr.addColorStop(1, '#0b2470');
-  g.fillStyle = gr; g.strokeStyle = S.proj ? '#08194f' : '#8fb4ff'; g.lineWidth = 1.2; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill(); g.stroke();
+  const g = g2, lt = S.proj, disc = (q, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); };
+  const hl = g.createRadialGradient(x, y, rr * .8, x, y, rr * 1.7); hl.addColorStop(0, lt ? 'rgba(20,50,130,.28)' : 'rgba(60,110,255,.3)'); hl.addColorStop(1, 'rgba(80,140,255,0)'); disc(rr * 1.7, hl);   // quầng sáng
+  const gr = g.createRadialGradient(x - rr * .3, y - rr * .38, rr * .05, x, y, rr); gr.addColorStop(0, '#5c8cf5'); gr.addColorStop(.3, '#2a5cdc'); gr.addColorStop(.7, '#1236a0'); gr.addColorStop(1, '#081a5c'); disc(rr, gr);
+  const rim = g.createRadialGradient(x - rr * .25, y - rr * .3, rr * .82, x, y, rr); rim.addColorStop(0, 'rgba(120,180,255,0)'); rim.addColorStop(1, 'rgba(110,165,255,.28)'); disc(rr, rim);   // ánh hắt ở mép
+  g.strokeStyle = lt ? '#08194f' : '#8fb4ff'; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.stroke();
+  const sp = g.createRadialGradient(x - rr * .36, y - rr * .46, 0, x - rr * .36, y - rr * .46, rr * .34); sp.addColorStop(0, 'rgba(255,255,255,.95)'); sp.addColorStop(.35, 'rgba(255,255,255,.4)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.beginPath(); g.arc(x - rr * .36, y - rr * .46, rr * .34, 0, TAU); g.fill();
 }
 // trục Ox có vạch chia từng cm; P đổi li độ (m) thành điểm trên hình, (nx, ny) là phía đặt vạch và số
 function axis2(P, lim, nx, ny, ex) {
@@ -1712,15 +1723,15 @@ function axis2(P, lim, nx, ny, ex) {
 /* phương đứng: đồ thị x-t ngay bên phải, cùng tỉ lệ và cùng độ cao với vật; vật tới đâu thì nét vẽ tới đó */
 const xtOn = () => isVert() && G2.W >= 520;
 function xtSide(x0, x1, Y, A, bx, by) {
-  const g = g2, span = Math.min(3 * Tref(), graphWin()), t0 = Math.max(0, sim.t - span), X = t => x0 + (t - t0) / span * (x1 - x0), yO = Y(0), st = niceStep(span, Math.max(3, (x1 - x0) / 70)), dg = st < .1 ? 2 : st < 1 ? 1 : 0;
+  const g = g2, span = Math.min(3 * Tref(), graphWin()), t0 = Math.max(0, sim.t - span), X = t => x0 + (t - t0) / span * (x1 - 24 - x0), yO = Y(0), st = niceStep(span, Math.max(3, (x1 - x0) / 70)), dg = st < .1 ? 2 : st < 1 ? 1 : 0;
   if (A) [-1, 1].forEach(q => dash2(x0, Y(q * A), x1, Y(q * A), C.x, 1, [3, 4]));
   const hh = Math.abs(Y(A || S.sp.A) - yO) + 10; g.strokeStyle = C.line2; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x0, yO - hh); g.lineTo(x0, yO + hh); g.stroke();
   arrow2(x0, yO, x1 + 16, yO, C.ink2, 1.6); txt('t (s)', x1 + 18, yO - 10, C.ink2, 'right', 12.5, 500, g);
-  for (let k = Math.ceil(t0 / st - 1e-6); k * st <= t0 + span + 1e-9; k++) { if (!k) continue; const x = X(k * st); if (x < x0 + 4 || x > x1 - 2) continue; g.strokeStyle = C.ink2; g.lineWidth = 1; g.beginPath(); g.moveTo(x, yO - 4); g.lineTo(x, yO + 4); g.stroke(); txt(fx(k * st, dg), x, yO + 18, C.ink3, 'center', 11.5, 500, g); }
+  for (let k = Math.ceil(t0 / st - 1e-6); k * st <= t0 + span + 1e-9; k++) { if (!k) continue; const x = X(k * st); if (x < x0 + 4 || x > x1 - 14) continue; g.strokeStyle = C.ink2; g.lineWidth = 1; g.beginPath(); g.moveTo(x, yO - 4); g.lineTo(x, yO + 4); g.stroke(); txt(fx(k * st, dg), x, yO + 18, C.ink3, 'center', 11.5, 500, g); }
   g.save(); g.beginPath(); g.rect(x0, 0, x1 - x0 + 1, G2.H); g.clip(); g.strokeStyle = C.x; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath();
   let on = false, i = buf.length - 1; while (i > 0 && buf[i].t > t0) i--;
   for (; i < buf.length; i++) { const x = X(buf[i].t), y = Y(buf[i].x); if (on) g.lineTo(x, y); else { g.moveTo(x, y); on = true; } }
-  const ex = X(sim.t), ey = Y(sim.y); if (on) g.lineTo(ex, ey); g.stroke(); g.restore();
+  const ex = X(sim.t), ey = Y(sim.y); if (on) { g.lineTo(ex, ey); g.globalAlpha = .16; g.lineWidth = 8; g.stroke(); g.globalAlpha = 1; g.lineWidth = 2.6; g.stroke(); g.lineTo(ex, yO); g.lineTo(X(Math.max(t0, buf.length ? buf[0].t : 0)), yO); g.closePath(); g.globalAlpha = .1; g.fillStyle = C.x; g.fill(); g.globalAlpha = 1; } g.restore();
   dash2(bx, by, ex, ey, C.ink, 1.4, [6, 5]); ball2(ex, ey, 6);
 }
 function draw2DSurvey() {
@@ -1763,8 +1774,11 @@ function draw2DSurvey() {
   if (C0) {   // đường tròn lượng giác: trục gốc của góc song song với Ox nên hình chiếu của M lên Ox đúng là vị trí viên bi
     const [cx, cy] = C0, R = A * s, dir = q => vt ? [cx - R * Math.sin(q), cy - R * Math.cos(q)] : [cx + R * Math.cos(q), cy - R * Math.sin(q)];
     const M = dir(th), e0 = vt ? -Math.PI / 2 : 0, ph = ((th % TAU) + TAU) % TAU, ra = Math.min(34, R * .3);
-    const lt = S.proj, dk = lt ? '#17305f' : '#eaf3ff', an = lt ? '#a0360f' : C.f, fi = g.createRadialGradient(cx - R * .25, cy - R * .3, R * .1, cx, cy, R); fi.addColorStop(0, lt ? 'rgba(255,226,120,.2)' : 'rgba(255,228,110,.6)'); fi.addColorStop(.55, lt ? 'rgba(255,208,70,.26)' : 'rgba(255,204,44,.47)'); fi.addColorStop(1, lt ? 'rgba(245,186,30,.34)' : 'rgba(255,196,24,.38)');
+    const lt = S.proj, dk = lt ? '#17305f' : '#eaf3ff', an = lt ? '#a0360f' : C.f, fi = g.createRadialGradient(cx, cy, 0, cx, cy, R), yl = lt ? '255,205,50,' : '255,224,92,';
+    [[0, lt ? .62 : .6], [.3, lt ? .46 : .43], [.65, lt ? .22 : .2], [1, lt ? .04 : .03]].forEach(q => fi.addColorStop(q[0], 'rgba(' + yl + q[1] + ')'));   // vàng nhạt, sáng ở tâm và tan dần ra viền
+    g.strokeStyle = lt ? 'rgba(18,105,47,.14)' : 'rgba(70,220,125,.13)'; g.lineWidth = 9; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
     g.fillStyle = fi; g.strokeStyle = S.proj ? '#12692f' : '#1f9a4b'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.stroke();
+    g.save(); g.beginPath(); g.arc(cx, cy, R - 2, 0, TAU); g.clip(); { const hx = cx - R * .34, hy = cy - R * .5, hl = g.createRadialGradient(hx, hy, 0, hx, hy, R * .6); hl.addColorStop(0, lt ? 'rgba(255,255,255,.55)' : 'rgba(255,250,220,.16)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.fillRect(cx - R, cy - R, 2 * R, 2 * R); } g.restore();   // vệt bóng như mặt kính
     dash2(vt ? cx : cx - R, vt ? cy + R : cy, vt ? cx : cx + R, vt ? cy - R : cy, C.ink3, 1.2, [4, 4]);
     dash2(vt ? cx - R : cx, vt ? cy : cy - R, vt ? cx + R : cx, vt ? cy : cy + R, C.ink3, 1, [2, 5]);
     if (ph > .02) { g.strokeStyle = an; g.lineWidth = 2.2; g.beginPath(); g.arc(cx, cy, ra, e0, e0 - ph, true); g.stroke(); }
@@ -1812,7 +1826,7 @@ function draw2DVert() {
     const n = Math.floor(XV * 100 + 1e-9); g.strokeStyle = C.ink2; g.lineWidth = 1; for (let c = -n; c <= n; c++) { const q = Y(c / 100); g.beginPath(); g.moveTo(rx, q); g.lineTo(rx + (c % 5 ? 5 : 10), q); g.stroke(); }
     const xl = cx - bw / 2 - 22, xd = xl - (forced ? 54 : 34);
     dash2(xl, yO, rx, yO, C.ink3, 1.2); txt('O', rx + 16, yO + 5, C.ink, 'left', fs + 1, 700, g);
-    if (!forced) { [-1, 1].forEach(q => { const v = Y(q * ampM); if (ampM * s > 14) { dash2(cx - bw / 2 - 6, v, rx, v, C.x, 1.2, [3, 4]); txt(q < 0 ? '−A' : 'A', rx + 16, v + 5, C.x, 'left', fs + 1, 700, g); } }); }
+    if (!forced) { [-1, 1].forEach(q => { const v = Y(q * ampM); if (ampM * s > 14) { dash2(cx - bw / 2 - 6, v, rx, v, C.x, 1.2, [3, 4]); if (ampM * s > 19) txt(q < 0 ? '−A' : 'A', rx + 16, v + 5, C.x, 'left', fs + 1, 700, g); } }); }
     // vị trí lò xo không biến dạng và độ dãn Δℓ₀ ở vị trí cân bằng
     dash2(xd - 8, yN, cx + bw / 2 + 8, yN, C.w, 1.3, [6, 4]); dash2(xd - 8, yO, xl, yO, C.ink3, 1.2);
     if (dl * s > 12) { g.strokeStyle = C.w; g.lineWidth = 1.6; g.beginPath(); g.moveTo(xd, yN); g.lineTo(xd, yO); g.moveTo(xd - 4, yN); g.lineTo(xd + 4, yN); g.moveTo(xd - 4, yO); g.lineTo(xd + 4, yO); g.stroke(); }
@@ -1834,14 +1848,14 @@ function draw2DPend() {
   const g = g2, W = G2.W, H = G2.H, p = S.pd, sh = S.show, forced = S.mode === 'forced';
   const envA = envAmp(), amp = forced ? circRef() : envA != null ? envA : Phys.pAmp(p), ampD = Math.max(25 * D, Math.min(Math.PI / 2, (forced ? circRef() : Phys.pAmp(p)) * 1.1));
   const top = G2.top + 8, bobR = Math.max(11, Math.min(20, W * .04));
-  const Lpx = Math.max(30, Math.min(H - G2.bot - top - bobR - 26, (W / 2 - 26 - bobR) / Math.sin(ampD)));
+  const Lpx = Math.max(30, Math.min(H - G2.bot - top - bobR - (isMobile() ? 26 : 36), (W / 2 - 26 - bobR) / Math.sin(ampD)));
   const px = W / 2, py = top, th = sim.y, bx = px + Lpx * Math.sin(th), by = py + Lpx * Math.cos(th), ink2 = C.ink2;
   // giá treo
   g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(px - 64, py - 8, 128, 8); hatch2(px - 64, py - 15, 128, 7, ink2);
   // phương thẳng đứng, biên độ, cung quỹ đạo
   const aS = swAmp(), sector = () => { g.beginPath(); g.moveTo(px, py); g.arc(px, py, Lpx, Math.PI / 2 - aS, Math.PI / 2 + aS); g.closePath(); };
   if (sh.labels) {
-    const fi = g.createRadialGradient(px, py, 0, px, py, Lpx); fi.addColorStop(0, S.proj ? 'rgba(255,214,80,.12)' : 'rgba(255,222,90,.25)'); fi.addColorStop(1, S.proj ? 'rgba(245,186,30,.36)' : 'rgba(255,204,44,.46)'); g.fillStyle = fi; sector(); g.fill();   // vùng dao động giữa hai biên
+    const fi = g.createRadialGradient(px, py, 0, px, py, Lpx); { const yl = S.proj ? '255,205,50,' : '255,224,92,'; [[0, 0], [.35, S.proj ? .12 : .1], [.75, S.proj ? .34 : .34], [1, S.proj ? .56 : .58]].forEach(q => fi.addColorStop(q[0], 'rgba(' + yl + q[1] + ')')); } g.fillStyle = fi; sector(); g.fill();   // vùng dao động giữa hai biên
     dash2(px, py, px, py + Lpx + bobR + 14, C.ink3); txt('VTCB', px, py + Lpx + bobR + 26, C.ink3, 'center', 11, 600, g);
     const a = aS;
     [-1, 1].forEach(q => dash2(px, py, px + Lpx * Math.sin(q * a), py + Lpx * Math.cos(q * a), C.x, 1, [3, 4]));
@@ -2081,7 +2095,7 @@ function timeAxis(top, bot) {
   txt('t (s)', GW - GR, bot + 15, C.ink2, 'right', 11.5);
   return { t0, w, X };
 }
-function plotSeries(key, X, Y, col, dash, t0) {
+function plotSeries(key, X, Y, col, dash, t0, area) {
   gx.strokeStyle = col; gx.lineWidth = dash ? 1.5 : 2.3; gx.setLineDash(dash ? [5, 4] : []); gx.beginPath(); let st = false;
   let i0 = 0, hi = buf.length; while (i0 < hi) { const m = (i0 + hi) >> 1; if (buf[m].t < t0) i0 = m + 1; else hi = m; }
   if (buf.length - i0 <= 2 * (GW - GL - GR)) {
@@ -2098,7 +2112,9 @@ function plotSeries(key, X, Y, col, dash, t0) {
     gx.lineJoin = 'bevel'; gx.lineWidth = dash ? 1.2 : 1.6;
     cols.forEach(k => { if (!st) { gx.moveTo(k[0], Y(k[3])); st = true; } else gx.lineTo(k[0], Y(k[3])); gx.lineTo(k[0], Y(k[1])); gx.lineTo(k[0], Y(k[2])); gx.lineTo(k[0], Y(k[4])); });
   }
+  if (!dash) { const lw = gx.lineWidth; gx.globalAlpha = .16; gx.lineWidth = lw + 5; gx.lineJoin = 'round'; gx.stroke(); gx.globalAlpha = 1; gx.lineWidth = lw; }
   gx.stroke(); gx.setLineDash([]); gx.lineJoin = 'miter';
+  if (area != null && st) { const q = buf[buf.length - 1]; gx.lineTo(X(q.t), area); gx.lineTo(X(Math.max(t0, buf[0].t)), area); gx.closePath(); gx.globalAlpha = .1; gx.fillStyle = col; gx.fill(); gx.globalAlpha = 1; }
 }
 function sampleAt(t) { let lo = 0, hi = buf.length - 1; if (hi < 0) return null; if (t <= buf[0].t) return buf[0]; if (t >= buf[hi].t) return buf[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (buf[m].t < t) lo = m; else hi = m; } return t - buf[lo].t < buf[hi].t - t ? buf[lo] : buf[hi]; }
 // vạch đọc giá trị: cùng một phân số bề ngang nên cùng thời điểm trên mọi đồ thị theo thời gian
@@ -2152,8 +2168,8 @@ function drawSeries(id) {
     gx.setLineDash([]);
   }
   if (r.dOn) plotSeries(r.d, ax.X, Y, r.dc, true, ax.t0);
-  plotSeries(r.k, ax.X, Y, r.c, false, ax.t0);
-  const q = buf[buf.length - 1]; if (q) { gx.fillStyle = r.c; gx.beginPath(); gx.arc(ax.X(q.t), Y(q[r.k]), 4, 0, TAU); gx.fill(); }
+  plotSeries(r.k, ax.X, Y, r.c, false, ax.t0, yc);
+  const q = buf[buf.length - 1]; if (q) { const x = ax.X(q.t), y = Y(q[r.k]); gx.fillStyle = r.c; gx.globalAlpha = .25; gx.beginPath(); gx.arc(x, y, 9, 0, TAU); gx.fill(); gx.globalAlpha = 1; gx.beginPath(); gx.arc(x, y, 4.6, 0, TAU); gx.fill(); gx.fillStyle = '#fff'; gx.beginPath(); gx.arc(x, y, 1.8, 0, TAU); gx.fill(); }
   gx.restore();
   hoverLine(ax, T, B, [{ k: r.k, n: r.n, u: r.u, c: r.c, Y, f: v => fx(v * r.m, r.dg) }]);
 }
