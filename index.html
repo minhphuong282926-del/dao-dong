@@ -14,8 +14,8 @@
    LAYOUT (theo góp ý của giáo viên): cột mô hình hẹp bên mép trái; hàng nút thông số nằm ngang, bấm nút mới mở
    thanh trượt; phần còn lại dành cho đồ thị, chọn tối đa 4 đồ thị cùng lúc (điện thoại 2); tất cả gói trong một màn hình, không cuộn trang
    COLOUR and TYPE: nền đêm #04070e; x xanh băng, v xanh lục, a cam san hô, W tím nhạt; Be Vietnam Pro */
-:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#ff7a59;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:56vw;--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark}
-body.proj{--bg:#e6edf5;--ink:#0b1626;--ink2:#2f4157;--ink3:#52637a;--card:#fff;--card2:rgba(10,60,120,.04);--glass2:#fff;--line:rgba(20,40,70,.16);--line2:rgba(20,40,70,.34);--acc:#0a6fb8;--x:#0a6fb8;--v:#0e8a48;--a:#c43d1c;--w:#5b3fb3;--g:#7a3fd0;--f:#a86b00;--fc:#c2185b;--ts:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);color-scheme:light}
+:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#4f7cff;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:56vw;--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark}
+body.proj{--bg:#e6edf5;--ink:#0b1626;--ink2:#2f4157;--ink3:#52637a;--card:#fff;--card2:rgba(10,60,120,.04);--glass2:#fff;--line:rgba(20,40,70,.16);--line2:rgba(20,40,70,.34);--acc:#0a6fb8;--x:#00839c;--v:#0e8a48;--a:#1f36d8;--w:#5b3fb3;--g:#7a3fd0;--f:#a86b00;--fc:#c2185b;--ts:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(80% 70% at 15% 0%,rgba(20,80,125,.32),transparent 62%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -212,6 +212,12 @@ body.proj .vignette{display:none}
 body.proj .views,body.proj .stTop .mini{background:rgba(255,255,255,.88)}
 .views button{border:0;background:transparent;color:var(--ink2);padding:3px 9px;border-radius:8px;cursor:pointer;font-size:13px;min-height:30px;white-space:nowrap}
 .views button[aria-pressed=true]{color:var(--acc);background:rgba(56,214,255,.16);font-weight:600}
+.vq{position:relative;display:inline-block;line-height:1}.vq svg{position:absolute;left:50%;top:-.3em;width:.86em;height:.43em;transform:translateX(-46%);overflow:visible}.vq path{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#vLeg{position:absolute;bottom:10px;right:46px;z-index:2;display:grid;gap:5px 18px;padding:8px 12px 6px;border:1px solid var(--line);border-radius:10px;background:rgba(4,10,20,.5);pointer-events:none;white-space:nowrap;font-size:13px;line-height:1}
+body.proj #vLeg{background:rgba(255,255,255,.8)}#vLeg:empty,#vLeg.h{display:none}body.noebar #vLeg,body.ph #vLeg{right:10px}
+#vLeg>span{display:flex;align-items:center;gap:9px;height:20px;color:var(--ink2)}#vLeg b{min-width:20px;padding-top:3px;color:var(--c);font-size:16px;font-weight:700}#vLeg b sub{font-size:.68em;line-height:0}
+#vLeg i{width:38px;height:10px;background:var(--c);clip-path:polygon(0 35%,70% 35%,70% 0,100% 50%,70% 100%,70% 65%,0 65%)}
+#vLeg em{font-style:normal}#vLeg.c em,#vLeg.w em{display:none}#vLeg.c{padding:8px 6px 6px 8px}#vLeg.c i{width:24px}#vLeg.c>span{gap:6px}#vLeg.w{grid-auto-flow:column;padding:3px 12px 1px;bottom:8px}#vLeg.w i{width:30px}
 .stTop .mini{background:rgba(4,10,20,.62);border-color:var(--line);width:34px;height:34px}
 #playbar{position:relative;z-index:4;flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--line)}
 .pb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0;flex:none}
@@ -433,7 +439,7 @@ body.proj .tbtn.p{color:#fff}
  #topbar{flex-wrap:wrap;gap:6px;padding:6px;min-height:0}
  .brand{display:none}.tl{display:none}.ts{display:inline}
  body:not(.ph) #modTabs{flex:none}body:not(.ph) #modTabs button{flex:none;padding:5px 9px}
- #stage .stTop{justify-content:flex-end}
+ #stage .stTop{justify-content:flex-end}body:not(.ph) #vLeg{bottom:62px}body:not(.ph) #vLeg.w{bottom:58px}
  #modTabs{flex:1 1 auto}
  #modTabs button{flex:1;padding:5px 6px;font-size:13.5px;min-height:34px}
  #modeSeg{order:5;flex:1 1 100%}
@@ -643,6 +649,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
   <div id="stage" aria-label="Khung mô phỏng 3D">
     <div class="vignette"></div>
     <div id="eBar" aria-hidden="true"><span class="t">W</span><div class="eb"><i class="wt"></i><i class="wd"></i><b class="w0"></b></div><span class="lt">Wt</span><span class="lv">Wđ</span></div>
+    <div id="vLeg" aria-label="Chú thích các vectơ"></div>
     <div class="stTop">
       <div class="views" id="oriSeg" role="group" aria-label="Phương dao động"><button data-ori="h" aria-pressed="true" data-tip="Dao động theo phương ngang"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Ngang</button><button data-ori="v" aria-pressed="false" data-tip="Dao động theo phương thẳng đứng"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Đứng</button></div>
       <div class="views" id="dimSeg" role="group" aria-label="Kiểu mô hình"><button data-dim="2d" aria-pressed="false" data-tip="Mô hình 2D vẽ phẳng như hình trong SGK, nhẹ máy, vẫn kéo vật được (phím D)">2D</button><button data-dim="3d" aria-pressed="true" data-tip="Mô hình 3D: xoay, phóng to bằng chuột hoặc ngón tay (phím D)">3D</button></div>
@@ -781,7 +788,7 @@ const S = {
   autoStop: 'none',
   sp: { m: 0.4, k: 40, A: 0.05, phi: 0, ic: 'phase', x0: 0.05, v0: 0, b: 0.6, dmp: 'visc', mu: 0.05, F0: 0.2, f: 1.4, phF: 0, dphi: Math.PI / 2, x0f: 0 },
   pd: { L: 1.0, m: 0.2, a0: 8 * D, g: 9.81, b: 0.03, side: 1, ic: 'edge', v0: 0.2, tau0: 0.02, f: 0.45, phF: 0 },
-  show: { vec: true, circle: false, ghost: false, trace: false, labels: true, ebar: true, scirc: true }
+  show: { vec: true, vname: false, circle: false, ghost: false, trace: false, labels: true, ebar: true, scirc: true }
 };
 // Khảo sát dao động điều hoà: chỉ có viên bi, đặt trực tiếp A, φ, T (k suy từ m và T); con lắc lò xo giữ bộ thông số riêng
 const SP = { spring: S.sp, survey: { ...S.sp, m: 0.1, k: 0.1 * Math.PI * Math.PI, A: 0.1 } };
@@ -862,7 +869,8 @@ function forceAcc() {
   const f = S.mode === 'forced' ? p.tau0 / (p.m * p.L) * Math.cos(TAU * p.f * t + p.phF) : 0;
   return { c, f, kind: 'visc' };
 }
-const fcName = k => k === 'fric' ? 'F<sub>ms</sub>' : 'F<sub>c</sub>';
+const vq = (c, sub = '') => `<span class="vq">${c}<svg viewBox="0 0 12 6" aria-hidden="true"><path d="M.6 3h10.2M8 .7 11 3 8 5.3"/></svg></span>${sub ? `<sub>${sub}</sub>` : ''}`;   // chữ có mũi tên vectơ trên đầu
+const fcName = k => vq('F', k === 'fric' ? 'ms' : 'c');
 // biên độ hiện tại của đường bao khi tắt dần (m với lò xo, rad với con lắc); null khi không có đường bao
 function envAmp() {
   if (S.mode !== 'damped') return null;
@@ -1006,7 +1014,7 @@ const PRESETS = {
 const onlyFreeSpring = () => S.topic === 'spring' && S.mode === 'free' && !isVert(), notFlat = () => S.topic === 'pendulum' || (S.topic === 'spring' && !isVert());
 const LAYERS = [
   { id: 'scirc', l: 'Đường tròn', s: 'Đường tròn lượng giác có điểm M chuyển động tròn đều; tắt đi thì viên bi chạy rộng hết khung.', only: isSurvey },
-  { id: 'vec', l: 'Vectơ v, a', s: 'Mũi tên vận tốc và gia tốc gắn trên vật.' },
+  { id: 'vec', l: 'Vectơ v, a', s: 'Mũi tên vận tốc và gia tốc gắn trên vật; bảng chú thích màu nằm ở góc phải dưới.' },
   { id: 'trace', l: 'Bút ghi x(t)', s: 'Vết bút ghi trên băng giấy chạy chính là đồ thị x(t). Xem rõ nhất ở góc nhìn Trên.', only: notFlat },
   { id: 'ghost', l: 'Vật so sánh', s: 'Thêm vật thứ hai màu tím dao động lệch pha Δφ; hiện cả trên vòng tròn lượng giác.', only: onlyFreeSpring },
   { id: 'circle', l: 'Vòng tròn', s: 'Vẽ thêm đường tròn lượng giác ngay trên vật, có đường chiếu xuống vật.', only: onlyFreeSpring },
@@ -1017,8 +1025,8 @@ const LAYERS = [
 
 /* ================= CẢNH 3D ================= */
 const PAL = {
-  dark: { bg: 0x04070e, floor: 0x0a1424, grid: 0x2b86b3, x: 0x38d6ff, v: 0x5dffa8, a: 0xff7a59, g: 0xc38bff, line: 0x9fdcff, f: 0xffd166, fc: 0xff6b9d },
-  proj: { bg: 0xeef3f8, floor: 0xdbe4ee, grid: 0x557799, x: 0x0a6fb8, v: 0x0e8a48, a: 0xc43d1c, g: 0x7a3fd0, line: 0x23415f, f: 0xa86b00, fc: 0xc2185b }
+  dark: { bg: 0x04070e, floor: 0x0a1424, grid: 0x2b86b3, x: 0x38d6ff, v: 0x5dffa8, a: 0x4f7cff, g: 0xc38bff, line: 0x9fdcff, f: 0xffd166, fc: 0xff6b9d },
+  proj: { bg: 0xeef3f8, floor: 0xdbe4ee, grid: 0x557799, x: 0x00839c, v: 0x0e8a48, a: 0x1f36d8, g: 0x7a3fd0, line: 0x23415f, f: 0xa86b00, fc: 0xc2185b }
 };
 const stage = $('#stage');
 let renderer;
@@ -1143,10 +1151,10 @@ const blockGlow = glow(0x38d6ff, 1.7, .32); block.add(blockGlow);
 const hitBlock = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), M.hit); block.add(hitBlock);
 
 const vArr = mkArrow(PAL.dark.v, 1, 23), aArr = mkArrow(PAL.dark.a, 1.9, 21); G_sp.add(vArr, aArr);
-const vLbl = mkLabel('v', 'v', 'vec'), aLbl = mkLabel('a', 'a', 'vec'); G_sp.add(vLbl, aLbl);
+const vLbl = mkLabel(vq('v'), 'v', 'vec'), aLbl = mkLabel(vq('a'), 'a', 'vec'); G_sp.add(vLbl, aLbl);
 // lực cản / ma sát (hồng) và ngoại lực (vàng): mũi tên đặt ngay trên vật, cùng thang với vectơ a
 const fcArr = mkArrow(PAL.dark.fc, 1.05, 22), fArr = mkArrow(PAL.dark.f, 2.8, 20); G_sp.add(fcArr, fArr);
-const fcLbl = mkLabel('F<sub>c</sub>', 'fc', 'vec'), fLbl = mkLabel('F', 'f', 'vec'); G_sp.add(fcLbl, fLbl);
+const fcLbl = mkLabel(fcName('visc'), 'fc', 'vec'), fLbl = mkLabel(vq('F'), 'f', 'vec'); G_sp.add(fcLbl, fLbl);
 /* máy tạo dao động 3D: gốc toạ độ ở đầu thanh đẩy, thanh chạy theo trục x */
 function mkMotor() {
   const G = new THREE.Group(), st = new THREE.MeshStandardMaterial({ color: 0xc3cad2, metalness: .55, roughness: .32, emissive: 0x1c2228, emissiveIntensity: .8 }), dk = new THREE.MeshStandardMaterial({ color: 0x3f6488, metalness: .45, roughness: .4, emissive: 0x0c1a28, emissiveIntensity: .8 }), red = new THREE.MeshStandardMaterial({ color: 0xd4281f, emissive: 0x7a0c08, emissiveIntensity: .6 });
@@ -1218,9 +1226,9 @@ const angArc = mkLine([V3(0, 0, 0), V3(0, -1, 0)], lineMat(0xffffff, .85)); G_pd
 const lAlpha = mkLabel('α', 'x', 'vec'), lEll = mkLabel('ℓ', 'cap', 'ruler'), lVT = mkLabel('VTCB', 'mk', 'ruler');
 G_pd.add(lAlpha, lEll, lVT);
 const vArrP = mkArrow(PAL.dark.v, 1, 23), aArrP = mkArrow(PAL.dark.a, 1.9, 21); G_pd.add(vArrP, aArrP);
-const vLblP = mkLabel('v', 'v', 'vec'), aLblP = mkLabel('aₜ', 'a', 'vec'); G_pd.add(vLblP, aLblP);
+const vLblP = mkLabel(vq('v'), 'v', 'vec'), aLblP = mkLabel(vq('a', 't'), 'a', 'vec'); G_pd.add(vLblP, aLblP);
 const fcArrP = mkArrow(PAL.dark.fc, 1.05, 22), fArrP = mkArrow(PAL.dark.f, 2.8, 20); G_pd.add(fcArrP, fArrP);
-const fcLblP = mkLabel('F<sub>c</sub>', 'fc', 'vec'), fLblP = mkLabel('F', 'f', 'vec'); G_pd.add(fcLblP, fLblP);
+const fcLblP = mkLabel(fcName('visc'), 'fc', 'vec'), fLblP = mkLabel(vq('F'), 'f', 'vec'); G_pd.add(fcLblP, fLblP);
 /* nhãn khi kéo vật */
 const dragLbl = mkLabel('', 'drag', 'hint'); dragLbl.userData.want = false; scene.add(dragLbl);
 
@@ -1354,6 +1362,7 @@ function syncLabels() {
     while (vis && p) { if (!p.visible) vis = false; p = p.parent; }
     const k = l.userData.kind;
     if (k === 'ruler' && !S.show.labels) vis = false;
+    if (k === 'vec' && l !== lAlpha && !S.show.vname) vis = false;
     if (k === 'ghost' && !(S.show.ghost && S.mode === 'free')) vis = false;
     l.visible = vis;
   }
@@ -1469,16 +1478,16 @@ function arrow2(x1, y1, x2, y2, col, lw = 2.6) {
 }
 // mọi vectơ đều có gốc tại trọng tâm (x, y) của vật, cùng nằm trên phương (ux, uy). Các mũi tên có thể chồng lên nhau
 // nên vẽ theo thứ tự F, a, Fc, v với bề dày giảm dần: mũi tên mảnh nằm trên mũi tên dày, lúc nào cũng thấy đủ.
-// o: { v, a, c, f } là độ dài có dấu (px); o.na, o.nc là tên của a và của lực cản; (nx, ny) là phía đặt chữ v
+// o: { v, a, c, f } là độ dài có dấu (px); o.sa, o.nc là chỉ số dưới của a và của lực cản; (nx, ny) là phía đặt chữ v
 function vecs2(x, y, ux, uy, nx, ny, o, fs = 14, K = 1) {
   const put = (l, col, lw, name, sub, off) => {
     if (l == null || Math.abs(l) < 3) return;
     const ex = x + ux * l, ey = y + uy * l; arrow2(x, y, ex, ey, col, lw * K);
-    if (Math.abs(l) < 6) return;
+    if (Math.abs(l) < 6 || !S.show.vname) return;
     if (o.r && Math.abs(l) < o.r) off += Math.sign(off) * Math.max(0, o.r - 5);   // mũi tên còn nằm gọn trong vật: đưa chữ ra ngoài vật
-    const tx = ex + nx * off, ty = ey + ny * off + fs * .35; txt(name, tx, ty, col, 'center', fs, 700, g2); if (sub) txt(sub, tx + fs * .36, ty + 4, col, 'left', fs * .7, 700, g2);
+    const tx = ex + nx * off, ty = ey + ny * off + fs * .35; txt(name, tx, ty, col, 'center', fs, 700, g2); { const w = fs * .42, yy = ty - fs * (name === 'F' ? .92 : .74); g2.strokeStyle = col; g2.lineWidth = Math.max(1.3, fs * .1); g2.lineCap = g2.lineJoin = 'round'; g2.beginPath(); g2.moveTo(tx - w, yy); g2.lineTo(tx + w, yy); g2.moveTo(tx + w - fs * .22, yy - fs * .17); g2.lineTo(tx + w, yy); g2.lineTo(tx + w - fs * .22, yy + fs * .17); g2.stroke(); } if (sub) txt(sub, tx + fs * .36, ty + 4, col, 'left', fs * .7, 700, g2);
   };
-  put(o.f, C.f, 8.5, 'F', '', 34); put(o.a, C.a, 5.6, o.na || 'a', '', o.up ? 15 + 19 * Math.max(0, Math.min(1, (34 - Math.abs((o.a || 0) - (o.v || 0))) / 16)) : -19); put(o.c, C.fc, 3, 'F', o.nc || 'c', 15); put(o.v, C.v, 2.8, 'v', '', 15);
+  put(o.f, C.f, 8.5, 'F', '', 34); put(o.a, C.a, 5.6, 'a', o.sa || '', o.up ? 15 + 19 * Math.max(0, Math.min(1, (34 - Math.abs((o.a || 0) - (o.v || 0))) / 16)) : -19); put(o.c, C.fc, 3, 'F', o.nc || 'c', 15); put(o.v, C.v, 2.8, 'v', '', 15);
   g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6 * K, 0, TAU); g2.fill();   // trọng tâm
 }
 function coil2(x1, x2, y, amp, n, col, lw, dash) {
@@ -1839,7 +1848,7 @@ function draw2DPend() {
     const q = quantities(), [vr, ar] = vref(), mL = Math.min(90, W * .2), tx = Math.cos(th), ty = -Math.sin(th);
     const lv = Math.max(-1.4, Math.min(1.4, q.v / vr)) * mL, la = Math.max(-1.4, Math.min(1.4, q.a / ar)) * mL;
     const fo = forceAcc(); let lc = Math.abs(fo.c) > 1e-9 ? Math.max(-1.4, Math.min(1.4, fo.c / ar)) * mL : null; if (lc != null && Math.abs(lc) < 12) lc = Math.sign(lc) * 12;
-    vecs2(bx, by, tx, ty, -Math.sin(th), -Math.cos(th), { r: bobR, v: lv, a: la, na: 'aₜ', c: lc });
+    vecs2(bx, by, tx, ty, -Math.sin(th), -Math.cos(th), { r: bobR, v: lv, a: la, sa: 't', c: lc });
   }
   // cưỡng bức: mômen ngoại lực quanh điểm treo (mũi tên cong, đậm khi mômen lớn, đổi chiều theo dấu)
   if (forced && p.tau0 > 0) {
@@ -2941,7 +2950,22 @@ let lastStuck = false; setInterval(() => { if (S.module === 'spring' && (sim.ove
 let lastNow = performance.now(), roT = 0;
 /* thanh năng lượng: chiều cao ∝ năng lượng; thang là cơ năng lúc đầu (cưỡng bức: lớn nhất gần đây) */
 const EB = { el: $('#eBar'), wd: $('#eBar .wd'), wt: $('#eBar .wt'), w0: $('#eBar .w0'), sc: 0, t: 0 };
+/* chú thích vectơ ở góc phải dưới: chỉ liệt kê những mũi tên đang có trên hình; khung thấp thì xếp một hàng, khung hẹp thì thu nhỏ, chỉ giữ mũi tên và kí hiệu */
+const VL = { el: $('#vLeg'), key: '' };
+function updVLeg() {
+  const sp = S.module === 'spring', p = sp ? S.sp : S.pd, fric = fricOn(), st = $('#stage'), k = [S.show.vec, sp, S.mode, S.dim, S.topic, S.ori, fric, p.b > 0, p.F0 > 0, p.tau0 > 0, st.clientWidth, st.clientHeight, document.body.className].join();
+  if (k === VL.key) return; VL.key = k;
+  const row = (c, q, n) => `<span style="--c:var(--${c})"><i></i><b>${q}</b><em>${n}</em></span>`, L = [];
+  if (S.show.vec) {
+    L.push(row('v', vq('v'), 'vận tốc'), row('a', sp ? vq('a') : vq('a', 't'), sp ? 'gia tốc' : 'gia tốc tiếp tuyến'));
+    if (!isSurvey() && S.mode !== 'free' && (fric || p.b > 0)) L.push(row('fc', fcName(fric ? 'fric' : 'visc'), fric ? 'lực ma sát' : 'lực cản'));
+    if (S.mode === 'forced' && (sp ? p.F0 > 0 : p.tau0 > 0 && S.dim === '3d')) L.push(row('f', vq('F'), 'lực cưỡng bức'));
+  }
+  const W = st.clientWidth, H = st.clientHeight; VL.el.innerHTML = L.join('');
+  VL.el.className = H < 200 ? 'h' : W < 440 && isVert() ? 'c' : H < 420 && L.length > 2 && sp && !isVert() ? 'w' : '';
+}
 function updEBar(now) {
+  updVLeg();
   document.body.classList.toggle('noebar', !S.show.ebar);
   if (!S.show.ebar) return;
   const q = quantities();
