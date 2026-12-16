@@ -1048,15 +1048,15 @@ function setLine(l, pts) {
 }
 const labels = [];
 function mkLabel(html, cls = '', kind = 'ruler') { const d = document.createElement('div'); d.className = 'l3 ' + cls; d.innerHTML = html; const o = new CSS2DObject(d); o.userData.kind = kind; o.userData.want = true; labels.push(o); return o; }
-function mkArrow(color) {
-  const g = new THREE.Group(); const mat = new THREE.MeshBasicMaterial({ color, toneMapped: false });
+function mkArrow(color, w = 1, ord = 20) {
+  const g = new THREE.Group(); const mat = new THREE.MeshBasicMaterial({ color, toneMapped: false, depthTest: false, depthWrite: false, transparent: true });
   const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.024, .024, 1, 10), mat); shaft.rotation.z = -Math.PI / 2;
   const head = new THREE.Mesh(new THREE.ConeGeometry(.07, .18, 18), mat); head.rotation.z = -Math.PI / 2;
-  g.add(shaft, head); g.userData.mat = mat;
+  shaft.renderOrder = head.renderOrder = ord; g.add(shaft, head); g.userData.mat = mat; const hL = .18 * (1 + (w - 1) * .6);
   g.setVec = (dir, len) => {
     if (len < .04) { g.visible = false; return; } g.visible = true;
-    const hl = Math.min(.18, len * .5), sl = len - hl;
-    shaft.scale.y = Math.max(sl, 1e-3); shaft.position.x = sl / 2; head.scale.set(1, hl / .18, 1); head.position.x = sl + hl / 2;
+    const hl = Math.min(hL, len * .5), sl = len - hl;
+    shaft.scale.set(w, Math.max(sl, 1e-3), w); shaft.position.x = sl / 2; const hw = w * Math.min(1, len / (hL * 1.3)); head.scale.set(hw, hl / .18, hw); head.position.x = sl + hl / 2;
     g.quaternion.setFromUnitVectors(XP, dir);
   };
   return g;
@@ -1138,10 +1138,10 @@ const blockEdge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGe
 const blockGlow = glow(0x38d6ff, 1.7, .32); block.add(blockGlow);
 const hitBlock = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), M.hit); block.add(hitBlock);
 
-const vArr = mkArrow(PAL.dark.v), aArr = mkArrow(PAL.dark.a); G_sp.add(vArr, aArr);
+const vArr = mkArrow(PAL.dark.v, 1, 23), aArr = mkArrow(PAL.dark.a, 1.9, 21); G_sp.add(vArr, aArr);
 const vLbl = mkLabel('v', 'v', 'vec'), aLbl = mkLabel('a', 'a', 'vec'); G_sp.add(vLbl, aLbl);
 // lực cản / ma sát (hồng) và ngoại lực (vàng): mũi tên đặt ngay trên vật, cùng thang với vectơ a
-const fcArr = mkArrow(PAL.dark.fc), fArr = mkArrow(PAL.dark.f); G_sp.add(fcArr, fArr);
+const fcArr = mkArrow(PAL.dark.fc, 1.05, 22), fArr = mkArrow(PAL.dark.f, 2.8, 20); G_sp.add(fcArr, fArr);
 const fcLbl = mkLabel('F<sub>c</sub>', 'fc', 'vec'), fLbl = mkLabel('F', 'f', 'vec'); G_sp.add(fcLbl, fLbl);
 /* vật so sánh */
 const G_gh = new THREE.Group(); G_gh.position.z = -1.7; G_sp.add(G_gh);
@@ -1185,9 +1185,9 @@ const pathArc = mkLine([V3(0, 0, 0), V3(0, -1, 0)], lineMat(0x38d6ff, .35, true,
 const angArc = mkLine([V3(0, 0, 0), V3(0, -1, 0)], lineMat(0xffffff, .85)); G_pd.add(angArc);
 const lAlpha = mkLabel('α', 'x', 'vec'), lEll = mkLabel('ℓ', 'cap', 'ruler'), lVT = mkLabel('VTCB', 'mk', 'ruler');
 G_pd.add(lAlpha, lEll, lVT);
-const vArrP = mkArrow(PAL.dark.v), aArrP = mkArrow(PAL.dark.a); G_pd.add(vArrP, aArrP);
+const vArrP = mkArrow(PAL.dark.v, 1, 23), aArrP = mkArrow(PAL.dark.a, 1.9, 21); G_pd.add(vArrP, aArrP);
 const vLblP = mkLabel('v', 'v', 'vec'), aLblP = mkLabel('aₜ', 'a', 'vec'); G_pd.add(vLblP, aLblP);
-const fcArrP = mkArrow(PAL.dark.fc), fArrP = mkArrow(PAL.dark.f); G_pd.add(fcArrP, fArrP);
+const fcArrP = mkArrow(PAL.dark.fc, 1.05, 22), fArrP = mkArrow(PAL.dark.f, 2.8, 20); G_pd.add(fcArrP, fArrP);
 const fcLblP = mkLabel('F<sub>c</sub>', 'fc', 'vec'), fLblP = mkLabel('F', 'f', 'vec'); G_pd.add(fcLblP, fLblP);
 /* nhãn khi kéo vật */
 const dragLbl = mkLabel('', 'drag', 'hint'); dragLbl.userData.want = false; scene.add(dragLbl);
@@ -1233,18 +1233,18 @@ function updateScene() {
     const p = S.sp, xd = displayX();
     block.position.x = xd; spring.setLength(xd - .3 - SPR_X0);
     const lv = Math.min(AMAX, Math.abs(v) / vr * AMAX * .85), la = Math.min(AMAX, Math.abs(a) / ar * AMAX * .85);
-    vArr.position.set(xd, Y0 + .55, 0); vArr.setVec(v >= 0 ? XP : XN, sv ? lv : 0);
-    aArr.position.set(xd, Y0 + .85, 0); aArr.setVec(a >= 0 ? XP : XN, sv ? la : 0);
-    vLbl.position.set(xd + (v >= 0 ? 1 : -1) * (lv + .16), Y0 + .55, 0); vLbl.userData.want = vArr.visible;
-    aLbl.position.set(xd + (a >= 0 ? 1 : -1) * (la + .16), Y0 + .85, 0); aLbl.userData.want = aArr.visible;
-    // lực cản/ma sát đặt ở chân vật (mặt tiếp xúc), ngoại lực ở giữa vật; mũi tên mọc ra từ mặt bên của vật
+    vArr.position.set(xd, Y0, 0); vArr.setVec(v >= 0 ? XP : XN, sv ? lv : 0);
+    aArr.position.set(xd, Y0, 0); aArr.setVec(a >= 0 ? XP : XN, sv ? la : 0);
+    vLbl.position.set(xd + (v >= 0 ? 1 : -1) * (lv + .05), Y0 + .2, 0); vLbl.userData.want = vArr.visible;
+    aLbl.position.set(xd + (a >= 0 ? 1 : -1) * (la + .05), Y0 - .22, 0); aLbl.userData.want = aArr.visible;
+    // lực cản/ma sát và ngoại lực cũng có gốc tại tâm vật
     const fo = forceAcc(), Lf = q => Math.min(AMAX, Math.abs(q) / ar * AMAX * .85);
     const lc = Lf(fo.c), lf = Lf(fo.f), sc = fo.c >= 0 ? 1 : -1, sf = fo.f >= 0 ? 1 : -1;
-    fcArr.position.set(xd + sc * .3, Y0 - .2, .12); fcArr.setVec(sc > 0 ? XP : XN, sv && Math.abs(fo.c) > 1e-9 ? Math.max(lc, .12) : 0);
-    fArr.position.set(xd + sf * .3, Y0 + .08, .12); fArr.setVec(sf > 0 ? XP : XN, sv && S.mode === 'forced' ? lf : 0);
+    fcArr.position.set(xd, Y0, 0); fcArr.setVec(sc > 0 ? XP : XN, sv && Math.abs(fo.c) > 1e-9 ? Math.max(lc, .12) : 0);
+    fArr.position.set(xd, Y0, 0); fArr.setVec(sf > 0 ? XP : XN, sv && S.mode === 'forced' ? lf : 0);
     fcLbl.element.innerHTML = fcName(fo.kind);
-    fcLbl.position.set(xd + sc * (.3 + Math.max(lc, .12) + .2), Y0 - .2, .12); fcLbl.userData.want = fcArr.visible && lc > .22;
-    fLbl.position.set(xd + sf * (.3 + lf + .16), Y0 + .08, .12); fLbl.userData.want = fArr.visible && lf > .22;
+    fcLbl.position.set(xd + sc * (Math.max(lc, .12) + .08), Y0 + .2, 0); fcLbl.userData.want = fcArr.visible && lc > .22;
+    fLbl.position.set(xd + sf * (lf + .05), Y0 + .46, 0); fLbl.userData.want = fArr.visible && lf > .22;
     // lò xo đổi sắc theo độ biến dạng: dãn (x > 0) ấm dần, nén (x < 0) lạnh dần, tự nhiên ở O
     const st = Math.max(-1, Math.min(1, sim.y / XLIM));
     M.spring.emissive.setRGB(.043 + Math.max(0, st) * .45, .17 - Math.abs(st) * .08, .24 + Math.max(0, -st) * .3);
@@ -1267,22 +1267,20 @@ function updateScene() {
     const bx = PIV.x + Lw * Math.sin(th), by = PIV.y - Lw * Math.cos(th);
     const tdir = V3(Math.cos(th), Math.sin(th), 0);
     const lv = Math.min(AMAX, Math.abs(p.L * v) / vr * AMAX * .85), la = Math.min(AMAX, Math.abs(p.L * a) / ar * AMAX * .85);
-    vArrP.position.set(bx, by, .24); vArrP.setVec(v >= 0 ? tdir : tdir.clone().negate(), sv ? lv : 0);
-    const rx = Math.sin(th) * .3, ry = -Math.cos(th) * .3;
-    aArrP.position.set(bx + rx, by + ry, .24); aArrP.setVec(a >= 0 ? tdir : tdir.clone().negate(), sv ? la : 0);
+    vArrP.position.set(bx, by, 0); vArrP.setVec(v >= 0 ? tdir : tdir.clone().negate(), sv ? lv : 0);
+    const nx = -Math.sin(th), ny = Math.cos(th);   // hướng từ quả nặng về điểm treo: phía đặt chữ
+    aArrP.position.set(bx, by, 0); aArrP.setVec(a >= 0 ? tdir : tdir.clone().negate(), sv ? la : 0);
     const sgv = v >= 0 ? 1 : -1, sga = a >= 0 ? 1 : -1;
-    vLblP.position.set(bx + tdir.x * sgv * (lv + .18), by + tdir.y * sgv * (lv + .18) + .14, .24); vLblP.userData.want = vArrP.visible;
-    aLblP.position.set(bx + rx + tdir.x * sga * (la + .18), by + ry + tdir.y * sga * (la + .18) - .1, .24); aLblP.userData.want = aArrP.visible;
-    // lực cản và ngoại lực theo phương tiếp tuyến, đặt phía trong quả nặng (về phía điểm treo)
+    vLblP.position.set(bx + tdir.x * sgv * lv + nx * .2, by + tdir.y * sgv * lv + ny * .2, 0); vLblP.userData.want = vArrP.visible;
+    aLblP.position.set(bx + tdir.x * sga * la - nx * .24, by + tdir.y * sga * la - ny * .24, 0); aLblP.userData.want = aArrP.visible;
+    // lực cản và ngoại lực theo phương tiếp tuyến, gốc cũng tại tâm quả nặng
     const fo = forceAcc(), Lf = q => Math.min(AMAX, Math.abs(q) / ar * AMAX * .85);
     const lc = Lf(fo.c), lf = Lf(fo.f), sc = fo.c >= 0 ? 1 : -1, sf = fo.f >= 0 ? 1 : -1;
-    const ix = -Math.sin(th), iy = Math.cos(th);   // hướng từ quả nặng về điểm treo
-    const cx0 = bx + ix * .32, cy0 = by + iy * .32, fx0 = bx + ix * .6, fy0 = by + iy * .6;
-    fcArrP.position.set(cx0, cy0, .24); fcArrP.setVec(sc > 0 ? tdir : tdir.clone().negate(), sv && Math.abs(fo.c) > 1e-9 ? Math.max(lc, .1) : 0);
-    fArrP.position.set(fx0, fy0, .24); fArrP.setVec(sf > 0 ? tdir : tdir.clone().negate(), sv && S.mode === 'forced' ? lf : 0);
+    fcArrP.position.set(bx, by, 0); fcArrP.setVec(sc > 0 ? tdir : tdir.clone().negate(), sv && Math.abs(fo.c) > 1e-9 ? Math.max(lc, .1) : 0);
+    fArrP.position.set(bx, by, 0); fArrP.setVec(sf > 0 ? tdir : tdir.clone().negate(), sv && S.mode === 'forced' ? lf : 0);
     const lcv = Math.max(lc, .1);
-    fcLblP.position.set(cx0 + tdir.x * sc * (lcv + .2), cy0 + tdir.y * sc * (lcv + .2), .24); fcLblP.userData.want = fcArrP.visible && lc > .22;
-    fLblP.position.set(fx0 + tdir.x * sf * (lf + .18), fy0 + tdir.y * sf * (lf + .18), .24); fLblP.userData.want = fArrP.visible && lf > .22;
+    fcLblP.position.set(bx + tdir.x * sc * lcv + nx * .2, by + tdir.y * sc * lcv + ny * .2, 0); fcLblP.userData.want = fcArrP.visible && lc > .22;
+    fLblP.position.set(bx + tdir.x * sf * lf + nx * .46, by + tdir.y * sf * lf + ny * .46, 0); fLblP.userData.want = fArrP.visible && lf > .22;
     // tắt dần: hai vạch biên độ góc và cung quỹ đạo co lại theo đường bao
     const env = envAmp(); envMark(env);
     if (env != null && S.show.labels) { const am = Math.min(Math.PI / 2, env), r = Lw + .25; setLine(ampL1, [PIV.clone(), V3(PIV.x + r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(ampL2, [PIV.clone(), V3(PIV.x - r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(pathArc, arcPts(PIV.x, PIV.y, Lw, -am, am, 64, 0, true)); }
@@ -1424,10 +1422,24 @@ function setDim(v, keep) {
 }
 function arrow2(x1, y1, x2, y2, col, lw = 2.6) {
   const g = g2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy); if (L < 3) return;
-  const ux = dx / L, uy = dy / L, h = Math.min(10, L * .5);
+  const ux = dx / L, uy = dy / L, h = Math.min(Math.max(10, lw * 2.7), L * .5);
   g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw; g.lineCap = 'round';
   g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2 - ux * h * .7, y2 - uy * h * .7); g.stroke();
   g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - ux * h - uy * h * .55, y2 - uy * h + ux * h * .55); g.lineTo(x2 - ux * h + uy * h * .55, y2 - uy * h - ux * h * .55); g.closePath(); g.fill();
+}
+// mọi vectơ đều có gốc tại trọng tâm (x, y) của vật, cùng nằm trên phương (ux, uy). Các mũi tên có thể chồng lên nhau
+// nên vẽ theo thứ tự F, a, Fc, v với bề dày giảm dần: mũi tên mảnh nằm trên mũi tên dày, lúc nào cũng thấy đủ.
+// o: { v, a, c, f } là độ dài có dấu (px); o.na, o.nc là tên của a và của lực cản; (nx, ny) là phía đặt chữ v
+function vecs2(x, y, ux, uy, nx, ny, o, fs = 14) {
+  const put = (l, col, lw, name, sub, off) => {
+    if (l == null || Math.abs(l) < 3) return;
+    const ex = x + ux * l, ey = y + uy * l; arrow2(x, y, ex, ey, col, lw);
+    if (Math.abs(l) < 6) return;
+    if (o.r && Math.abs(l) < o.r) off += Math.sign(off) * Math.max(0, o.r - 5);   // mũi tên còn nằm gọn trong vật: đưa chữ ra ngoài vật
+    const tx = ex + nx * off, ty = ey + ny * off + fs * .35; txt(name, tx, ty, col, 'center', fs, 700, g2); if (sub) txt(sub, tx + fs * .36, ty + 4, col, 'left', fs * .7, 700, g2);
+  };
+  put(o.f, C.f, 8.5, 'F', '', 34); put(o.a, C.a, 5.6, o.na || 'a', '', o.up ? 15 + 19 * Math.max(0, Math.min(1, (34 - Math.abs((o.a || 0) - (o.v || 0))) / 16)) : -19); put(o.c, C.fc, 3, 'F', o.nc || 'c', 15); put(o.v, C.v, 2.8, 'v', '', 15);
+  g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6, 0, TAU); g2.fill();   // trọng tâm
 }
 function coil2(x1, x2, y, amp, n, col, lw, dash) {
   const g = g2, L = x2 - x1, lead = Math.min(10, Math.max(3, L * .1)), m = n * 2;
@@ -1466,7 +1478,7 @@ function draw2DSpring() {
   const top = G2.top, bottom = H - G2.bot, avail = bottom - top, trackH = bh + 6, rulerH = sh.labels ? 38 : 14;
   let used = trackH + rulerH;
   const ghost0 = ghostOn;
-  const vecH = sh.vec && used + (forced ? 58 : 42) <= avail ? (forced ? 58 : 42) : 10; used += vecH;
+  const vecH = 22; used += vecH;
   const ghostH = ghost0 && used + bh * .8 + 16 <= avail ? bh * .8 + 16 : 0, ghost = ghostH > 0; used += ghostH;
   let circH = sh.circle && fr ? 2 * ampM * s + 26 : 0; if (used + circH > avail) circH = 0; used += circH;
   let stripH = sh.trace ? avail - used : 0; if (stripH < 46) stripH = 0;
@@ -1493,7 +1505,7 @@ function draw2DSpring() {
   if (sh.labels) txt('k', (wallX + bx - bw / 2) / 2, yF - bh / 2 - bh * .26 - 6, ink2, 'center', 13, 600, g);
   g.fillStyle = S.proj ? 'rgba(10,111,184,.16)' : 'rgba(56,214,255,.2)'; g.strokeStyle = C.x; g.lineWidth = 2;
   g.beginPath(); g.roundRect(bx - bw / 2, yF - bh, bw, bh, 5); g.fill(); g.stroke();
-  txt('m', bx, yF - bh / 2 + 5, C.ink, 'center', 14, 700, g);
+  txt('m', bx - bw / 2 + 5, yF - 6, C.ink, 'left', 13, 700, g);
   G2.hit = { x: bx - bw / 2, y: yF - bh, w: bw, h: bh }; G2.obj = { x: bx, y: yF - bh / 2, r: bh / 2 }; G2.s = s; G2.cx = cx;
   // vật so sánh lệch pha Δφ
   if (ghost) {
@@ -1505,21 +1517,9 @@ function draw2DSpring() {
   }
   // vectơ v, a (và F khi cưỡng bức), dài tỉ lệ với độ lớn
   if (sh.vec) {
-    const q = quantities(), [vr, ar] = vref(), mL = Math.min(110, W * .24), yv = yF - bh - 12, ya = yv - 16;
-    const lv = Math.max(-1.4, Math.min(1.4, q.v / vr)) * mL, la = Math.max(-1.4, Math.min(1.4, q.a / ar)) * mL;
-    arrow2(bx, yv, bx + lv, yv, C.v); if (Math.abs(lv) > 4) txt('v', bx + lv + (lv > 0 ? 8 : -8), yv + 4, C.v, lv > 0 ? 'left' : 'right', 13, 700, g);
-    arrow2(bx, ya, bx + la, ya, C.a); if (Math.abs(la) > 4) txt('a', bx + la + (la > 0 ? 8 : -8), ya + 4, C.a, la > 0 ? 'left' : 'right', 13, 700, g);
-    // lực cản/ma sát (ở mặt sàn) và ngoại lực: cùng thang với a, tức là độ dài ∝ F/m
-    const fo = forceAcc(), cl = v => Math.max(-1.4, Math.min(1.4, v / ar)) * mL;
-    if (Math.abs(fo.c) > 1e-9) {
-      let lc = cl(fo.c); if (Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
-      const x0 = bx + Math.sign(lc) * bw / 2, ym = yF - 6;
-      arrow2(x0, ym, x0 + lc, ym, C.fc, 2.4);
-      const nm = fo.kind === 'fric' ? 'ms' : 'c', tx = x0 + lc + (lc > 0 ? 6 : -6), al = lc > 0 ? 'left' : 'right';
-      if (lc > 0) { txt('F', tx, ym + 4, C.fc, 'left', 13, 700, g); txt(nm, tx + 9, ym + 8, C.fc, 'left', 9.5, 700, g); }
-      else { txt(nm, tx, ym + 8, C.fc, 'right', 9.5, 700, g); txt('F', tx - (nm === 'ms' ? 13 : 7), ym + 4, C.fc, 'right', 13, 700, g); }
-    }
-    if (forced && p.F0 > 0) { const lf = cl(fo.f), x0 = bx + Math.sign(lf) * bw / 2, yf = yF - bh / 2; arrow2(x0, yf, x0 + lf, yf, C.f, 2.6); if (Math.abs(lf) > 4) txt('F', x0 + lf + (lf > 0 ? 8 : -8), yf + 5, C.f, lf > 0 ? 'left' : 'right', 13, 700, g); }
+    const q = quantities(), [vr, ar] = vref(), mL = Math.min(130, W * .24), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL, fo = forceAcc();
+    let lc = Math.abs(fo.c) > 1e-9 ? cl(fo.c / ar) : null; if (lc != null && Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
+    vecs2(bx, yF - bh / 2, 1, 0, 0, -1, { r: bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, nc: fo.kind === 'fric' ? 'ms' : 'c', f: forced && p.F0 > 0 ? cl(fo.f / ar) : null });
   }
   // vòng tròn lượng giác ngay trên vật: hình chiếu của M lên trục x trùng vị trí vật
   if (circH) {
@@ -1527,7 +1527,7 @@ function draw2DSpring() {
     g.strokeStyle = C.x; g.globalAlpha = .55; g.lineWidth = 1.4; g.beginPath(); g.arc(cx, cyC, R, 0, TAU); g.stroke(); g.globalAlpha = 1;
     dash2(cx - R - 10, cyC, cx + R + 10, cyC, C.ink3, 1, [2, 3]);
     g.strokeStyle = C.x; g.lineWidth = 1.8; g.beginPath(); g.moveTo(cx, cyC); g.lineTo(mx, my); g.stroke();
-    dash2(mx, my, bx, yF - bh - (sh.vec ? 40 : 2), C.ink2, 1.1, [4, 3]);
+    dash2(mx, my, bx, yF - bh - 2, C.ink2, 1.1, [4, 3]);
     g.fillStyle = S.proj ? '#0b1626' : '#fff'; g.beginPath(); g.arc(mx, my, 5, 0, TAU); g.fill();
     txt('M', mx + (mx >= cx ? 9 : -9), my + (my <= cyC ? -6 : 14), C.ink, mx >= cx ? 'left' : 'right', 12.5, 700, g);
   }
@@ -1569,7 +1569,7 @@ function draw2DSurvey() {
   const top = !vt && W > 620 ? 26 : G2.top, bot = H - G2.bot, right = W - (sh.ebar && !S.predict ? 44 : 12), gapA = Math.max(36, Math.min(60, (bot - top) * .1)), circ = sh.scirc, th = Phys.w0(p) * sim.t + p.phi, fs = W < 440 ? 12 : 15;
   let P, C0 = null, s;
   if (!vt) {
-    const rowB = R0 + 46, pad = R0 + 26;   // phần dưới trục: vectơ a, số đo trên trục
+    const rowB = R0 + 26, pad = R0 + 26;   // phần dưới trục: vạch chia, nhãn O, A
     s = (right - 12 - 2 * pad) / (2 * lim);
     if (circ) s = Math.min(s, (bot - top - rowB - R0 - gapA - 14) / (2 * lim));
     s = Math.max(s, 120);
@@ -1578,7 +1578,7 @@ function draw2DSurvey() {
     if (circ) C0 = [cx, y0 + 8 + lim * s];
     P = x => [cx + x * s, ya];
   } else {
-    const pad = R0 + 22, gap = W < 440 ? 34 : 70, col = W < 440 ? 70 : 120;   // cột bên phải trục: vectơ và số đo
+    const pad = R0 + 22, gap = W < 440 ? 34 : 70, col = W < 440 ? 50 : 70;   // cột bên phải trục: vạch chia, nhãn O, A
     s = (bot - top - 2 * pad) / (2 * lim);
     if (circ) s = Math.min(s, (right - 12 - gap - col - 24) / (2 * lim));
     s = Math.max(s, 120);
@@ -1612,12 +1612,8 @@ function draw2DSurvey() {
   } else G2.M = null;
   ball2(b[0], b[1], R0);
   if (sh.vec) {
-    const q = quantities(), [vr, ar] = vref(), mL = Math.min(150, Math.max(60, A * s * .7)), lv = q.v / vr * mL, la = q.a / ar * mL, o1 = R0 + 12;
-    const put = (l, off, col, n) => {
-      if (vt) { const x = b[0] + off; arrow2(x, b[1], x, b[1] - l, col, 3.2); if (Math.abs(l) > 8) txt(n, x + 9, b[1] - l + 4, col, 'left', fs + 1, 700, g); }
-      else { const y = b[1] + off; arrow2(b[0], y, b[0] + l, y, col, 3.2); if (Math.abs(l) > 8) txt(n, b[0] + l + Math.sign(l) * 11, y + 5, col, 'center', fs + 1, 700, g); }
-    };
-    if (vt) { put(lv, R0 + 42, C.v, 'v'); put(la, R0 + 68, C.a, 'a'); } else { put(lv, -o1, C.v, 'v'); put(la, R0 + 36, C.a, 'a'); }
+    const q = quantities(), [vr, ar] = vref(), mL = Math.min(150, Math.max(60, A * s * .7)), lv = q.v / vr * mL, la = q.a / ar * mL;
+    vecs2(b[0], b[1], vt ? 0 : 1, vt ? -1 : 0, vt ? -1 : 0, vt ? 0 : -1, { v: lv, a: la, up: true }, fs + 1);
   }
   G2.hit = { x: b[0], y: b[1], r: R0 + 12 }; G2.obj = { x: b[0], y: b[1], r: R0 }; G2.s = s; G2.cx = O[0]; G2.cy = O[1]; G2.sg = -1;
 }
@@ -1646,14 +1642,11 @@ function draw2DVert() {
   // lò xo và vật: tâm vật ở li độ x
   g.save(); g.translate(cx, top); g.rotate(Math.PI / 2); coil2(0, Math.max(10, y - bh / 2 - top), 0, bw * .26, 13, S.proj ? '#4a5d75' : '#b8c8dc', 2); g.restore();
   if (sh.labels) txt('k', cx + bw * .26 + 10, top + Math.max(14, (y - bh / 2 - top) * .3), C.ink2, 'left', fs, 600, g);
-  g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx, y + 5, C.ink, 'center', fs + 1, 700, g);
+  g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx - bw / 2 + 5, y + bh / 2 - 6, C.ink, 'left', fs, 700, g);
   if (sh.vec) {
     const q = quantities(), [vr, ar] = vref(), mL = Math.min(110, H * .2), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL;
-    const put = (l, x, col, n, side) => { arrow2(x, y, x, y + l, col, 3); if (Math.abs(l) > 8) txt(n, x + side * 8, y + l + 4, col, side > 0 ? 'left' : 'right', fs + 1, 700, g); };
-    put(cl(q.v / vr), cx + bw / 2 + 14, C.v, 'v', 1); put(cl(q.a / ar), cx + bw / 2 + (W < 440 ? 32 : 44), C.a, 'a', 1);
-    const fo = forceAcc();
-    if (Math.abs(fo.c) > 1e-9) { let l = cl(fo.c / ar); if (Math.abs(l) < 14) l = Math.sign(l) * 14; put(l, cx - bw / 2 - 12, C.fc, 'Fc', -1); }
-    if (forced && p.F0 > 0) put(cl(fo.f / ar), cx - bw / 2 - (W < 440 ? 34 : 44), C.f, 'F', -1);
+    const fo = forceAcc(); let lc = Math.abs(fo.c) > 1e-9 ? cl(fo.c / ar) : null; if (lc != null && Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
+    vecs2(cx, y, 0, 1, 1, 0, { r: bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fs + 1);
   }
   G2.hit = { x: cx - bw / 2, y: y - bh / 2, w: bw, h: bh }; G2.obj = { x: cx, y, r: bh / 2 }; G2.s = s; G2.cx = cx; G2.cy = yO; G2.sg = 1; G2.M = null;
 }
@@ -1690,12 +1683,8 @@ function draw2DPend() {
   if (sh.vec) {
     const q = quantities(), [vr, ar] = vref(), mL = Math.min(90, W * .2), tx = Math.cos(th), ty = -Math.sin(th);
     const lv = Math.max(-1.4, Math.min(1.4, q.v / vr)) * mL, la = Math.max(-1.4, Math.min(1.4, q.a / ar)) * mL;
-    arrow2(bx, by, bx + tx * lv, by + ty * lv, C.v); if (Math.abs(lv) > 4) txt('v', bx + tx * (lv + Math.sign(lv) * 10), by + ty * (lv + Math.sign(lv) * 10) - 6, C.v, 'center', 13, 700, g);
-    const sx = bx + Math.sin(th) * (bobR + 8), sy = by + Math.cos(th) * (bobR + 8);
-    arrow2(sx, sy, sx + tx * la, sy + ty * la, C.a); if (Math.abs(la) > 4) txt('aₜ', sx + tx * (la + Math.sign(la) * 10), sy + ty * (la + Math.sign(la) * 10) + 14, C.a, 'center', 13, 700, g);
-    // lực cản: tiếp tuyến, ngược chiều v, đặt phía trong quả nặng (về phía điểm treo); cùng thang với aₜ
-    const fo = forceAcc();
-    if (Math.abs(fo.c) > 1e-9) { let lc = Math.max(-1.4, Math.min(1.4, fo.c / ar)) * mL; if (Math.abs(lc) < 12) lc = Math.sign(lc) * 12; const ix = bx - Math.sin(th) * (bobR + 10), iy = by - Math.cos(th) * (bobR + 10); arrow2(ix, iy, ix + tx * lc, iy + ty * lc, C.fc, 2.3); const ex = ix + tx * (lc + Math.sign(lc) * 9), ey = iy + ty * (lc + Math.sign(lc) * 9) - 4; txt('F', ex, ey, C.fc, 'center', 13, 700, g); txt('c', ex + 8, ey + 4, C.fc, 'left', 9.5, 700, g); }
+    const fo = forceAcc(); let lc = Math.abs(fo.c) > 1e-9 ? Math.max(-1.4, Math.min(1.4, fo.c / ar)) * mL : null; if (lc != null && Math.abs(lc) < 12) lc = Math.sign(lc) * 12;
+    vecs2(bx, by, tx, ty, -Math.sin(th), -Math.cos(th), { r: bobR, v: lv, a: la, na: 'aₜ', c: lc });
   }
   // cưỡng bức: mômen ngoại lực quanh điểm treo (mũi tên cong, đậm khi mômen lớn, đổi chiều theo dấu)
   if (forced && p.tau0 > 0) {
