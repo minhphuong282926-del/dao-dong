@@ -759,7 +759,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const TAU = Math.PI * 2, D = Math.PI / 180;
 const U = 15;          // đơn vị 3D trên 1 m li độ lò xo (1 cm = 0,15)
-const PU = 1.9;        // đơn vị 3D trên 1 m chiều dài con lắc đơn
+const LW3 = L => 5 * (1 - Math.pow(.2, L));   // chiều dài dây khi vẽ 3D: ℓ = 1 m dài 4, ℓ = 2 m dài 4,8 (ℓ lớn thì dây dài hơn, nhưng không theo đúng tỉ lệ, để dây luôn dễ nhìn)
 const XLIM = 0.15;     // m, giới hạn hiển thị li độ
 const XDRAG = 0.10;    // m, giới hạn khi kéo vật
 const fx = (v, d = 2) => { if (v == null || !isFinite(v)) return '—'; const s = (Math.abs(v) < 0.5 * 10 ** -d ? 0 : v).toFixed(d); return s.replace('-', '−').replace('.', ','); };
@@ -897,7 +897,7 @@ function graphWin() { return Math.min(20, Math.max(1.5, 2.5 * Tref())); }
 function sampleT() { let Tm = Tref(); if (S.mode === 'forced') { const f = S.module === 'spring' ? S.sp.f : S.pd.f; if (f > 0) Tm = Math.min(Tm, 1 / f); } return Tm; }
 function sampleDT() { const w = graphWin(); return Math.max(w / 20000, Math.min(w / 600, sampleT() / 20)); }
 function beltSpeed() { return 1.2 / Tref(); }
-function displayX() { return S.module === 'spring' ? Math.max(-XLIM, Math.min(XLIM, sim.y)) * U : S.pd.L * PU * Math.sin(sim.y); }
+function displayX() { return S.module === 'spring' ? Math.max(-XLIM, Math.min(XLIM, sim.y)) * U : LW3(S.pd.L) * Math.sin(sim.y); }
 function clearHistory() { buf.length = 0; trail.length = 0; lastSampleT = -1; lastTrailT = -1; buf.push(quantities()); trail.push({ t: sim.t, x: displayX() }); }
 // đồng bộ hai cách đặt trạng thái lúc t = 0: (A, φ) ⇄ (x₀, v₀); A = √(x₀² + v₀²/ω²), tan φ = −v₀/(ωx₀)
 function syncIC() {
@@ -1160,8 +1160,6 @@ function mkMotor() {
   const add = (geo, m, x, y, z, p = G) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }, box = (w, h, d) => new RoundedBoxGeometry(w, h, d, 2, .03), cyl = (r, l) => new THREE.CylinderGeometry(r, r, l, 28);
   add(box(2.25, .1, .9), st, -1.2, -.42, 0);                                   // đế
   add(box(.95, .95, .5), st, -1.8, .08, -.12);                                 // hộp máy
-  const mt = add(cyl(.36, .7), dk, -1.8, .12, -.62); mt.rotation.x = Math.PI / 2;   // động cơ
-  for (let i = 0; i < 5; i++) { const q = add(new THREE.TorusGeometry(.37, .02, 8, 36), dk, -1.8, .12, -.42 - i * .12); q.castShadow = false; }
   const disc = new THREE.Group(); disc.position.set(-1.8, 0, .19); G.add(disc);
   add(cyl(.4, .1), st, 0, 0, 0, disc).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(.2, .045, .02), red, .26, 0, .06, disc);
   [1, 2, 3].forEach(i => { add(cyl(.055, .02), dk, .23 * Math.cos(i * Math.PI / 2), .23 * Math.sin(i * Math.PI / 2), .055, disc).rotation.x = Math.PI / 2; });
@@ -1173,7 +1171,6 @@ function mkMotor() {
   // r: bán kính lệch tâm, th: góc quay của đĩa
   G.set = (r, th) => { const u = r * Math.cos(th), px = -1.8 + u, py = r * Math.sin(th); disc.rotation.z = th; pin.position.set(px, py, .28); sl.position.x = -.9 + u; rod.position.x = -.45 + u; tip.position.x = u - .04;
     const dx = -.9 + u - px, dy = -py, L = Math.hypot(dx, dy); con.scale.x = L; con.position.set(px + dx / 2, py + dy / 2, .34); con.rotation.z = Math.atan2(dy, dx); return u; };
-  const l = mkLabel('Máy tạo dao động', 'cap', 'ruler'); l.position.set(-1.5, .95, 0); G.add(l);
   return G;
 }
 const motorS = mkMotor(); motorS.position.set(SPR_X0, Y0, 0); G_sp.add(motorS);
@@ -1202,12 +1199,12 @@ let ringR = -1;
 
 /* ---- con lắc đơn ---- */
 const G_pd = new THREE.Group(); scene.add(G_pd);
-const PIV = V3(0, 3.4, 0);
-const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 4.75, 20), M.metal); post.position.set(-2.8, 1.375, -1); post.castShadow = true; G_pd.add(post);
+const PIV = V3(0, 4.2, 0);
+const post = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, 5.55, 20), M.metal); post.position.set(-2.8, 1.775, -1); post.castShadow = true; G_pd.add(post);
 const base = new THREE.Mesh(new THREE.CylinderGeometry(.55, .6, .08, 40), M.dark); base.position.set(-2.8, -.96, -1); base.receiveShadow = true; G_pd.add(base);
-const armX = new THREE.Mesh(new THREE.BoxGeometry(2.92, .12, .12), M.metal); armX.position.set(-1.4, 3.62, -1); armX.castShadow = true; G_pd.add(armX);
-const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, .12, 1.06), M.metal); arm.position.set(0, 3.62, -.5); arm.castShadow = true; G_pd.add(arm);
-const hanger = new THREE.Mesh(new RoundedBoxGeometry(.24, .16, .24, 2, .03), M.dark); hanger.position.set(0, 3.52, 0); G_pd.add(hanger);
+const armX = new THREE.Mesh(new THREE.BoxGeometry(2.92, .12, .12), M.metal); armX.position.set(-1.4, 4.42, -1); armX.castShadow = true; G_pd.add(armX);
+const arm = new THREE.Mesh(new THREE.BoxGeometry(.12, .12, 1.06), M.metal); arm.position.set(0, 4.42, -.5); arm.castShadow = true; G_pd.add(arm);
+const hanger = new THREE.Mesh(new RoundedBoxGeometry(.24, .16, .24, 2, .03), M.dark); hanger.position.set(0, 4.32, 0); G_pd.add(hanger);
 const axle = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .32, 12), M.metal); axle.rotation.x = Math.PI / 2; axle.position.copy(PIV); G_pd.add(axle);
 const swing = new THREE.Group(); swing.position.copy(PIV); G_pd.add(swing);
 const string = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, 1, 8), M.string); string.castShadow = true; swing.add(string);
@@ -1243,7 +1240,7 @@ function rebuildStatic() {
       setLine(cAxis, [V3(-R - .25, 0, 0), V3(R + .25, 0, 0)]); cTitle.position.set(0, R + .4, 0);
     }
   } else {
-    const p = S.pd, Lw = p.L * PU;
+    const p = S.pd, Lw = LW3(p.L);
     string.scale.y = Lw; string.position.y = -Lw / 2; bob.position.y = -Lw;
     const r = Lw + .25;
     const am = Math.min(Math.PI / 2, S.mode === 'forced' ? circRef() : Phys.pAmp(p));
@@ -1304,7 +1301,7 @@ function updateScene() {
     }
     penX = xd; penY = Y0 - .1; penZ = .35; z0 = .35; objPos = V3(xd, Y0 + .75, 0);
   } else {
-    const p = S.pd, Lw = p.L * PU, th = sim.y; swing.rotation.z = th;
+    const p = S.pd, Lw = LW3(p.L), th = sim.y; swing.rotation.z = th;
     const fm = S.mode === 'forced'; motorP.visible = springP.visible = armP.visible = fm;
     if (fm) {   // đầu thanh đẩy nối vào dây qua một lò xo nhẹ
       const d = Math.min(1.7, Lw * .5), ty = PIV.y - d, tx = -1.02; motorP.position.set(tx, ty, 0); armP.position.set(-2.5, ty - .33, -.55); armP.scale.z = .95;
@@ -1382,7 +1379,7 @@ stage.addEventListener('pointerdown', e => {
   if (e.target.closest && e.target.closest('.stTop')) return;
   rayFrom(e); if (!hitTest()) return;
   e.stopPropagation(); e.preventDefault(); tw = null; hideTip();
-  const yRef = S.module === 'spring' ? Y0 : PIV.y - S.pd.L * PU * Math.cos(sim.y);
+  const yRef = S.module === 'spring' ? Y0 : PIV.y - LW3(S.pd.L) * Math.cos(sim.y);
   const pp = planePoint(yRef);
   drag = { id: e.pointerId, was: S.running, yRef, val: null, off: S.module === 'spring' && pp ? pp.p.x - block.position.x : 0, lastX: sim.y, dir: sim.v < 0 ? -1 : sim.v > 0 ? 1 : (sim.y > 0 ? -1 : 1) };
   S.running = false; setPlayIcon(); stage.style.cursor = 'grabbing';
@@ -1400,7 +1397,7 @@ addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) endDra
 addEventListener('pointercancel', e => { if (drag && e.pointerId === drag.id) endDrag(); });
 function dragTo({ p, top }) {
   if (S.module === 'spring') dragSpring(Math.max(-XDRAG, Math.min(XDRAG, (p.x - drag.off) / U)));
-  else { const Lw = S.pd.L * PU; dragPend(top ? Math.asin(Math.max(-1, Math.min(1, (p.x - PIV.x) / Lw))) : Math.atan2(p.x - PIV.x, PIV.y - p.y)); }
+  else { const Lw = LW3(S.pd.L); dragPend(top ? Math.asin(Math.max(-1, Math.min(1, (p.x - PIV.x) / Lw))) : Math.atan2(p.x - PIV.x, PIV.y - p.y)); }
 }
 // raw: li độ (m) mà người dùng kéo tới
 function dragSpring(raw) {
@@ -1532,10 +1529,6 @@ function motor2(tip, ay, w, h, r, th, fy) {
   g.save(); g.lineJoin = 'round';
   // bóng đổ
   g.save(); g.translate(x0 + w * .5, fy + h * .1); g.scale(1, .09); const sg = g.createRadialGradient(0, 0, w * .1, 0, 0, w * .56); sg.addColorStop(0, L ? 'rgba(20,35,60,.4)' : 'rgba(0,0,0,.75)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sg; g.beginPath(); g.arc(0, 0, w * .56, 0, TAU); g.fill(); g.restore();
-  // động cơ: thân trụ xanh có cánh tản nhiệt, nhô ra sau hộp máy
-  const mr = h * .74, mx = cxm + hw * .02, my = top + h * .12, ml = h * 1.05;
-  g.fillStyle = grad(0, my - mr, 0, my + mr, ['#8fc3ea', '#3f7fb2', '#1d4569']); g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.ellipse(mx + ml, my - d * .5, mr * .42, mr, 0, -Math.PI / 2, Math.PI / 2); g.lineTo(mx, my + mr); g.lineTo(mx, my - mr); g.closePath(); g.fill(); g.stroke();
-  g.strokeStyle = 'rgba(8,24,42,.6)'; g.lineWidth = Math.max(1, h * .045); for (let i = 1; i < 7; i++) { const k = i / 7, ex = mx + ml * k, ey = my - d * .5 * k; g.beginPath(); g.ellipse(ex, ey, mr * .42, mr * .97, 0, -Math.PI / 2, Math.PI / 2); g.stroke(); }
   const bt = Math.max(5, h * .26); slab(x0, fy - bt, w * .9, bt, d, ['#c3cad2', '#8d959e', '#666e78']);           // đế
   slab(hx, top, hw, fy - bt - top, d * 1.15);                                                                  // hộp máy
   { const q = Math.max(1.8, h * .09), a = h * .2; [[hx + a, top + a], [hx + hw - a, top + a], [hx + a, fy - bt - a], [hx + hw - a, fy - bt - a]].forEach(p => bolt(p[0], p[1], q)); }
@@ -1555,12 +1548,6 @@ function motor2(tip, ay, w, h, r, th, fy) {
   // đầu kẹp nối lò xo
   const cw = rod * 1.5; bar(tip + u - cw * 1.5, tip + u - cw * .35, ay, rod * 1.75); g.strokeStyle = edge; g.lineWidth = rod * .62 + 2; g.beginPath(); g.arc(tip + u - rod * .1, ay, rod * .62, 0, TAU); g.stroke(); g.strokeStyle = '#d5dae0'; g.lineWidth = rod * .62; g.stroke();
   g.restore();
-  if (S.show.labels) {
-    const f = w < 120 ? 11 : Math.max(13, Math.min(18, h * .42)), ly = my - d * .5 - mr - f * .6, cx = Math.max(x0 + w * .42, 8 + f * 4.5);
-    txt('Máy tạo dao động', cx, ly, C.ink, 'center', f, 600, g);
-    // hai mũi tên qua lại: chiều thanh đẩy đang chạy thì sáng lên
-    if (w >= 150) { const ax = (sl - u + sup) / 2, y0 = ay - gy - h * .62, l = h * .55, v = -Math.sin(th) * (motorOn() ? 1 : 0); [[1, v > 0], [-1, v < 0]].forEach(([q, on], i) => { g.globalAlpha = on ? 1 : .3; arrow2(ax - q * l, y0 + (i ? h * .22 : 0), ax + q * l, y0 + (i ? h * .22 : 0), C.f, Math.max(1.8, h * .07)); }); g.globalAlpha = 1; }
-  }
   return u;
 }
 // vật hình khối màu ngọc, có mặt trên, mặt bên và bóng đổ
@@ -1766,7 +1753,7 @@ function draw2DVert() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, forced = S.mode === 'forced', dl = dl0(), env = envAmp();
   const ampM = forced ? circRef() : env != null ? env : p.A;
   const XV = forced ? forcedXV() : drag && G2.XV ? G2.XV : (G2.XV = p.A > .055 ? .11 : .06), L0 = XV + .02;
-  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 2.15 + 24, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(forced ? 84 : 64, W * .075, forced ? H * .14 : 99)), bh = bw * .8, fs = W < 440 ? 12 : 14;
+  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 1.6 + 8, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(forced ? 84 : 64, W * .075, forced ? H * .14 : 99)), bh = bw * .8, fs = W < 440 ? 12 : 14;
   const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
   const cx = W * .44, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : 110);   // rx: trục Ox và thước
   // giá treo
@@ -1883,7 +1870,7 @@ cv2.addEventListener('lostpointercapture', e => { if (drag && drag.d2 && e.point
 /* ================= CAMERA, BỐ CỤC ================= */
 const VIEWS = {
   spring: { '3d': { p: [3.6, 4.2, 10.4], t: [-.3, .95, -.2] }, front: { p: [-.4, 1.2, 13], t: [-.4, 1.2, 0] }, top: { p: [-.2, 11.8, 2.6], t: [-.2, -1, 1.95] } },
-  pendulum: { '3d': { p: [2.4, 3.1, 9.8], t: [-.4, 1.45, -.3] }, front: { p: [-.4, 1.5, 11.8], t: [-.4, 1.5, 0] }, top: { p: [0, 11.2, 2.8], t: [0, -1, 2.2] } }
+  pendulum: { '3d': { p: [2.4, 3.3, 9.8], t: [-.4, 1.75, -.3] }, front: { p: [-.4, 1.8, 11.8], t: [-.4, 1.8, 0] }, top: { p: [0, 12.6, 2.2], t: [0, -1, 1.6] } }
 };
 let tw = null;
 function goView(v, instant) {
@@ -1897,13 +1884,14 @@ controls.addEventListener('start', () => { tw = null; });
 function tweenCam(dt) { if (!tw) return; tw.k = Math.min(1, tw.k + dt / .9); const e = 1 - Math.pow(1 - tw.k, 3); camera.position.lerpVectors(tw.fp, tw.tp, e); controls.target.lerpVectors(tw.ft, tw.tt, e); if (tw.k >= 1) tw = null; }
 /* ================= CAMERA, BỐ CỤC ================= */
 // Cột mô hình hẹp: lùi khung nhìn (zoom < 1) theo tỉ lệ rộng/cao để cả mô hình vừa khung
-const ZCAP_PH = { spring: { '3d': 1.7, front: 1.6, top: 1.1 }, pendulum: { '3d': 1.2, front: 1.2, top: 1.1 } };
+const ZCAP_PH = { spring: { '3d': 1.7, front: 1.6, top: 1.1 }, pendulum: { '3d': 1.08, front: 1.08, top: 1.1 } };
 // khung rộng mà thấp (đồ thị chiếm phần dưới): cho phóng to thêm để mô hình không bị bé giữa khoảng trống
-const ZCAP = { spring: { '3d': 1.75, front: 1.65, top: 1.15 }, pendulum: { '3d': 1.4, front: 1.4, top: 1.1 } };
+const ZCAP = { spring: { '3d': 1.75, front: 1.65, top: 1.15 }, pendulum: { '3d': 1.2, front: 1.2, top: 1.1 } };
 const FIT = { spring: { '3d': 1.1, front: 1.15, top: 1.55 }, pendulum: { '3d': .9, front: .92, top: 1.5 } };
 let zoomT = 1, zoomC = 1;
 function fitZoom() { const W = stage.clientWidth, H = stage.clientHeight; if (!W || !H) return; const tall = S.module === 'spring' && S.mode === 'free' && S.show.circle && S.view !== 'top';   // vòng tròn pha 3D nằm cao phía trên: không phóng to thêm
-  zoomT = Math.max(.25, Math.min(tall ? Math.min(1, (phOn ? ZCAP_PH : ZCAP)[S.module][S.view]) : (phOn ? ZCAP_PH : ZCAP)[S.module][S.view], (W / H) / (FIT[S.module][S.view] * (S.module === 'spring' && S.mode === 'forced' ? 1.28 : 1)))); }
+  zoomT = Math.max(.25, Math.min(tall ? Math.min(1, (phOn ? ZCAP_PH : ZCAP)[S.module][S.view]) : (phOn ? ZCAP_PH : ZCAP)[S.module][S.view], (W / H) / (FIT[S.module][S.view] * (S.module === 'spring' && S.mode === 'forced' ? 1.28 : 1))));
+  if (S.module === 'pendulum') { const V = VIEWS.pendulum[S.view] || VIEWS.pendulum['3d'], hx = LW3(S.pd.L) * Math.sin(Math.min(Math.PI / 2, S.mode === 'forced' ? circRef() : Phys.pAmp(S.pd))) + .9; zoomT = Math.max(.25, Math.min(zoomT, W / H * Math.tan(camera.fov * Math.PI / 360) * V3(...V.p).distanceTo(V3(...V.t)) / hx)); } }   // biên độ lớn: lùi ra để quả nặng không ra khỏi khung
 // điện thoại dọc: khung mô hình thấp và rộng, cho phép phóng to hơn để vật không bị bé
 function layoutCamera(snap) {
   if (!snap) fitZoom();   // theo kịp khi bật/tắt lớp làm cảnh cao hơn (vòng tròn pha)
@@ -2598,10 +2586,10 @@ function eqText() {
       return `x = ${fx(Math.hypot(x0, Y) * 100, 2)}·e<sup>−${fx(g, 3)}t</sup>·cos(${fx(wd, 2)}t${phTerm(Math.atan2(Y, x0))}) (cm)`;
     }
     const Om = TAU * p.f, Af = Phys.ampForced(p, Om), del = Math.atan2(p.b * Om / p.m, w0 * w0 - Om * Om);
-    return isFinite(Af) ? `Ổn định: x = ${fx(Af * 100, 2)}·cos(${fx(Om, 2)}t${phTerm(p.phF - del)}) (cm)` : 'b = 0 và f = f₀: biên độ tăng mãi';
+    return isFinite(Af) ? `Phương trình dao động: x = ${fx(Af * 100, 2)}·cos(${fx(Om, 2)}t${phTerm(p.phF - del)}) (cm)` : 'b = 0 và f = f₀: biên độ tăng mãi';
   }
   const p = S.pd, w0 = Math.sqrt(p.g / p.L), a0 = p.side * p.a0, w1 = Phys.pv0(p) / p.L;
-  if (S.mode === 'forced') { const Om = TAU * p.f, Af = Phys.ampForcedPend(p, Om), del = Math.atan2(p.b * Om / p.m, w0 * w0 - Om * Om); return isFinite(Af) ? `Ổn định: α ≈ ${fx(Af / D, 2)}°·cos(${fx(Om, 2)}t${phTerm(p.phF - del)})` : 'b = 0 và f = f₀: biên độ tăng mãi'; }
+  if (S.mode === 'forced') { const Om = TAU * p.f, Af = Phys.ampForcedPend(p, Om), del = Math.atan2(p.b * Om / p.m, w0 * w0 - Om * Om); return isFinite(Af) ? `Phương trình dao động: α ≈ ${fx(Af / D, 2)}°·cos(${fx(Om, 2)}t${phTerm(p.phF - del)})` : 'b = 0 và f = f₀: biên độ tăng mãi'; }
   const near = Phys.pAmp(p) > 10 * D ? ' (gần đúng, góc lớn)' : '';
   if (S.mode === 'free') { const Y = -w1 / w0; return `α ≈ ${fx(Math.hypot(a0, Y) / D, 2)}°·cos(${fx(w0, 2)}t${phTerm(Math.atan2(Y, a0))})${near}`; }
   const g = p.b / (2 * p.m); if (g >= w0) return 'Cản lớn: α giảm dần về 0, không dao động';
