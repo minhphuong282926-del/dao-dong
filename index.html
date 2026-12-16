@@ -36,16 +36,18 @@ body.proj .solid{box-shadow:0 10px 34px rgba(20,40,70,.22)}
  body.pG #app{grid-template-columns:0 0 minmax(0,1fr);padding-left:20px}
  body.pM #graphArea,body.pG #modelCol{display:none}
  body.pM.nog:not(.ph) #splitM{display:block}
- body.rdclose #readBox{display:none}
+ body:not(.ph) #readBox{height:var(--rh,auto)}
+ body.rdclose:not(.ph) #readBox{display:none}
+ body.pbclose:not(.ph) #playbar{height:15px;padding:0}body.pbclose:not(.ph) #playbar>:not(#rdGrip){display:none}
 }
 .sb{position:absolute;left:50%;width:18px;height:44px;margin-left:-9px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--glass2);color:var(--ink2);cursor:pointer;z-index:2}
 .sb:hover{color:var(--acc);border-color:var(--acc)}
 .sb svg{width:14px;height:14px}
 #sbL{top:calc(50% - 104px)}#sbR{top:calc(50% + 60px)}
 body.pG #sbL,body.pM #sbR{display:none}
-#rdGrip{position:absolute;left:50%;bottom:-1px;width:84px;height:14px;margin-left:-42px;padding:0;border:0;background:transparent;cursor:row-resize;touch-action:none}
-#rdGrip::after{content:"";position:absolute;left:19px;right:19px;top:5px;height:4px;border-radius:3px;background:var(--line2)}
-#rdGrip:hover::after{background:var(--acc);left:4px;right:4px}
+#rdGrip{position:absolute;left:50%;top:-8px;width:120px;height:18px;margin-left:-60px;z-index:5;padding:0;border:0;background:transparent;cursor:row-resize;touch-action:none}
+#rdGrip::after{content:"";position:absolute;left:32px;right:32px;top:6px;height:5px;border-radius:3px;background:var(--ink3)}body.pbclose #rdGrip{top:-2px}
+#rdGrip:hover::after,#rdGrip.drag::after,#rdGrip:focus-visible::after{background:var(--acc);left:16px;right:16px}
 #phSub{display:none}
 body.only2d #dimSeg,body.only2d #viewSeg,body.only2d #phDimWrap,body.only2d #phViewWrap{display:none}
 #oriSeg[hidden]{display:none}
@@ -668,7 +670,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <select class="msel" id="speedSel" aria-label="Tốc độ phát" data-tip="Tốc độ phát: chiếu chậm để quan sát kĩ"></select>
     <button type="button" class="tclock" id="clock" data-tip="Bấm để nhập thời điểm t bất kì (giây, không âm): mô phỏng tính tới đúng lúc đó rồi dừng lại">t = 0,00 s</button>
     <input id="clockIn" class="tclockIn" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" aria-label="Nhập thời điểm t (giây)" hidden>
-    <button type="button" id="rdGrip" aria-label="Đóng hoặc mở bảng số đo" aria-expanded="true" data-tip="Kéo xuống để đóng bảng số đo, kéo lên để mở (hoặc bấm)"></button>
+    <button type="button" id="rdGrip" aria-label="Kéo để thu hoặc mở khung điều khiển và số đo" aria-expanded="true" data-tip="Kéo xuống để mở rộng hình, kéo lên để hiện lại khung này (hoặc bấm)"></button>
   </div>
   <div id="readBox" aria-label="Số đo trực tiếp"><div id="readBody"></div><div class="crFoot" id="credit3"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></div><div class="veil" data-unveil><div><b>Đang ẩn số đo</b>Học sinh dự đoán trước, nhấn để hiện lại</div></div></div>
 </section>
@@ -1753,7 +1755,7 @@ function draw2DVert() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, forced = S.mode === 'forced', dl = dl0(), env = envAmp();
   const ampM = forced ? circRef() : env != null ? env : p.A;
   const XV = forced ? forcedXV() : drag && G2.XV ? G2.XV : (G2.XV = p.A > .055 ? .11 : .06), L0 = XV + .02;
-  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 1.6 + 8, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(forced ? 84 : 64, W * .075, forced ? H * .14 : 99)), bh = bw * .8, fs = W < 440 ? 12 : 14;
+  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 1.6 + 8, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(32, Math.min(forced ? 74 : 60, W * .07, H * .13)), bh = bw, fs = W < 440 ? 12 : 14;   // vật là quả cầu đường kính bw
   const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
   const cx = W * .44, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : 110);   // rx: trục Ox và thước
   // giá treo
@@ -1784,11 +1786,11 @@ function draw2DVert() {
   // lò xo và vật: tâm vật ở li độ x
   g.save(); g.translate(cx, top + uy); g.rotate(Math.PI / 2); metal2(0, Math.max(10, y - bh / 2 - top - uy), 0, bw * .34, 11, Math.max(2.8, bw * .095)); g.restore();
   if (sh.labels) txt('k', cx + bw * .34 + 12, top + Math.max(14, (y - bh / 2 - top) * .3), C.ink2, 'left', fs, 600, g);
-  if (forced) cube2(cx - bw / 2, y - bh / 2, bw, bh); else { g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx - bw / 2 + 5, y + bh / 2 - 6, C.ink, 'left', fs, 700, g); }
+  redBall(cx, y, bh / 2); txt('m', cx - bh / 2 - 8, y + bh * .42, C.ink, 'right', fs + 1, 700, g);
   if (sh.vec) {
     const q = quantities(), [vr, ar] = vref(), mL = Math.min(110, H * .2), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL;
     const fo = forceAcc(); let lc = Math.abs(fo.c) > 1e-9 ? cl(fo.c / ar) : null; if (lc != null && Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
-    vecs2(cx, y, 0, 1, 1, 0, { r: forced ? bw * .7 : bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fs + 1);
+    vecs2(cx, y, 0, 1, 1, 0, { r: bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fs + 1);
   }
   G2.hit = { x: cx - bw / 2, y: y - bh / 2, w: bw, h: bh }; G2.obj = { x: cx, y, r: bh / 2 }; G2.s = s; G2.cx = cx; G2.cy = yO; G2.sg = 1; G2.M = null;
 }
@@ -1952,11 +1954,22 @@ function dragHandle(el, axis, onStart, onMove, onEnd) {
 
 // mũi tên trên khe: bấm một cái là đóng hẳn một bên, bấm chiều ngược lại để mở ra
 [['#sbL', 'G', 'M'], ['#sbR', 'M', 'G']].forEach(([q, to, from]) => { const b = $(q); b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('dblclick', e => e.stopPropagation()); b.onclick = () => setPane(S.pane === from ? 'both' : to); });
-/* bảng số đo: kéo tay nắm xuống để đóng, kéo lên để mở, hoặc bấm */
-function setRdClose(v) { document.body.classList.toggle('rdclose', v); $('#rdGrip').setAttribute('aria-expanded', String(!v)); store.set('ddh4-rdc', v ? '1' : '0'); hideTip(); }
-{ const el = $('#rdGrip'); let mv = false;
-  dragHandle(el, 'y', e => { mv = false; return e.clientY; }, (ev, y0) => { const d = ev.clientY - y0; if (Math.abs(d) > 18) { mv = true; setRdClose(d > 0); } });
-  el.addEventListener('click', () => { if (mv) { mv = false; return; } setRdClose(!document.body.classList.contains('rdclose')); }); }
+/* khung dưới: kéo tay nắm xuống thì bảng số đo thu nhỏ dần rồi đóng, kéo tiếp thì ẩn luôn hàng nút; kéo lên thì hiện lại */
+const setRh = h => { const st = document.documentElement.style; if (h == null) st.removeProperty('--rh'); else st.setProperty('--rh', Math.round(h) + 'px'); };
+function setPbClose(v) { document.body.classList.toggle('pbclose', v); }
+function setRdClose(v) { document.body.classList.toggle('rdclose', v); $('#rdGrip').setAttribute('aria-expanded', String(!v)); store.set('ddh4-rdc', v ? '1' : '0'); if (!v) setPbClose(false); hideTip(); }
+{ const el = $('#rdGrip'), cl = document.body.classList; let mv = false;
+  const start = e => {   // đo chiều cao đầy đủ của bảng số đo và của hàng nút
+    const rb = $('#readBox'), pb = $('#playbar'), c = cl.contains('rdclose'), p = cl.contains('pbclose'), cur = c ? 0 : rb.offsetHeight, old = document.documentElement.style.getPropertyValue('--rh');
+    cl.remove('rdclose', 'pbclose'); setRh(null); const full = rb.offsetHeight, bar = pb.offsetHeight - 15; if (old) setRh(parseFloat(old)); cl.toggle('rdclose', c); cl.toggle('pbclose', p);
+    mv = false; return { y: e.clientY, h: p ? -bar : cur, full, bar };
+  };
+  dragHandle(el, 'y', start, (ev, st) => {
+    const d = ev.clientY - st.y; if (Math.abs(d) < 5 && !mv) return; mv = true; const h = st.h - d, shut = h < 22;
+    if (shut !== cl.contains('rdclose')) setRdClose(shut); setPbClose(h < -st.bar * .5); if (!shut) setRh(h > st.full - 8 ? null : h);
+  });
+  el.addEventListener('click', () => { if (mv) { mv = false; return; } setRh(null); setRdClose(!cl.contains('rdclose')); });
+  el.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); e.stopPropagation(); setRh(null); if (e.key === 'ArrowDown') { if (cl.contains('rdclose')) setPbClose(true); else setRdClose(true); } else if (cl.contains('pbclose')) setPbClose(false); else setRdClose(false); }); }
 
 /* ================= VẼ ĐỒ THỊ ================= */
 let C = {};
@@ -2554,7 +2567,7 @@ function updGauges() {
   if (sp) set('x', q.x, xr, fx(q.x * 100, 2), 'cm'); else set('x', q.x, xr, fx(q.x / D, 1), '°');
   set('v', q.v, vr, fx(q.v * 100, 1), 'cm/s'); set('a', q.a, ar, fx(q.a, 2), 'm/s²');
 }
-function setRdMore(v) { document.body.classList.toggle('rdmore', v); const b = $('#rdMore'); if (b) { b.textContent = v ? 'Thu gọn số đo ▴' : 'Xem thêm số đo ▾'; b.setAttribute('aria-expanded', String(v)); } store.set('ddh-rdmore', v ? '1' : '0'); }
+function setRdMore(v) { setRh(null); document.body.classList.toggle('rdmore', v); const b = $('#rdMore'); if (b) { b.textContent = v ? 'Thu gọn số đo ▴' : 'Xem thêm số đo ▾'; b.setAttribute('aria-expanded', String(v)); } store.set('ddh-rdmore', v ? '1' : '0'); }
 document.addEventListener('click', e => { if (e.target.closest('#rdMore')) setRdMore(!document.body.classList.contains('rdmore')); });
 function buildReadouts() {
   const cells = RC[S.module].map(c => `<div class="rc${c[1] ? '' : ' hide'}" id="rc_${c[0]}"><span class="k">${c[4] ? `<i style="background:var(--${c[4]})"></i>` : ''}<span class="nf">${c[1] || ''}</span><span class="sym">${c[2] || ''}</span></span><span class="val" id="rv_${c[0]}">—</span><span class="u" id="ru_${c[0]}">${c[3] || ''}</span></div>`).join('');
