@@ -1263,7 +1263,7 @@ function updateScene() {
   let penX, penY, penZ, z0, objPos;
   if (sp) {
     const p = S.sp, xd = displayX();
-    const fm = S.mode === 'forced'; motorS.visible = fm; wall.visible = wallEdge.visible = !fm;
+    const fm = S.mode === 'forced'; M.block.color.set(fm ? 0x2b918f : 0x15344f); M.block.emissive.set(fm ? 0x0f5553 : 0x0a4f73); motorS.visible = fm; wall.visible = wallEdge.visible = !fm;
     const us = fm ? motorS.set(p.F0 > 0 ? Math.max(.03, Math.min(.2, p.F0 / p.k * U)) : 0, motorTh()) : 0; spring.position.x = SPR_X0 + us;
     block.position.x = xd; spring.setLength(xd - .3 - SPR_X0 - us);
     const lv = Math.min(AMAX, Math.abs(v) / vr * AMAX * .85), la = Math.min(AMAX, Math.abs(a) / ar * AMAX * .85);
@@ -1470,16 +1470,16 @@ function arrow2(x1, y1, x2, y2, col, lw = 2.6) {
 // mọi vectơ đều có gốc tại trọng tâm (x, y) của vật, cùng nằm trên phương (ux, uy). Các mũi tên có thể chồng lên nhau
 // nên vẽ theo thứ tự F, a, Fc, v với bề dày giảm dần: mũi tên mảnh nằm trên mũi tên dày, lúc nào cũng thấy đủ.
 // o: { v, a, c, f } là độ dài có dấu (px); o.na, o.nc là tên của a và của lực cản; (nx, ny) là phía đặt chữ v
-function vecs2(x, y, ux, uy, nx, ny, o, fs = 14) {
+function vecs2(x, y, ux, uy, nx, ny, o, fs = 14, K = 1) {
   const put = (l, col, lw, name, sub, off) => {
     if (l == null || Math.abs(l) < 3) return;
-    const ex = x + ux * l, ey = y + uy * l; arrow2(x, y, ex, ey, col, lw);
+    const ex = x + ux * l, ey = y + uy * l; arrow2(x, y, ex, ey, col, lw * K);
     if (Math.abs(l) < 6) return;
     if (o.r && Math.abs(l) < o.r) off += Math.sign(off) * Math.max(0, o.r - 5);   // mũi tên còn nằm gọn trong vật: đưa chữ ra ngoài vật
     const tx = ex + nx * off, ty = ey + ny * off + fs * .35; txt(name, tx, ty, col, 'center', fs, 700, g2); if (sub) txt(sub, tx + fs * .36, ty + 4, col, 'left', fs * .7, 700, g2);
   };
   put(o.f, C.f, 8.5, 'F', '', 34); put(o.a, C.a, 5.6, o.na || 'a', '', o.up ? 15 + 19 * Math.max(0, Math.min(1, (34 - Math.abs((o.a || 0) - (o.v || 0))) / 16)) : -19); put(o.c, C.fc, 3, 'F', o.nc || 'c', 15); put(o.v, C.v, 2.8, 'v', '', 15);
-  g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6, 0, TAU); g2.fill();   // trọng tâm
+  g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6 * K, 0, TAU); g2.fill();   // trọng tâm
 }
 function coil2(x1, x2, y, amp, n, col, lw, dash) {
   const g = g2, L = x2 - x1, lead = Math.min(10, Math.max(3, L * .1)), m = n * 2;
@@ -1510,38 +1510,59 @@ function metal2(x1, x2, y, amp, n, w) {
 // máy tạo dao động: động cơ quay đều đĩa, chốt lệch tâm (bán kính r) đẩy thanh trượt đi u = r·cos θ.
 // tip: hoành độ đầu thanh đẩy khi u = 0; ay: độ cao trục; w: bề ngang; h: nửa chiều cao đĩa; fy: mặt đặt máy
 function motor2(tip, ay, w, h, r, th, fy) {
-  const g = g2, u = r * Math.cos(th), x0 = tip - w, hw = Math.min(w * .44, h * 2.5), cxm = x0 + 5 + hw / 2, Rd = Math.min(h, hw * .44), L = S.proj, edge = L ? '#3a4452' : '#0d1218';
-  const met = (y0, y1, k = 0) => { const q = g.createLinearGradient(0, y0, 0, y1); (k ? ['#8d949d', '#5c636c', '#3b4149'] : ['#eef1f4', '#b4bac1', '#6c737c']).forEach((c, i) => q.addColorStop(i / 2, c)); return q; };
-  const box = (x, y, bw, bh, rr, k) => { g.fillStyle = met(y, y + bh, k); g.strokeStyle = edge; g.lineWidth = 1.2; g.beginPath(); g.roundRect(x, y, bw, bh, rr); g.fill(); g.stroke(); };
-  const bolt = (x, y, q = 2) => { g.fillStyle = L ? '#4a5462' : '#2a3038'; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); };
-  const top = ay - h * 1.22, sup = tip - w * .17, bar = h * .62;
-  g.save();
-  // thân động cơ có cánh tản nhiệt, nằm phía sau
-  const fx0 = cxm - hw * .12, fw = hw * .56, fy0 = top - h * .42;
-  g.fillStyle = L ? '#4d7291' : '#37597a'; g.strokeStyle = edge; g.lineWidth = 1.2; g.beginPath(); g.roundRect(fx0, fy0, fw, h * 1.3, [h * .4, h * .4, 0, 0]); g.fill(); g.stroke();
-  g.strokeStyle = L ? '#7fa3c0' : '#6b93b8'; g.lineWidth = 1; for (let x = fx0 + 5; x < fx0 + fw - 3; x += 4) { g.beginPath(); g.moveTo(x, fy0 + 4); g.lineTo(x, top); g.stroke(); }
-  box(x0, fy - 6, w * .93, 6, 2, 1);                                  // đế
-  box(x0 + 5, top, hw, fy - 6 - top, 5);                             // hộp máy
-  [[x0 + 10, top + 5], [x0 + hw, top + 5], [x0 + 10, fy - 11], [x0 + hw, fy - 11]].forEach(q => bolt(q[0], q[1]));
-  box(x0 + 5 + hw, ay - bar - 2, sup - x0 - 5 - hw + 4, 4, 1); box(x0 + 5 + hw, ay + bar - 2, sup - x0 - 5 - hw + 4, 4, 1);   // hai thanh dẫn hướng
-  // đĩa quay
-  const dg = g.createRadialGradient(cxm - Rd * .35, ay - Rd * .4, 1, cxm, ay, Rd); dg.addColorStop(0, '#f7f9fb'); dg.addColorStop(.6, '#a9b0b8'); dg.addColorStop(1, '#646b74');
-  g.fillStyle = dg; g.strokeStyle = edge; g.lineWidth = 1.5; g.beginPath(); g.arc(cxm, ay, Rd, 0, TAU); g.fill(); g.stroke();
-  g.strokeStyle = 'rgba(30,38,48,.55)'; g.lineWidth = 1; g.beginPath(); g.arc(cxm, ay, Rd * .82, 0, TAU); g.stroke();
-  for (let i = 1; i < 4; i++) { const a = -th + i * Math.PI / 2; g.fillStyle = '#2d343d'; g.beginPath(); g.arc(cxm + Rd * .58 * Math.cos(a), ay + Rd * .58 * Math.sin(a), Rd * .15, 0, TAU); g.fill(); }
-  // vạch đỏ trên đĩa chỉ pha của máy
-  g.strokeStyle = '#d4281f'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cxm + Rd * .5 * Math.cos(th), ay - Rd * .5 * Math.sin(th)); g.lineTo(cxm + Rd * .92 * Math.cos(th), ay - Rd * .92 * Math.sin(th)); g.stroke();
-  // thanh truyền, con trượt, thanh đẩy
-  const pxm = cxm + u, pym = ay - r * Math.sin(th), slw = Math.max(9, w * .1), sl = (x0 + 5 + hw + sup) / 2 + u, rod = Math.max(4, h * .24);
-  box(sl, ay - rod / 2, tip + u - sl, rod, 1);
-  g.lineCap = 'round'; g.strokeStyle = edge; g.lineWidth = rod + 2; g.beginPath(); g.moveTo(pxm, pym); g.lineTo(sl, ay); g.stroke(); g.strokeStyle = '#ccd2d8'; g.lineWidth = rod; g.stroke();
-  bolt(pxm, pym, Math.max(2.4, rod * .45)); box(sl - slw / 2, ay - h * .34, slw, h * .68, 3);
-  box(sup - 5, ay - bar - 6, 10, fy - 6 - ay + bar + 6, 3);           // gối đỡ
-  bolt(sup, ay - bar); bolt(sup, ay + bar);
-  box(tip + u - 7, ay - rod * 1.05, 9, rod * 2.1, 3); bolt(tip + u - 2.5, ay, 1.8);   // đầu kẹp
+  const g = g2, u = r * Math.cos(th), L = S.proj, edge = L ? '#2f3946' : '#0a0f16', d = h * .3, x0 = tip - w, hw = Math.min(w * .42, h * 2.35), hx = x0 + w * .03, cxm = hx + hw / 2, Rd = Math.min(h * 1.02, hw * .43), top = ay - h * 1.28, lw = Math.max(1, h * .035);
+  const grad = (x1, y1, x2, y2, c) => { const q = g.createLinearGradient(x1, y1, x2, y2); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; };
+  const poly = (p, f) => { g.fillStyle = f; g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.stroke(); };
+  // khối hộp nhìn chếch: mặt trước, mặt trên sáng, mặt bên tối
+  const slab = (x, y, bw, bh, e, c = ['#dfe4e9', '#aab1b9', '#787f88']) => {
+    poly([[x, y], [x + e, y - e * .7], [x + bw + e, y - e * .7], [x + bw, y]], '#f1f4f7'); poly([[x + bw, y], [x + bw + e, y - e * .7], [x + bw + e, y + bh - e * .7], [x + bw, y + bh]], '#59616b');
+    poly([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh]], grad(x, y, x + bw * .4, y + bh, c));
+  };
+  const bar = (x1, x2, y, t) => { g.fillStyle = grad(0, y - t / 2, 0, y + t / 2, ['#8b929b', '#ffffff', '#b5bcc4', '#565e68']); g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.roundRect(Math.min(x1, x2), y - t / 2, Math.abs(x2 - x1), t, t * .2); g.fill(); g.stroke(); };
+  const bolt = (x, y, q) => { const c = g.createRadialGradient(x - q * .3, y - q * .4, 0, x, y, q); c.addColorStop(0, '#f4f6f8'); c.addColorStop(1, '#6a727c'); g.fillStyle = c; g.strokeStyle = edge; g.lineWidth = lw * .8; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x - q * .5, y + q * .3); g.lineTo(x + q * .5, y - q * .3); g.stroke(); };
+  const disc = (x, y, q, c) => { const k = g.createRadialGradient(x - q * .35, y - q * .45, q * .05, x, y, q); c.forEach((v, i) => k.addColorStop(i / (c.length - 1), v)); g.fillStyle = k; g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); };
+  g.save(); g.lineJoin = 'round';
+  // bóng đổ
+  g.save(); g.translate(x0 + w * .5, fy + h * .1); g.scale(1, .09); const sg = g.createRadialGradient(0, 0, w * .1, 0, 0, w * .56); sg.addColorStop(0, L ? 'rgba(20,35,60,.4)' : 'rgba(0,0,0,.75)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sg; g.beginPath(); g.arc(0, 0, w * .56, 0, TAU); g.fill(); g.restore();
+  // động cơ: thân trụ xanh có cánh tản nhiệt, nhô ra sau hộp máy
+  const mr = h * .74, mx = cxm + hw * .02, my = top + h * .12, ml = h * 1.05;
+  g.fillStyle = grad(0, my - mr, 0, my + mr, ['#8fc3ea', '#3f7fb2', '#1d4569']); g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.ellipse(mx + ml, my - d * .5, mr * .42, mr, 0, -Math.PI / 2, Math.PI / 2); g.lineTo(mx, my + mr); g.lineTo(mx, my - mr); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = 'rgba(8,24,42,.6)'; g.lineWidth = Math.max(1, h * .045); for (let i = 1; i < 7; i++) { const k = i / 7, ex = mx + ml * k, ey = my - d * .5 * k; g.beginPath(); g.ellipse(ex, ey, mr * .42, mr * .97, 0, -Math.PI / 2, Math.PI / 2); g.stroke(); }
+  const bt = Math.max(5, h * .26); slab(x0, fy - bt, w * .9, bt, d, ['#c3cad2', '#8d959e', '#666e78']);           // đế
+  slab(hx, top, hw, fy - bt - top, d * 1.15);                                                                  // hộp máy
+  { const q = Math.max(1.8, h * .09), a = h * .2; [[hx + a, top + a], [hx + hw - a, top + a], [hx + a, fy - bt - a], [hx + hw - a, fy - bt - a]].forEach(p => bolt(p[0], p[1], q)); }
+  const sup = tip - w * .17, gy = h * .68, gt = Math.max(3, h * .15), sw = Math.max(9, h * .42);
+  bar(hx + hw, sup, ay - gy, gt); bar(hx + hw, sup, ay + gy, gt);                                            // hai thanh dẫn hướng
+  // đĩa quay: vành, mặt lõm, ba lỗ, vạch đỏ chỉ pha
+  disc(cxm, ay, Rd, ['#ffffff', '#b9c0c8', '#6d757f']); disc(cxm, ay, Rd * .84, ['#eef1f4', '#9aa2ab', '#79818b']);
+  for (let i = 1; i < 4; i++) { const a = -th + i * Math.PI / 2, hxx = cxm + Rd * .55 * Math.cos(a), hy = ay + Rd * .55 * Math.sin(a); g.fillStyle = '#1d242d'; g.beginPath(); g.arc(hxx, hy, Rd * .16, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = lw; g.beginPath(); g.arc(hxx, hy, Rd * .16, .3, 2.2); g.stroke(); }
+  g.lineCap = 'round'; g.strokeStyle = '#e0281c'; g.lineWidth = Math.max(2.4, h * .12); g.beginPath(); g.moveTo(cxm + Rd * .52 * Math.cos(th), ay - Rd * .52 * Math.sin(th)); g.lineTo(cxm + Rd * .92 * Math.cos(th), ay - Rd * .92 * Math.sin(th)); g.stroke();
+  // thanh đẩy, thanh truyền, con trượt
+  const px = cxm + u, py = ay - r * Math.sin(th), slw = Math.max(10, h * .62), sl = (hx + hw + d + sup - sw / 2) / 2 + u, rod = Math.max(4, h * .26);
+  bar(sl, tip + u - rod * .5, ay, rod);
+  { const a = Math.atan2(ay - py, sl - px), n = [-Math.sin(a), Math.cos(a)], q1 = rod * .95, q2 = rod * .55; disc(px, py, q1, ['#ffffff', '#c3cad2', '#7b838d']); poly([[px + n[0] * q1 * .8, py + n[1] * q1 * .8], [sl + n[0] * q2, ay + n[1] * q2], [sl - n[0] * q2, ay - n[1] * q2], [px - n[0] * q1 * .8, py - n[1] * q1 * .8]], grad(0, ay - q1, 0, ay + q1, ['#ffffff', '#c0c7cf', '#7a828c'])); disc(px, py, q1 * .62, ['#e9edf1', '#59616b']); }
+  slab(sl - slw / 2, ay - h * .36, slw, h * .72, d * .5, ['#f3f5f7', '#b3bac2', '#7c848e']); bolt(sl, ay, Math.max(1.8, h * .11));
+  slab(sup - sw / 2, ay - gy - h * .28, sw, fy - bt - ay + gy + h * .28, d * .7, ['#e6eaee', '#a7aeb7', '#737b85']);   // gối đỡ
+  bolt(sup, ay - gy, Math.max(1.8, h * .1)); bolt(sup, ay + gy, Math.max(1.8, h * .1));
+  // đầu kẹp nối lò xo
+  const cw = rod * 1.5; bar(tip + u - cw * 1.5, tip + u - cw * .35, ay, rod * 1.75); g.strokeStyle = edge; g.lineWidth = rod * .62 + 2; g.beginPath(); g.arc(tip + u - rod * .1, ay, rod * .62, 0, TAU); g.stroke(); g.strokeStyle = '#d5dae0'; g.lineWidth = rod * .62; g.stroke();
   g.restore();
-  if (S.show.labels) { const f = w < 110 ? 11 : 13.5, ly = fy0 - 9; txt('Máy tạo dao động', Math.max(x0 + w * .46, 6 + f * 4.5), ly, C.ink, 'center', f, 600, g); }
+  if (S.show.labels) {
+    const f = w < 120 ? 11 : Math.max(13, Math.min(18, h * .42)), ly = my - d * .5 - mr - f * .6, cx = Math.max(x0 + w * .42, 8 + f * 4.5);
+    txt('Máy tạo dao động', cx, ly, C.ink, 'center', f, 600, g);
+    // hai mũi tên qua lại: chiều thanh đẩy đang chạy thì sáng lên
+    if (w >= 150) { const ax = (sl - u + sup) / 2, y0 = ay - gy - h * .62, l = h * .55, v = -Math.sin(th) * (motorOn() ? 1 : 0); [[1, v > 0], [-1, v < 0]].forEach(([q, on], i) => { g.globalAlpha = on ? 1 : .3; arrow2(ax - q * l, y0 + (i ? h * .22 : 0), ax + q * l, y0 + (i ? h * .22 : 0), C.f, Math.max(1.8, h * .07)); }); g.globalAlpha = 1; }
+  }
   return u;
+}
+// vật hình khối màu ngọc, có mặt trên, mặt bên và bóng đổ
+function cube2(x, y, w, h, shadow) {
+  const g = g2, e = w * .16, k = e * .7, edge = S.proj ? '#0c4a4a' : '#9af3ea', f = (p, c) => { g.fillStyle = c; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.stroke(); };
+  if (shadow) { g.save(); g.translate(x + w * .55, y + h + 3); g.scale(1, .1); const q = g.createRadialGradient(0, 0, w * .2, 0, 0, w * .8); q.addColorStop(0, S.proj ? 'rgba(20,35,60,.45)' : 'rgba(0,0,0,.8)'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, w * .8, 0, TAU); g.fill(); g.restore(); }
+  g.save(); g.lineJoin = 'round'; g.strokeStyle = edge; g.lineWidth = 1.2;
+  const q = g.createLinearGradient(x, y, x + w * .5, y + h); q.addColorStop(0, '#3fa9a8'); q.addColorStop(.5, '#278483'); q.addColorStop(1, '#17605f');
+  f([[x, y], [x + e, y - k], [x + w + e, y - k], [x + w, y]], '#6fd3cd'); f([[x + w, y], [x + w + e, y - k], [x + w + e, y + h - k], [x + w, y + h]], '#0f4645'); f([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], q);
+  g.restore(); txt('m', x + w * .1, y + h - h * .12, '#fff', 'left', Math.max(13, h * .27), 700, g);
 }
 const motorOn = () => S.mode === 'forced' && (S.module === 'spring' ? S.sp.F0 : S.pd.tau0) > 0;
 const motorTh = () => motorOn() ? TAU * (S.module === 'spring' ? S.sp : S.pd).f * sim.t + (S.module === 'spring' ? S.sp : S.pd).phF : 0;
@@ -1577,7 +1598,7 @@ function draw2D() {
 }
 function draw2DSpring() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, w0 = Phys.w0(p), fr = S.mode === 'free';
-  const fc = S.mode === 'forced', bw = fc ? Math.max(34, Math.min(68, W * .09)) : Math.max(30, Math.min(58, W * .085)), bh = bw * .82, Mw = fc ? Math.max(92, Math.min(210, W * .27)) : 0, rMax = Mw * .07, wallX = fc ? 16 + Mw : 16, XV = fc ? forcedXV() : XLIM;
+  const fc = S.mode === 'forced', bw = fc ? Math.max(34, Math.min(104, W * .095, (H - G2.top - G2.bot) * .24)) : Math.max(30, Math.min(58, W * .085)), bh = bw * .82, Mw = fc ? Math.max(100, Math.min(330, W * .3, bw * 3.6)) : 0, rMax = Mw * .07, wallX = fc ? 16 + Mw : 16, XV = fc ? forcedXV() : XLIM;
   const xmin = wallX + 34 + rMax + bw / 2, xmax = W - 18 - bw / 2 - (S.show.ebar && !S.predict ? 30 : 0), s = (xmax - xmin) / (2 * XV), cx = xmin + XV * s;
   const X = x => cx + Math.max(-XV, Math.min(XV, x)) * s;
   const envA = envAmp(), ghostOn = sh.ghost && fr, ampM = S.mode === 'forced' ? circRef() : envA != null ? Math.min(XV, envA) : p.A, forced = S.mode === 'forced';
@@ -1586,7 +1607,7 @@ function draw2DSpring() {
   const top = G2.top, bottom = H - G2.bot, avail = bottom - top, trackH = bh + 6, rulerH = sh.labels ? 38 : 14;
   let used = trackH + rulerH;
   const ghost0 = ghostOn;
-  const vecH = fc ? 50 : 22; used += vecH;
+  const vecH = fc ? 34 + bh * .66 : 22; used += vecH;
   const ghostH = ghost0 && used + bh * .8 + 16 <= avail ? bh * .8 + 16 : 0, ghost = ghostH > 0; used += ghostH;
   let circH = sh.circle && fr ? 2 * ampM * s + 26 : 0; if (used + circH > avail) circH = 0; used += circH;
   let stripH = sh.trace ? avail - used : 0; if (stripH < 46) stripH = 0;
@@ -1601,8 +1622,9 @@ function draw2DSpring() {
   let tipX = wallX;
   if (fc) {   // máy tạo dao động thay cho bức tường: đầu lò xo đi u = (F₀/k)·cos(Ωt + φF) nên lò xo tác dụng thêm lên vật lực k·u = F₀·cos(Ωt + φF)
     const r = p.F0 > 0 ? Math.max(3, Math.min(rMax, p.F0 / p.k * s)) : 0, h = bh / 2, x0 = wallX - Mw;
-    g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(x0 - 8, yF - bh - 20, 8, bh + 26); hatch2(x0 - 14, yF - bh - 20, 6, bh + 26, ink2);
-    g.strokeStyle = ink2; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x0, yF + .5); g.lineTo(X(XV) + bw / 2 + 6, yF + .5); g.stroke();
+    // mặt bàn kim loại và tấm gắn tường
+    const xe = X(XV) + bw / 2 + 12, tg = g.createLinearGradient(0, yF, 0, yF + 8); tg.addColorStop(0, S.proj ? '#eef2f6' : '#9fb0c2'); tg.addColorStop(.25, S.proj ? '#b9c5d2' : '#4a5c72'); tg.addColorStop(1, S.proj ? '#8a98a8' : '#1c2a3c'); g.fillStyle = tg; g.fillRect(x0 - 8, yF, xe - x0 + 8, 8);
+    const pg = g.createLinearGradient(x0 - 12, 0, x0, 0); pg.addColorStop(0, '#767e88'); pg.addColorStop(.5, '#dde2e7'); pg.addColorStop(1, '#8a929c'); g.fillStyle = pg; g.strokeStyle = '#0a0f16'; g.lineWidth = 1; g.beginPath(); g.roundRect(x0 - 12, yF - bh * 1.5, 11, bh * 1.5 + 16, 2); g.fill(); g.stroke(); [yF - bh * 1.32, yF - bh * .12].forEach(q => { g.fillStyle = '#3c444e'; g.beginPath(); g.arc(x0 - 6.5, q, 2.4, 0, TAU); g.fill(); });
     tipX = wallX + motor2(wallX, yF - h, Mw, h, r, motorTh(), yF);
   } else {
   g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(wallX - 8, yF - bh - 16, 8, (ghost ? yG : yF) - (yF - bh - 16) + 4);
@@ -1619,9 +1641,11 @@ function draw2DSpring() {
   const ks = Math.max(14, bx - bw / 2 - tipX);
   metal2(tipX, bx - bw / 2, yF - bh / 2, bh * .4, ks < 60 ? 9 : 12, Math.max(2.8, bh * .12));
   if (sh.labels) txt('k', (tipX + bx - bw / 2) / 2, yF - bh / 2 - bh * .4 - 11, ink2, 'center', 13, 600, g);
+  if (fc) cube2(bx - bw / 2, yF - bh, bw, bh, true); else {
   g.fillStyle = S.proj ? 'rgba(10,111,184,.16)' : 'rgba(56,214,255,.2)'; g.strokeStyle = C.x; g.lineWidth = 2;
   g.beginPath(); g.roundRect(bx - bw / 2, yF - bh, bw, bh, 5); g.fill(); g.stroke();
   txt('m', bx - bw / 2 + 5, yF - 6, C.ink, 'left', 13, 700, g);
+  }
   G2.hit = { x: bx - bw / 2, y: yF - bh, w: bw, h: bh }; G2.obj = { x: bx, y: yF - bh / 2, r: bh / 2 }; G2.s = s; G2.cx = cx;
   // vật so sánh lệch pha Δφ
   if (ghost) {
@@ -1633,9 +1657,9 @@ function draw2DSpring() {
   }
   // vectơ v, a (và F khi cưỡng bức), dài tỉ lệ với độ lớn
   if (sh.vec) {
-    const q = quantities(), [vr, ar] = vref(), mL = Math.min(130, W * .24), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL, fo = forceAcc();
+    const q = quantities(), [vr, ar] = vref(), mL = Math.min(fc ? 190 : 130, W * .24), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL, fo = forceAcc();
     let lc = Math.abs(fo.c) > 1e-9 ? cl(fo.c / ar) : null; if (lc != null && Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
-    vecs2(bx, yF - bh / 2, 1, 0, 0, -1, { r: bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, nc: fo.kind === 'fric' ? 'ms' : 'c', f: forced && p.F0 > 0 ? cl(fo.f / ar) : null });
+    vecs2(bx, yF - bh / 2, 1, 0, 0, -1, { r: fc ? bw * .64 : bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, nc: fo.kind === 'fric' ? 'ms' : 'c', f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fc ? Math.max(14, Math.min(20, bh * .25)) : 14, fc ? Math.max(1, Math.min(1.5, bh / 54)) : 1);
   }
   // vòng tròn lượng giác ngay trên vật: hình chiếu của M lên trục x trùng vị trí vật
   if (circH) {
@@ -1734,13 +1758,13 @@ function draw2DVert() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, forced = S.mode === 'forced', dl = dl0(), env = envAmp();
   const ampM = forced ? circRef() : env != null ? env : p.A;
   const XV = forced ? forcedXV() : drag && G2.XV ? G2.XV : (G2.XV = p.A > .055 ? .11 : .06), L0 = XV + .02;
-  const mh = W < 440 ? 14 : Math.max(16, Math.min(24, H * .045)), ay = G2.top + mh * 1.7 + 20, sy = ay + mh * 1.3, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(64, W * .075)), bh = bw * .8, fs = W < 440 ? 12 : 14;
+  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 2.15 + 24, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(forced ? 84 : 64, W * .075, forced ? H * .14 : 99)), bh = bw * .8, fs = W < 440 ? 12 : 14;
   const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
   const cx = W * .44, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : 110);   // rx: trục Ox và thước
   // giá treo
   let uy = 0;
   if (forced) {   // máy ở bên trái kéo dây vắt qua ròng rọc: thanh đẩy sang phải bao nhiêu thì đầu trên lò xo hạ xuống bấy nhiêu
-    const rp = W < 440 ? 8 : 12, qx = cx - rp, tip = qx - rp - 14, Mw = Math.min(200, tip - 18), x0 = tip - Mw, r = p.F0 > 0 ? Math.max(3, Math.min(Mw * .07, p.F0 / p.k * s)) : 0, col = S.proj ? '#3a4c63' : '#e6edf5';
+    const rp = W < 440 ? 8 : Math.max(12, mh * .6), qx = cx - rp, tip = qx - rp - 14, Mw = Math.min(mh * 8.5, tip - 18), x0 = tip - Mw, r = p.F0 > 0 ? Math.max(3, Math.min(Mw * .07, p.F0 / p.k * s)) : 0, col = S.proj ? '#3a4c63' : '#e6edf5';
     g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(x0 - 6, sy, qx - x0 + 8, 7); g.fillRect(x0 - 12, sy - 26, 6, 52); hatch2(x0 - 18, sy - 26, 6, 52, C.ink2);
     uy = motor2(tip, ay, Mw, mh, r, motorTh(), sy);
     g.strokeStyle = C.ink2; g.lineWidth = 4; g.beginPath(); g.moveTo(qx, sy + 3); g.lineTo(qx, ay + rp); g.stroke();
@@ -1765,11 +1789,11 @@ function draw2DVert() {
   // lò xo và vật: tâm vật ở li độ x
   g.save(); g.translate(cx, top + uy); g.rotate(Math.PI / 2); metal2(0, Math.max(10, y - bh / 2 - top - uy), 0, bw * .34, 11, Math.max(2.8, bw * .095)); g.restore();
   if (sh.labels) txt('k', cx + bw * .34 + 12, top + Math.max(14, (y - bh / 2 - top) * .3), C.ink2, 'left', fs, 600, g);
-  g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx - bw / 2 + 5, y + bh / 2 - 6, C.ink, 'left', fs, 700, g);
+  if (forced) cube2(cx - bw / 2, y - bh / 2, bw, bh); else { g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx - bw / 2 + 5, y + bh / 2 - 6, C.ink, 'left', fs, 700, g); }
   if (sh.vec) {
     const q = quantities(), [vr, ar] = vref(), mL = Math.min(110, H * .2), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL;
     const fo = forceAcc(); let lc = Math.abs(fo.c) > 1e-9 ? cl(fo.c / ar) : null; if (lc != null && Math.abs(lc) < 14) lc = Math.sign(lc) * 14;
-    vecs2(cx, y, 0, 1, 1, 0, { r: bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fs + 1);
+    vecs2(cx, y, 0, 1, 1, 0, { r: forced ? bw * .7 : bh / 2, v: cl(q.v / vr), a: cl(q.a / ar), c: lc, f: forced && p.F0 > 0 ? cl(fo.f / ar) : null }, fs + 1);
   }
   G2.hit = { x: cx - bw / 2, y: y - bh / 2, w: bw, h: bh }; G2.obj = { x: cx, y, r: bh / 2 }; G2.s = s; G2.cx = cx; G2.cy = yO; G2.sg = 1; G2.M = null;
 }
@@ -1800,7 +1824,7 @@ function draw2DPend() {
   if (sh.labels) txt('ℓ', px + (bx - px) * (forced ? .74 : .5) + (th >= 0 ? -10 : 10), py + (by - py) * (forced ? .74 : .5), ink2, 'center', 14, 600, g);
   // máy bên trái đẩy kéo dây qua một lò xo nhẹ, tạo mômen tuần hoàn τ quanh điểm treo
   if (forced) {
-    const d = Lpx * .5, ay = py + d, mh = Math.max(12, Math.min(26, Lpx * .08, W * .05)), gap = Math.max(34, Math.min(80, W * .1)), tip = Math.max(96, px - d * Math.sin(Math.min(ampD, 35 * D)) - gap), Mw = Math.min(200, tip - 20), x0 = tip - Mw, sy = ay + mh * 1.3;
+    const d = Lpx * .5, ay = py + d, mh = Math.max(12, Math.min(36, Lpx * .085, W * .05)), gap = Math.max(34, Math.min(80, W * .1)), tip = Math.max(96, px - d * Math.sin(Math.min(ampD, 35 * D)) - gap), Mw = Math.min(mh * 8.5, tip - 20), x0 = tip - Mw, sy = ay + mh * 1.4;
     const r = p.tau0 > 0 ? Mw * (.025 + .045 * Math.min(1, p.tau0 / .05)) : 0;
     g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(x0 - 6, sy, Mw + 2, 7); g.fillRect(x0 - 12, sy - 34, 6, 68); hatch2(x0 - 18, sy - 34, 6, 68, ink2);
     const ex = tip + motor2(tip, ay, Mw, mh, r, motorTh(), sy), qx = px + d * Math.sin(th), qy = py + d * Math.cos(th), L = Math.hypot(qx - ex, qy - ay);
@@ -2129,7 +2153,8 @@ function drawRes() {
   txt('A', 10, (T + B) / 2 - 3, C.f, 'left', 18, 600); txt(sp ? 'cm' : '°', 10, (T + B) / 2 + 14, C.ink2, 'left', 11.5);
   gx.save(); gx.beginPath(); gx.rect(L, T, GW - L - R, B - T); gx.clip();
   const curve = (bb, col, dash, lw) => { gx.strokeStyle = col; gx.lineWidth = lw; gx.setLineDash(dash); gx.beginPath(); for (let i = 0; i <= 360; i++) { const f = fmax * i / 360 + 1e-6, x = X(f), y = Y(amp(f, bb)); i ? gx.lineTo(x, y) : gx.moveTo(x, y); } gx.stroke(); gx.setLineDash([]); };
-  curve(b, C.f, [], 2.5);
+  { const q = gx.createLinearGradient(0, T, 0, B); q.addColorStop(0, S.proj ? 'rgba(168,107,0,.28)' : 'rgba(255,209,102,.34)'); q.addColorStop(1, 'rgba(255,209,102,0)'); gx.fillStyle = q; gx.beginPath(); gx.moveTo(X(0), B); for (let i = 0; i <= 360; i++) { const f = fmax * i / 360 + 1e-6; gx.lineTo(X(f), Y(amp(f, b))); } gx.lineTo(X(fmax), B); gx.fill(); }
+  curve(b, C.f, [], 3);
   gx.strokeStyle = C.w; gx.setLineDash([3, 4]); gx.beginPath(); gx.moveTo(X(f0), T); gx.lineTo(X(f0), B); gx.stroke(); gx.setLineDash([]);
   gx.restore();
   txt('f₀', X(f0) + 6, B - 8, C.w, 'left', 14, 700);
