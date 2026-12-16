@@ -88,6 +88,7 @@ body.proj .seg button[aria-pressed=true]{color:#fff}
 .credit{align-items:center}
 .crIn{flex:none;font-size:20px;line-height:1.25;white-space:nowrap;text-align:center;padding:.3em 1em;border-radius:999px;border:1px solid var(--line);background:var(--card2)}
 .crIn b,.crFoot b,.crLine b,.phCredit b{font-weight:500;color:var(--ink)}
+.crIn i{font-style:normal;white-space:pre}.crIn br{display:none}.crIn.two{border-radius:12px;padding:.15em .6em}.crIn.two i{display:none}.crIn.two br{display:inline}
 .credit.off .crIn{visibility:hidden}
 .crFoot{display:none;font-size:14px;line-height:1.35;color:var(--ink3);text-align:center;margin-top:7px}.crFoot.on{display:block}
 .crLine{margin:0 0 14px;font-size:17px;color:var(--ink2);border-left:3px solid var(--f);padding:2px 0 2px 10px}
@@ -399,7 +400,7 @@ body.proj .tbtn.p{color:#fff}
 #stage{grid-row:1}
 #playbar{grid-row:2}
 #readBox{grid-row:3;min-height:0}
-@media (max-width:1500px){.brand small{display:none}}
+@media (max-width:1300px){.brand b{font-size:15.5px;letter-spacing:0}.brand{gap:7px}.brand svg{width:30px;height:30px}}
 @media (max-width:1240px){#topbar .lbl{display:none}}
 @media (max-width:1700px) and (min-width:821px){body.mF:not(.nog) #graphPick .lab{display:none}body.mF:not(.nog) #graphPick{padding-left:8px}body.mF:not(.nog) #gChips{gap:4px}body.mF:not(.nog) .gchip{padding:0 9px 0 6px;gap:5px;font-size:13.5px}body.mF:not(.nog) .gchip .dot{width:15px;height:15px}body.mF:not(.nog) .gsep{margin:0 1px}}
 @media (max-width:1100px) and (min-width:821px){#presetSel{width:150px}.pchip{padding:0 11px}#graphPick .lab small{display:none}.brand b{font-size:15px}.gchip{padding:0 10px 0 7px;gap:5px;font-size:13.5px}}
@@ -622,7 +623,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <button data-mode="forced" aria-pressed="false"><span class="mw">Dao động</span> <span class="mw">cưỡng bức</span></button>
   </div>
   <div id="phSub"></div>
-  <div class="credit" id="credit"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
+  <div class="credit" id="credit"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
   <button class="ibtn sq" id="btnProj" aria-label="Chế độ máy chiếu" data-tip="Chế độ máy chiếu: nền sáng, tương phản cao (phím P)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="phl">Nền sáng cho máy chiếu</span></button>
   <button class="ibtn sq" id="btnFull" aria-label="Toàn màn hình" data-tip="Toàn màn hình (phím F)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="ibtn hl" id="btnHelp" data-tip="Hướng dẫn sử dụng từng tính năng (phím G)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="lbl">Hướng dẫn</span></button>
@@ -637,7 +638,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
   </div>
   <span class="dsep"></span>
   <div id="chips" role="group" aria-label="Thông số: bấm một nút để chỉnh"></div>
-  <div class="credit" id="credit2" aria-hidden="true"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
+  <div class="credit" id="credit2" aria-hidden="true"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
   <button class="ibtn sq" id="btnDefaults" aria-label="Về thông số mặc định" data-tip="Đưa các thông số về giá trị ban đầu (giữ nguyên loại dao động)"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/><path d="M12 8v4l2.5 2"/></svg></button>
   <span class="dsep"></span>
   <button class="ibtn" id="btnLayers" aria-expanded="false" aria-label="Hiển thị" data-tip="Bật/tắt vectơ, bút ghi, vật so sánh, thước đo và chế độ ẩn để học sinh dự đoán"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Hiển thị</span></button>
@@ -1916,7 +1917,7 @@ function resize() {
 }
 roLater(resize).observe(stage);
 // tên tác giả: ưu tiên thanh trên cùng; không đủ chỗ thì chuyển xuống chỗ trống của hàng thông số; vẫn không đủ thì ghi dưới bảng số đo
-function fitCredit() { const ok = c => { const e = c.firstElementChild; if (!c.offsetWidth) return false; for (let f = 15; f >= 13; f--) { e.style.fontSize = f + 'px'; if (e.offsetWidth <= c.clientWidth - 8) return true; } return false; };   // chữ to nhất còn vừa chỗ (13–15 px)
+function fitCredit() { const ok = c => { const e = c.firstElementChild; if (!c.offsetWidth) return false; for (const [f, two] of [[15, 0], [14, 0], [13, 0], [14, 1], [13, 1], [12, 1], [11, 1]]) { e.style.fontSize = f + 'px'; e.classList.toggle('two', !!two); if (e.offsetWidth <= c.clientWidth - 8) return true; } return false; };   // chữ to nhất còn vừa chỗ (13–15 px); không đủ thì xuống hai dòng
   const a = $('#credit'), b = $('#credit2'), A = ok(a), B = !A && ok(b); a.classList.toggle('off', !A); b.classList.toggle('off', !B); $('#credit3').classList.toggle('on', !A && !B); }
 { const ro = roLater(fitCredit); ['#topbar', '#parBar', '#chips'].forEach(q => ro.observe($(q))); }
 addEventListener('resize', () => { applyLW(); placeTheoryWin(); closePop(); setLayerPop(false); hideTip(); if (tourI >= 0) place(tst(TOUR[tourI])); });
