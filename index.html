@@ -14,9 +14,8 @@
    LAYOUT (theo góp ý của giáo viên): cột mô hình hẹp bên mép trái; hàng nút thông số nằm ngang, bấm nút mới mở
    thanh trượt; phần còn lại dành cho đồ thị, chọn tối đa 4 đồ thị cùng lúc (điện thoại 2); tất cả gói trong một màn hình, không cuộn trang
    COLOUR and TYPE: nền đêm #04070e; x xanh băng, v xanh lục, a cam san hô, W tím nhạt; Be Vietnam Pro */
-:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#ff7a59;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:clamp(300px,29vw,470px);--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark}
+:root{--bg:#04070e;--ink:#e6f1ff;--ink2:#a9bcd3;--ink3:#7a8ea8;--card:rgba(10,19,35,.92);--card2:rgba(120,210,255,.05);--glass2:#0e1a2e;--line:rgba(120,210,255,.18);--line2:rgba(120,210,255,.36);--acc:#38d6ff;--x:#38d6ff;--v:#5dffa8;--a:#ff7a59;--w:#d9c8ff;--g:#c38bff;--f:#ffd166;--fc:#ff6b9d;--r:14px;--gap:10px;--lw:56vw;--ts:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.6);color-scheme:dark}
 body.proj{--bg:#e6edf5;--ink:#0b1626;--ink2:#2f4157;--ink3:#52637a;--card:#fff;--card2:rgba(10,60,120,.04);--glass2:#fff;--line:rgba(20,40,70,.16);--line2:rgba(20,40,70,.34);--acc:#0a6fb8;--x:#0a6fb8;--v:#0e8a48;--a:#c43d1c;--w:#5b3fb3;--g:#7a3fd0;--f:#a86b00;--fc:#c2185b;--ts:0 0 3px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.8);color-scheme:light}
-body.wide{--lw:clamp(360px,54vw,1000px)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden}
 body{background:radial-gradient(80% 70% at 15% 0%,rgba(20,80,125,.32),transparent 62%),var(--bg);color:var(--ink);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -31,6 +30,28 @@ body.proj .solid{box-shadow:0 10px 34px rgba(20,40,70,.22)}
 /* khung một trang: không cuộn */
 #app{height:100vh;height:100dvh;display:grid;grid-template-columns:var(--lw) 0 minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top top top" "par par par" "mod spl gra";gap:var(--gap);column-gap:calc(var(--gap) / 2);padding:var(--gap);padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));overflow:hidden}
 /* khe kéo đổi kích thước: rê vào thấy vạch sáng, nhấn giữ rồi kéo */
+/* đóng hẳn một bên: kéo khe sát mép hoặc bấm mũi tên trên khe */
+@media (min-width:821px){
+ body.pM #app,body.pM.nog:not(.ph) #app,body.pM.nog.gcol:not(.ph) #app{grid-template-columns:minmax(0,1fr) 0 0;padding-right:20px}
+ body.pG #app{grid-template-columns:0 0 minmax(0,1fr);padding-left:20px}
+ body.pM #graphArea,body.pG #modelCol{display:none}
+ body.pM.nog:not(.ph) #splitM{display:block}
+ body.rdclose #readBox{display:none}
+}
+.sb{position:absolute;left:50%;width:18px;height:44px;margin-left:-9px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--glass2);color:var(--ink2);cursor:pointer;z-index:2}
+.sb:hover{color:var(--acc);border-color:var(--acc)}
+.sb svg{width:14px;height:14px}
+#sbL{top:calc(50% - 104px)}#sbR{top:calc(50% + 60px)}
+body.pG #sbL,body.pM #sbR{display:none}
+#rdGrip{position:absolute;left:50%;bottom:-1px;width:84px;height:14px;margin-left:-42px;padding:0;border:0;background:transparent;cursor:row-resize;touch-action:none}
+#rdGrip::after{content:"";position:absolute;left:19px;right:19px;top:5px;height:4px;border-radius:3px;background:var(--line2)}
+#rdGrip:hover::after{background:var(--acc);left:4px;right:4px}
+#phSub{display:none}
+body.only2d #dimSeg,body.only2d #viewSeg,body.only2d #phDimWrap,body.only2d #phViewWrap{display:none}
+#oriSeg[hidden]{display:none}
+#oriSeg button{display:inline-flex;align-items:center;gap:5px}#oriSeg svg{width:15px;height:15px}
+.gsep{width:1px;height:26px;background:var(--line2);flex:none;margin:0 5px}
+@media (max-width:820px){#rdGrip,.sb{display:none}}
 .split{position:relative;touch-action:none;z-index:6;outline:none}
 #splitM{grid-area:spl;cursor:col-resize}
 #splitM::before{content:"";position:absolute;top:0;bottom:0;left:-9px;right:-9px}
@@ -190,7 +211,7 @@ body.proj .views,body.proj .stTop .mini{background:rgba(255,255,255,.88)}
 .views button{border:0;background:transparent;color:var(--ink2);padding:3px 9px;border-radius:8px;cursor:pointer;font-size:13px;min-height:30px;white-space:nowrap}
 .views button[aria-pressed=true]{color:var(--acc);background:rgba(56,214,255,.16);font-weight:600}
 .stTop .mini{background:rgba(4,10,20,.62);border-color:var(--line);width:34px;height:34px}
-#playbar{flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--line)}
+#playbar{position:relative;z-index:4;flex:none;display:flex;align-items:center;gap:6px;padding:7px 10px;border-top:1px solid var(--line)}
 .pb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0;flex:none}
 .pb:hover{border-color:var(--line2)}
 .pb.main{width:46px;height:46px;background:var(--acc);color:#021320;border:0;box-shadow:0 0 22px rgba(56,214,255,.4)}
@@ -374,7 +395,7 @@ body.proj .tbtn.p{color:#fff}
 #readBox{grid-row:3;min-height:0}
 @media (max-width:1240px){#topbar .lbl{display:none}.brand small{display:none}}
 @media (max-width:1100px) and (min-width:821px){#presetSel{width:150px}.pchip{padding:0 11px}#graphPick .lab small{display:none}.brand b{font-size:15px}.gchip{padding:0 10px 0 7px;gap:5px;font-size:13.5px}}
-@media (max-width:1180px) and (min-width:821px){.brand>div{display:none}#topbar .seg button{padding:6px 10px}}
+@media (max-width:1180px) and (min-width:821px){.brand>div{display:none}#topbar .seg button,#modTabs button{padding:6px 9px}.tl{display:none}.ts{display:inline}}
 /* màn hình thấp (laptop nhỏ, điện thoại xoay ngang) */
 @media (max-height:640px) and (min-width:821px){
  :root{--gap:6px}
@@ -406,6 +427,7 @@ body.proj .tbtn.p{color:#fff}
  #splitM{cursor:row-resize}#splitM::before{left:0;right:0;top:-10px;bottom:-10px}#splitM::after{width:46px;height:4px}#splitM:hover::after,#splitM.drag::after,#splitM:focus-visible::after{width:96px;height:4px}
  #topbar{flex-wrap:wrap;gap:6px;padding:6px;min-height:0}
  .brand{display:none}.tl{display:none}.ts{display:inline}
+ body:not(.ph) #modTabs{flex:none}body:not(.ph) #modTabs button{flex:none;padding:5px 9px}
  #stage .stTop{justify-content:flex-end}
  #modTabs{flex:1 1 auto}
  #modTabs button{flex:1;padding:5px 6px;font-size:13.5px;min-height:34px}
@@ -466,6 +488,15 @@ body.ph #app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(
 body.ph.win #app{grid-template-rows:auto var(--mh,minmax(0,46fr)) 0 minmax(0,54fr) auto}
 body.ph:not(.win) #splitM{display:none}
 body.ph #parBar{display:none}
+body.ph #phSub{display:flex;gap:4px;flex:1 1 100%;order:6}
+body.ph #phSub .views button{min-height:34px;padding:3px 7px}
+body.ph #oriSeg svg,body.ph .gx{display:none}
+body.ph #topbar{flex-wrap:wrap}
+body.ph #modeSeg{order:1;flex:1 1 calc(100% - 60px)!important;width:auto!important}
+body.ph #btnHelp{order:2;flex:0 0 44px}
+body.ph #modTabs{flex:1 1 auto}
+body.ph #modTabs button{flex:1 1 auto;min-width:max-content;padding:4px 3px!important;font-size:12.5px!important}
+body.ph #oriSeg{flex:none}body.ph #oriSeg button{min-width:max-content;font-size:12.5px}
 body.ph #topbar{padding:4px;gap:4px}
 body.ph #modTabs button{font-size:14px}
 body.ph #modeSeg button[aria-pressed=false]{color:var(--ink)}
@@ -577,15 +608,12 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#38d6ff" stroke-opacity=".5"/><path d="M4 16c2.4-7 5.6-7 8 0s5.6 7 8 0 5.6-7 8 0" fill="none" stroke="#38d6ff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="2.4" fill="#5dffa8"/></svg>
     <div><b>Mô phỏng dao động</b><small>Vật lí 11 KNTT · Chương 1: Dao động</small></div>
   </div>
-  <div class="seg" id="modTabs" role="group" aria-label="Chọn mô hình">
-    <button data-mod="spring" aria-pressed="true"><span class="tl">Con lắc lò xo</span><span class="ts">Lò xo</span></button>
-    <button data-mod="pendulum" aria-pressed="false">Con lắc đơn</button>
-  </div>
-  <div class="seg" id="modeSeg" role="group" aria-label="Nội dung: dao động điều hoà, tắt dần, cưỡng bức">
+  <div class="seg" id="modeSeg" role="group" aria-label="Ba nhóm: dao động điều hoà, tắt dần, cưỡng bức">
     <button data-mode="free" aria-pressed="true"><span class="mw">Dao động</span> <span class="mw">điều hoà</span></button>
     <button data-mode="damped" aria-pressed="false"><span class="mw">Dao động</span> <span class="mw">tắt dần</span></button>
     <button data-mode="forced" aria-pressed="false"><span class="mw">Dao động</span> <span class="mw">cưỡng bức</span></button>
   </div>
+  <div id="phSub"></div>
   <div class="credit" id="credit"><div class="crIn"><span>Tác giả: <b>Giáo sư Minh &amp; Tiến sĩ Huy</b></span><span>THPT Trần Quốc Toản · Tỉnh Đồng Tháp</span></div></div>
   <button class="ibtn sq" id="btnProj" aria-label="Chế độ máy chiếu" data-tip="Chế độ máy chiếu: nền sáng, tương phản cao (phím P)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="phl">Nền sáng cho máy chiếu</span></button>
   <button class="ibtn sq" id="btnFull" aria-label="Toàn màn hình" data-tip="Toàn màn hình (phím F)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -594,6 +622,11 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
 
 <section id="parBar" class="card" aria-label="Thông số">
   <button type="button" id="presetSel" aria-haspopup="dialog" aria-controls="scnWin" data-tip="Mở bảng các tình huống dạy học dựng sẵn"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="pl" id="presetLbl">Kịch bản dạy…</span></button>
+  <div class="seg" id="modTabs" role="group" aria-label="Chọn phần nhỏ">
+    <button data-topic="survey" aria-pressed="true"><span class="tl">Khảo sát dao động điều hoà</span><span class="ts">Khảo sát</span></button>
+    <button data-topic="pendulum" aria-pressed="false">Con lắc đơn</button>
+    <button data-topic="spring" aria-pressed="false">Con lắc lò xo</button>
+  </div>
   <span class="dsep"></span>
   <div id="chips" role="group" aria-label="Thông số: bấm một nút để chỉnh"></div>
   <div class="credit" id="credit2" aria-hidden="true"><div class="crIn"><span>Tác giả: <b>Giáo sư Minh &amp; Tiến sĩ Huy</b></span><span>THPT Trần Quốc Toản · Tỉnh Đồng Tháp</span></div></div>
@@ -607,6 +640,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <div class="vignette"></div>
     <div id="eBar" aria-hidden="true"><span class="t">W</span><div class="eb"><i class="wt"></i><i class="wd"></i><b class="w0"></b></div><span class="lt">Wt</span><span class="lv">Wđ</span></div>
     <div class="stTop">
+      <div class="views" id="oriSeg" role="group" aria-label="Phương dao động"><button data-ori="h" aria-pressed="true" data-tip="Dao động theo phương ngang"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Ngang</button><button data-ori="v" aria-pressed="false" data-tip="Dao động theo phương thẳng đứng"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Đứng</button></div>
       <div class="views" id="dimSeg" role="group" aria-label="Kiểu mô hình"><button data-dim="2d" aria-pressed="false" data-tip="Mô hình 2D vẽ phẳng như hình trong SGK, nhẹ máy, vẫn kéo vật được (phím D)">2D</button><button data-dim="3d" aria-pressed="true" data-tip="Mô hình 3D: xoay, phóng to bằng chuột hoặc ngón tay (phím D)">3D</button></div>
       <div class="views" id="viewSeg" role="group" aria-label="Góc nhìn 3D">
         <button data-view="3d" aria-pressed="true" data-tip="Góc nhìn nghiêng 3D">Nghiêng</button>
@@ -614,7 +648,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
         <button data-view="top" aria-pressed="false" data-tip="Nhìn từ trên: vết bút ghi trên băng giấy chính là đồ thị x(t)">Trên</button>
       </div>
       <span class="spacer"></span>
-      <button class="mini" id="btnWide" aria-pressed="false" aria-label="Phóng to mô hình" data-tip="Mở rộng cột mô hình khi cần quan sát kĩ, bấm lại để thu về (phím M)"><svg class="i" viewBox="0 0 24 24" id="icoWide"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
+      <button class="mini" id="btnWide" aria-pressed="false" aria-label="Phóng to mô hình" data-tip="Đóng đồ thị để mô hình chiếm cả màn hình, bấm lại để mở đồ thị (phím M)"><svg class="i" viewBox="0 0 24 24" id="icoWide"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button>
     </div>
   </div>
   <div id="playbar">
@@ -624,23 +658,24 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <select class="msel" id="speedSel" aria-label="Tốc độ phát" data-tip="Tốc độ phát: chiếu chậm để quan sát kĩ"></select>
     <button type="button" class="tclock" id="clock" data-tip="Bấm để nhập thời điểm t bất kì (giây, không âm): mô phỏng tính tới đúng lúc đó rồi dừng lại">t = 0,00 s</button>
     <input id="clockIn" class="tclockIn" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" aria-label="Nhập thời điểm t (giây)" hidden>
+    <button type="button" id="rdGrip" aria-label="Đóng hoặc mở bảng số đo" aria-expanded="true" data-tip="Kéo xuống để đóng bảng số đo, kéo lên để mở (hoặc bấm)"></button>
   </div>
   <div id="readBox" aria-label="Số đo trực tiếp"><div id="readBody"></div><div class="crFoot" id="credit3">Tác giả: <b>Giáo sư Minh &amp; Tiến sĩ Huy</b><br>THPT Trần Quốc Toản · Tỉnh Đồng Tháp</div><div class="veil" data-unveil><div><b>Đang ẩn số đo</b>Học sinh dự đoán trước, nhấn để hiện lại</div></div></div>
 </section>
 
-<div id="splitM" class="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Kéo để đổi kích thước cột mô hình" data-tip="Kéo để thu hẹp hoặc mở rộng khung mô hình, vùng đồ thị co giãn theo · bấm đúp để về mặc định"></div>
+<div id="splitM" class="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Kéo để đổi kích thước cột mô hình" data-tip="Kéo để đổi kích thước · kéo sát mép để đóng hẳn một bên · bấm đúp để về mặc định"><button type="button" class="sb" id="sbL" aria-label="Mở rộng đồ thị"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sb" id="sbR" aria-label="Mở rộng mô hình"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
 <section id="graphArea" aria-label="Đồ thị">
   <div id="graphPick" class="card">
     <button type="button" id="gToggle" class="gtog" aria-expanded="true" aria-controls="gChips" aria-label="Chọn đồ thị" data-tip="Chọn đồ thị · bấm lại để thu gọn"><svg class="i" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M6 15c2-6 4-6 6 0s4 6 6 0"/></svg></button>
-    <span class="lab">Đồ thị<small id="gMax">chọn tối đa 4</small></span>
+    <span class="lab">Đồ thị</span>
     <div id="gChips" role="group" aria-label="Chọn đồ thị hiển thị"></div>
   </div>
   <div id="notice" role="status"></div>
   <div id="graphs">
-    <div class="gslot card" id="slot0"><div class="gh"><h2></h2><div class="leg"></div><button class="mini help" aria-label="Giải thích đồ thị" data-tip=""><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
-    <div class="gslot card" id="slot1"><div class="gh"><h2></h2><div class="leg"></div><button class="mini help" aria-label="Giải thích đồ thị" data-tip=""><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
-    <div class="gslot card" id="slot2"><div class="gh"><h2></h2><div class="leg"></div><button class="mini help" aria-label="Giải thích đồ thị" data-tip=""><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
-    <div class="gslot card" id="slot3"><div class="gh"><h2></h2><div class="leg"></div><button class="mini help" aria-label="Giải thích đồ thị" data-tip=""><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
+    <div class="gslot card" id="slot0"><div class="gh"><h2></h2><div class="leg"></div><button class="mini gx" aria-label="Đóng đồ thị này" data-tip="Đóng đồ thị này"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
+    <div class="gslot card" id="slot1"><div class="gh"><h2></h2><div class="leg"></div><button class="mini gx" aria-label="Đóng đồ thị này" data-tip="Đóng đồ thị này"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
+    <div class="gslot card" id="slot2"><div class="gh"><h2></h2><div class="leg"></div><button class="mini gx" aria-label="Đóng đồ thị này" data-tip="Đóng đồ thị này"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
+    <div class="gslot card" id="slot3"><div class="gh"><h2></h2><div class="leg"></div><button class="mini gx" aria-label="Đóng đồ thị này" data-tip="Đóng đồ thị này"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="gb"><canvas></canvas><div class="ccap"></div></div><div class="veil" data-unveil><div><b>Đang ẩn đồ thị</b>Học sinh dự đoán hình dạng đồ thị, nhấn để hiện lại</div></div></div>
   </div>
 </section>
 <!-- điện thoại dọc: mỗi nút ở đáy bật một cửa sổ, mỗi lúc chỉ một cửa sổ; không chọn gì thì mô hình chiếm hết chỗ -->
@@ -651,7 +686,7 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <div id="phPar" class="phPane" data-pane="p"><div class="phScroll"><div id="phParTop"></div><div id="phParList"></div></div></div>
     <div id="phRead" class="phPane" data-pane="r"><div id="phNoteSlot"></div></div>
     <div id="phDisp" class="phPane" data-pane="d"><div class="phScroll">
-      <div class="phSec">Kiểu mô hình</div><div id="phDimSlot"></div>
+      <div id="phDimWrap"><div class="phSec">Kiểu mô hình</div><div id="phDimSlot"></div></div>
       <div id="phViewWrap"><div class="phSec">Góc nhìn 3D</div><div id="phViewSlot"></div></div>
       <div id="phLayerSlot"></div>
       <div class="phSec">Màn hình</div><div id="phProjSlot"></div>
@@ -735,16 +770,25 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { ret
 
 /* ================= TRẠNG THÁI ================= */
 const S = {
-  module: 'spring', mode: 'free', speed: 0.5, running: true, view: '3d', proj: false, predict: false, wide: false,
-  graphs: ['x', 'v'], hx: null, lw: null, mh: null, gfr: {},
+  module: 'spring', topic: 'survey', freeTopic: 'survey', ori: { survey: 'h', spring: 'h' }, pane: 'both', mode: 'free', speed: 0.5, running: true, view: '3d', proj: false, predict: false, wide: false,
+  graphs: ['x', 'v'], gmem: { 1: ['x', 'v'], 2: ['E', 'Wx'] }, hx: null, lw: null, mh: null, gfr: {},
   // ic: cách đặt điều kiện ban đầu. Lò xo: 'phase' (A, φ) | 'edge' (thả từ biên) | 'center' (đẩy từ VTCB) | 'custom' (x₀, v₀). Con lắc: 'edge' | 'custom'
   // dmp: kiểu lực cản khi tắt dần (lò xo): 'visc' lực cản môi trường −b·v | 'fric' ma sát trượt μmg | 'both' cả hai
   autoStop: 'none',
   sp: { m: 0.4, k: 40, A: 0.05, phi: 0, ic: 'phase', x0: 0.05, v0: 0, b: 0.6, dmp: 'visc', mu: 0.05, F0: 0.2, f: 1.4, phF: 0, dphi: Math.PI / 2, x0f: 0 },
   pd: { L: 1.0, m: 0.2, a0: 8 * D, g: 9.81, b: 0.03, side: 1, ic: 'edge', v0: 0.2, tau0: 0.02, f: 0.45, phF: 0 },
-  show: { vec: true, circle: false, ghost: false, trace: false, labels: true, ebar: true }
+  show: { vec: true, circle: false, ghost: false, trace: false, labels: true, ebar: true, scirc: true }
 };
-const DEF = JSON.parse(JSON.stringify({ sp: S.sp, pd: S.pd }));   // thông số mặc định để khôi phục
+// Khảo sát dao động điều hoà: chỉ có viên bi, đặt trực tiếp A, φ, T (k suy từ m và T); con lắc lò xo giữ bộ thông số riêng
+const SP = { spring: S.sp, survey: { ...S.sp, m: 0.1, k: 0.1 * Math.PI * Math.PI, A: 0.1 } };
+S.sp = SP.survey;
+const isSurvey = () => S.topic === 'survey';
+const isVert = () => S.module === 'spring' && S.ori[S.topic] === 'v';
+const DL_MAX = 0.25;   // m, độ dãn lớn nhất của lò xo treo ở VTCB (giữ hình vẽ và lò xo hợp lí)
+const dl0 = () => S.sp.m * GRAV / S.sp.k;   // độ dãn của lò xo treo tại vị trí cân bằng
+const kMin = () => S.topic === 'spring' && isVert() ? Math.max(5, Math.ceil(S.sp.m * GRAV / DL_MAX)) : 5;
+const mMax = () => S.topic === 'spring' && isVert() ? Math.min(2, Math.max(.1, Math.floor(S.sp.k * DL_MAX / GRAV * 20 + 1e-9) / 20)) : 2;
+const DEF = JSON.parse(JSON.stringify({ sp: SP.spring, survey: SP.survey, pd: S.pd }));   // thông số mặc định để khôi phục
 
 /* ================= VẬT LÍ ================= */
 const GRAV = 9.81;   // gia tốc trọng trường dùng cho phản lực mặt sàn (ma sát của con lắc lò xo nằm ngang)
@@ -906,11 +950,12 @@ window.__sim = { S, sim, Phys, buf, advance, resetSim, Tref, quantities };
 const ALL = ['free', 'damped', 'forced'];
 const PARAMS = {
   spring: [
-    { id: 'm', sym: 'm', bs: .05, label: 'Khối lượng m', unit: 'kg', min: .1, max: 2, step: .05, get: () => S.sp.m, set: v => S.sp.m = v, fmt: v => fx(v, 2), reset: true, modes: ALL, tip: 'Khối lượng của vật. m càng lớn thì vật càng “ì”, dao động càng chậm: T = 2π√(m/k).' },
-    { id: 'k', sym: 'k', bs: 5, label: 'Độ cứng k', unit: 'N/m', min: 5, max: 200, step: 1, get: () => S.sp.k, set: v => S.sp.k = v, fmt: v => fx(v, 0), reset: true, modes: ALL, tip: 'Độ cứng của lò xo: lực đàn hồi F = −k·x. Lò xo càng cứng thì dao động càng nhanh.' },
+    { id: 'm', sym: 'm', bs: .05, label: 'Khối lượng m', unit: 'kg', min: .1, max: mMax, step: .05, get: () => S.sp.m, set: v => { if (isSurvey()) S.sp.k *= v / S.sp.m; S.sp.m = v; }, fmt: v => fx(v, 2), reset: true, modes: ALL, tip: 'Khối lượng của vật.' },
+    { id: 'Ts', sym: 'T', bs: .1, label: 'Chu kì T', unit: 's', min: .5, max: 5, step: .05, get: () => Math.round(TAU / Phys.w0(S.sp) * 1000) / 1000, set: v => S.sp.k = S.sp.m * (TAU / v) ** 2, fmt: v => fx(v, 2), reset: true, modes: ['free'], when: isSurvey, tip: 'Thời gian vật thực hiện một dao động toàn phần. Tần số góc ω = 2π/T, tần số f = 1/T.' },
+    { id: 'k', sym: 'k', bs: 5, label: 'Độ cứng k', unit: 'N/m', min: kMin, max: 200, step: 1, get: () => S.sp.k, set: v => S.sp.k = v, fmt: v => fx(v, 0), reset: true, modes: ALL, when: () => !isSurvey(), tip: 'Độ cứng của lò xo: lực đàn hồi F = −k·x. Lò xo càng cứng thì dao động càng nhanh.' },
     { id: 'A', sym: () => S.mode === 'damped' ? 'A₀' : 'A', bs: .5, label: () => S.mode === 'damped' ? 'Biên độ đầu A₀' : 'Biên độ A', unit: 'cm', min: .5, max: 10, step: .1, get: () => S.sp.A * 100, set: v => S.sp.A = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'phase', tip: 'Độ lệch lớn nhất khỏi vị trí cân bằng O. Có thể kéo trực tiếp vật trong khung 3D. Trong dao động điều hoà, chu kì không phụ thuộc biên độ.' },
     { id: 'phi', sym: 'φ', bs: 15, inUnit: '°', label: 'Pha ban đầu φ', unit: '', min: -180, max: 180, step: 1, get: () => Math.round(S.sp.phi / D), set: v => S.sp.phi = v * D, fmt: v => (v % 15 === 0 ? piFrac(v / 15) : fx(v, 0) + '°'), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'phase', tip: 'Trạng thái lúc t = 0: x₀ = A·cos φ, v₀ = −ωA·sin φ. φ = 0: thả từ biên dương; φ = −π/2: đẩy vật từ O theo chiều dương. Chỉnh từng 1°; cũng có thể kéo vật hoặc kéo điểm M trên vòng tròn lượng giác.' },
-    { id: 'x0', sym: 'x₀', bs: .5, label: 'Li độ ban đầu x₀', unit: 'cm', min: -10, max: 10, step: .1, get: () => Math.round(S.sp.x0 * 1000) / 10, set: v => S.sp.x0 = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'edge' || S.sp.ic === 'custom', tip: 'Vị trí của vật lúc t = 0, tính từ vị trí cân bằng O (chiều dương sang phải). Có thể kéo trực tiếp vật trong khung 3D.' },
+    { id: 'x0', sym: 'x₀', bs: .5, label: 'Li độ ban đầu x₀', unit: 'cm', min: -10, max: 10, step: .1, get: () => Math.round(S.sp.x0 * 1000) / 10, set: v => S.sp.x0 = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'edge' || S.sp.ic === 'custom', tip: 'Vị trí của vật lúc t = 0, tính từ vị trí cân bằng O (theo chiều dương của trục Ox). Có thể kéo trực tiếp vật trong khung 3D.' },
     { id: 'v0', sym: 'v₀', bs: 5, label: 'Vận tốc ban đầu v₀', unit: 'cm/s', min: () => -vmaxSpring(), max: () => vmaxSpring(), step: 1, get: () => Math.round(S.sp.v0 * 100), set: v => S.sp.v0 = v / 100, fmt: v => fx(v, 0), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'center' || S.sp.ic === 'custom', tip: 'Vận tốc truyền cho vật lúc t = 0; dấu + là theo chiều dương. Biên độ A = √(x₀² + v₀²/ω²). Giới hạn để biên độ không vượt 15 cm.' },
     { id: 'b', sym: 'b', bs: .1, chip: false, label: 'Hệ số lực cản b', unit: 'kg/s', min: 0, max: () => Math.max(10, Math.ceil(5 * Math.sqrt(S.sp.k * S.sp.m))), step: .05, get: () => S.sp.b, set: v => S.sp.b = v, fmt: v => fx(v, 2), reset: false, modes: ['damped', 'forced'], tip: 'Hệ số cản: lực cản tỉ lệ với vận tốc Fc = −b·v (như cản của không khí, của dầu). b = 2√(km) là cản tới hạn.' },
     { id: 'mu', sym: 'μ', bs: .005, chip: false, label: 'Hệ số ma sát trượt μ', unit: '', min: 0, max: .3, step: .005, get: () => S.sp.mu, set: v => S.sp.mu = v, fmt: v => fx(v, 3), reset: false, modes: ['damped'], tip: 'Ma sát giữa vật và mặt sàn: lực ma sát trượt có độ lớn μmg không đổi, luôn ngược chiều chuyển động.' },
@@ -954,12 +999,13 @@ const PRESETS = {
     { m: 'forced', d: 'Mômen ngoại lực tuần hoàn có f = f₀, giống đẩy xích đu đúng nhịp: biên độ tăng dần.', n: 'Cộng hưởng (xích đu)', f: () => { S.mode = 'forced'; S.pd.b = 0.03; S.pd.tau0 = 0.01; S.pd.a0 = 2 * D; S.pd.phF = 0; S.pd.f = Math.round(Math.sqrt(S.pd.g / S.pd.L) / TAU * 100) / 100; S.graphs = ['x', 'res']; } }
   ]
 };
-const onlyFreeSpring = () => S.module === 'spring' && S.mode === 'free';
+const onlyFreeSpring = () => S.topic === 'spring' && S.mode === 'free' && !isVert(), notFlat = () => S.topic === 'pendulum' || (S.topic === 'spring' && !isVert());
 const LAYERS = [
+  { id: 'scirc', l: 'Đường tròn', s: 'Đường tròn lượng giác có điểm M chuyển động tròn đều; tắt đi thì viên bi chạy rộng hết khung.', only: isSurvey },
   { id: 'vec', l: 'Vectơ v, a', s: 'Mũi tên vận tốc và gia tốc gắn trên vật.' },
-  { id: 'trace', l: 'Bút ghi x(t)', s: 'Vết bút ghi trên băng giấy chạy chính là đồ thị x(t). Xem rõ nhất ở góc nhìn Trên.' },
+  { id: 'trace', l: 'Bút ghi x(t)', s: 'Vết bút ghi trên băng giấy chạy chính là đồ thị x(t). Xem rõ nhất ở góc nhìn Trên.', only: notFlat },
   { id: 'ghost', l: 'Vật so sánh', s: 'Thêm vật thứ hai màu tím dao động lệch pha Δφ; hiện cả trên vòng tròn lượng giác.', only: onlyFreeSpring },
-  { id: 'circle', l: 'Vòng tròn 3D', s: 'Vẽ thêm vòng tròn ngay trên vật trong cảnh 3D, có đường chiếu xuống vật.', only: onlyFreeSpring },
+  { id: 'circle', l: 'Vòng tròn', s: 'Vẽ thêm đường tròn lượng giác ngay trên vật, có đường chiếu xuống vật.', only: onlyFreeSpring },
   { id: 'ebar', l: 'Thanh năng lượng', s: 'Cột năng lượng cạnh mô hình: phần lục là động năng Wđ, phần lam là thế năng Wt; vạch đứt là cơ năng lúc đầu.' },
   { id: 'labels', l: 'Thước, mốc', s: 'Thước chia 1 cm, các mốc O, −A, +A (con lắc đơn: phương thẳng đứng, biên độ góc, cung quỹ đạo) và nhãn.' },
   { id: 'predict', l: 'Ẩn để đoán', s: 'Che số đo và đồ thị để học sinh dự đoán trước, nhấn vào chỗ bị che để hiện lại.' }
@@ -1367,8 +1413,12 @@ function size2D() {
   G2.dpr = Math.min(devicePixelRatio || 1, 2); G2.W = W; G2.H = H; cv2.style.width = W + 'px'; cv2.style.height = H + 'px';
   const bw = Math.round(W * G2.dpr), bh = Math.round(H * G2.dpr); if (cv2.width !== bw) cv2.width = bw; if (cv2.height !== bh) cv2.height = bh;
 }
-function setDim(v) {
-  S.dim = v; document.body.classList.toggle('d2', v === '2d'); store.set('ddh-dim', v); hideTip();
+// phần khảo sát và lò xo đứng chỉ có hình 2D; sang phần khác thì trở lại kiểu đã chọn
+const only2D = () => isSurvey() || isVert();
+function setDim(v, keep) {
+  if (!keep) { if (only2D()) return; S.dimPref = v; store.set('ddh4-dim', v); }
+  v = only2D() ? '2d' : S.dimPref; document.body.classList.toggle('only2d', only2D());
+  S.dim = v; document.body.classList.toggle('d2', v === '2d'); hideTip();
   $$('#dimSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dim === v));
   if (v === '2d') size2D();
 }
@@ -1399,7 +1449,7 @@ function draw2D() {
   for (let y = 12; y < H; y += 24) { g.beginPath(); g.moveTo(0, y + .5); g.lineTo(W, y + .5); g.stroke(); }
   G2.hit = null; G2.obj = null;
   const mob = isMobile(); G2.top = mob ? 10 : ($('#stage .stTop').offsetHeight || 34) + 14; G2.bot = mob && !phOn ? ($('#playbar').offsetHeight || 48) + 4 : 8;
-  if (S.module === 'spring') draw2DSpring(); else draw2DPend();
+  if (S.module !== 'spring') draw2DPend(); else if (isSurvey()) draw2DSurvey(); else if (isVert()) draw2DVert(); else draw2DSpring();
   if (G2.obj) {
     if (drag && drag.d2 && drag.val) { const t = dragLbl.element.textContent; g.font = '600 13px "Be Vietnam Pro",system-ui,sans-serif'; const tw = g.measureText(t).width + 18, ty = Math.max(G2.top - 6, 30); g.fillStyle = C.box; g.strokeStyle = C.acc; g.lineWidth = 1; g.beginPath(); g.roundRect(W / 2 - tw / 2, ty - 17, tw, 24, 8); g.fill(); g.stroke(); txt(t, W / 2, ty, C.ink, 'center', 13, 600, g); }
     else if (G2.hover && !drag) txt(S.module === 'pendulum' ? 'Kéo quả nặng để đặt góc lệch ban đầu' : S.mode === 'forced' || S.sp.ic !== 'phase' ? 'Kéo để đặt li độ ban đầu x₀' : 'Kéo: trong ±A đổi pha, ra ngoài tăng A', Math.min(W - 8, Math.max(8, G2.obj.x)), Math.max(56, G2.obj.y - G2.obj.r - 26), C.acc, 'center', 12.5, 600, g);
@@ -1502,6 +1552,111 @@ function draw2DSpring() {
     txt('băng giấy: vết bút là đồ thị x(t)', x2 - 4, yS + stripH - 6, C.ink3, 'right', 11, 500, g);
   }
 }
+/* ---- Khảo sát dao động điều hoà: viên bi trên trục Ox và đường tròn lượng giác, không vẽ lò xo ---- */
+function ball2(x, y, rr) {
+  const g = g2, gr = g.createRadialGradient(x - rr * .35, y - rr * .35, 1, x, y, rr);
+  gr.addColorStop(0, '#ffffff'); gr.addColorStop(.35, S.proj ? '#7db9e8' : '#a9ecff'); gr.addColorStop(1, S.proj ? '#0a5d9c' : '#0f9cc8');
+  g.fillStyle = gr; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.fill();
+}
+// trục Ox có vạch chia từng cm; P đổi li độ (m) thành điểm trên hình, (nx, ny) là phía đặt vạch và số
+function axis2(P, lim, nx, ny, ex) {
+  const g = g2, a = P(-lim), b = P(lim), L = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / L, uy = (b[1] - a[1]) / L;
+  arrow2(a[0] - ux * ex, a[1] - uy * ex, b[0] + ux * (ex + 14), b[1] + uy * (ex + 14), C.ink2, 1.6);
+  if (S.show.labels) { const n = Math.round(lim * 100); g.strokeStyle = C.ink2; g.lineWidth = 1; for (let c = -n; c <= n; c++) { const q = P(c / 100), h = c % 5 ? 5 : 10; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(q[0] + nx * h, q[1] + ny * h); g.stroke(); } }
+}
+function draw2DSurvey() {
+  const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, vt = isVert(), A = p.A, lim = .1, R0 = W < 440 ? 11 : 16;
+  const top = !vt && W > 620 ? 26 : G2.top, bot = H - G2.bot, right = W - (sh.ebar && !S.predict ? 44 : 12), gapA = Math.max(36, Math.min(60, (bot - top) * .1)), circ = sh.scirc, th = Phys.w0(p) * sim.t + p.phi, fs = W < 440 ? 12 : 15;
+  let P, C0 = null, s;
+  if (!vt) {
+    const rowB = R0 + 46, pad = R0 + 26;   // phần dưới trục: vectơ a, số đo trên trục
+    s = (right - 12 - 2 * pad) / (2 * lim);
+    if (circ) s = Math.min(s, (bot - top - rowB - R0 - gapA - 14) / (2 * lim));
+    s = Math.max(s, 120);
+    const cx = (right + 12) / 2, used = circ ? 2 * lim * s + gapA + R0 + rowB : 0, y0 = circ ? top + (bot - top - used) / 2 : 0;
+    const ya = circ ? y0 + 2 * lim * s + gapA + R0 : (top + bot) / 2;
+    if (circ) C0 = [cx, y0 + 8 + lim * s];
+    P = x => [cx + x * s, ya];
+  } else {
+    const pad = R0 + 22, gap = W < 440 ? 34 : 70, col = W < 440 ? 70 : 120;   // cột bên phải trục: vectơ và số đo
+    s = (bot - top - 2 * pad) / (2 * lim);
+    if (circ) s = Math.min(s, (right - 12 - gap - col - 24) / (2 * lim));
+    s = Math.max(s, 120);
+    const cy = (top + bot) / 2, tot = circ ? 2 * lim * s + gap + col : 0, x0 = (12 + right - tot) / 2;
+    const xa = circ ? x0 + 2 * lim * s + gap : (12 + right) / 2 - 20;
+    if (circ) C0 = [x0 + lim * s, cy];
+    P = x => [xa, cy - x * s];   // chiều dương hướng lên, cùng chiều với đồ thị x-t
+  }
+  const b = P(sim.y), O = P(0), pa = P(A), pn = P(-A);
+  axis2(P, lim, vt ? 1 : 0, vt ? 0 : 1, R0 + 4);
+  { const e = P(lim); if (vt) txt('x (cm)', e[0] + 12, e[1] - R0 - 8, C.ink2, 'left', fs - 2, 500, g); else txt('x (cm)', e[0] + R0 + 5, e[1] - 11, C.ink2, 'left', fs - 2, 500, g); }
+  if (sh.labels) {
+    const mk = (q, t, col) => vt ? txt(t, q[0] + R0 + 8, q[1] + 5, col, 'left', fs, 700, g) : txt(t, q[0], q[1] + R0 + 17, col, 'center', fs, 700, g);
+    mk(O, 'O', C.ink); mk(pa, 'A', C.x); mk(pn, '−A', C.x);
+    g.fillStyle = C.ink; g.beginPath(); g.arc(O[0], O[1], 3.5, 0, TAU); g.fill();
+  }
+  if (C0) {   // đường tròn lượng giác: trục gốc của góc song song với Ox nên hình chiếu của M lên Ox đúng là vị trí viên bi
+    const [cx, cy] = C0, R = A * s, dir = q => vt ? [cx - R * Math.sin(q), cy - R * Math.cos(q)] : [cx + R * Math.cos(q), cy - R * Math.sin(q)];
+    const M = dir(th), e0 = vt ? -Math.PI / 2 : 0, ph = ((th % TAU) + TAU) % TAU, ra = Math.min(34, R * .3);
+    g.fillStyle = S.proj ? 'rgba(10,111,184,.05)' : 'rgba(56,214,255,.05)'; g.strokeStyle = C.x; g.lineWidth = 2.2; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.stroke();
+    dash2(vt ? cx : cx - R, vt ? cy + R : cy, vt ? cx : cx + R, vt ? cy - R : cy, C.ink3, 1.2, [4, 4]);
+    dash2(vt ? cx - R : cx, vt ? cy : cy - R, vt ? cx + R : cx, vt ? cy : cy + R, C.ink3, 1, [2, 5]);
+    if (ph > .02) { g.strokeStyle = C.f; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, ra, e0, e0 - ph, true); g.stroke(); }
+    if (R > 70) { const m = ph / 2, q = ra + 26, l = vt ? [cx - q * Math.sin(m), cy - q * Math.cos(m)] : [cx + q * Math.cos(m), cy - q * Math.sin(m)]; txt('ωt+φ', l[0], l[1] + 5, C.f, 'center', fs - 2, 600, g); }
+    g.strokeStyle = C.x; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cx, cy); g.lineTo(M[0], M[1]); g.stroke();
+    dash2(M[0], M[1], b[0], b[1], C.ink, 1.5, [6, 5]);
+    g.fillStyle = C.ink; g.beginPath(); g.arc(cx, cy, 3.5, 0, TAU); g.fill();
+    ball2(M[0], M[1], R0 * .62);
+    const ox = (M[0] - cx) / R, oy = (M[1] - cy) / R; txt('M', M[0] + ox * 20, M[1] + oy * 20 + 5, C.ink, 'center', fs, 700, g);
+    G2.M = { x: M[0], y: M[1], cx, cy };
+  } else G2.M = null;
+  ball2(b[0], b[1], R0);
+  if (sh.vec) {
+    const q = quantities(), [vr, ar] = vref(), mL = Math.min(150, Math.max(60, A * s * .7)), lv = q.v / vr * mL, la = q.a / ar * mL, o1 = R0 + 12;
+    const put = (l, off, col, n) => {
+      if (vt) { const x = b[0] + off; arrow2(x, b[1], x, b[1] - l, col, 3.2); if (Math.abs(l) > 8) txt(n, x + 9, b[1] - l + 4, col, 'left', fs + 1, 700, g); }
+      else { const y = b[1] + off; arrow2(b[0], y, b[0] + l, y, col, 3.2); if (Math.abs(l) > 8) txt(n, b[0] + l + Math.sign(l) * 11, y + 5, col, 'center', fs + 1, 700, g); }
+    };
+    if (vt) { put(lv, R0 + 42, C.v, 'v'); put(la, R0 + 68, C.a, 'a'); } else { put(lv, -o1, C.v, 'v'); put(la, R0 + 36, C.a, 'a'); }
+  }
+  G2.hit = { x: b[0], y: b[1], r: R0 + 12 }; G2.obj = { x: b[0], y: b[1], r: R0 }; G2.s = s; G2.cx = O[0]; G2.cy = O[1]; G2.sg = -1;
+}
+/* ---- con lắc lò xo treo thẳng đứng: O là vị trí cân bằng, chiều dương hướng xuống, lò xo dãn sẵn Δℓ₀ = mg/k ---- */
+function draw2DVert() {
+  const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, forced = S.mode === 'forced', dl = dl0(), env = envAmp();
+  const ampM = forced ? circRef() : env != null ? env : p.A;
+  const XV = drag && G2.XV ? G2.XV : (G2.XV = (forced ? Math.max(1.7 * circRef(), Math.abs(sim.y)) : p.A) > .055 ? (forced ? XLIM : .11) : .06), L0 = XV + .02;
+  const top = G2.top + 12, bot = H - G2.bot, bw = Math.max(34, Math.min(64, W * .075)), bh = bw * .8, fs = W < 440 ? 12 : 14;
+  const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
+  const cx = W * .44, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : 110);   // rx: trục Ox và thước
+  // giá treo
+  g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(cx - 80, top - 8, 160, 8); hatch2(cx - 80, top - 16, 160, 8, C.ink2);
+  // trục Ox hướng xuống
+  arrow2(rx, yO - XV * s, rx, Math.min(bot, yO + XV * s + 12), C.ink2, 1.6); txt('x (cm)', rx + 14, Math.min(bot, yO + XV * s + 10), C.ink2, 'left', fs - 2, 500, g);
+  if (sh.labels) {
+    const n = Math.floor(XV * 100 + 1e-9); g.strokeStyle = C.ink2; g.lineWidth = 1; for (let c = -n; c <= n; c++) { const q = Y(c / 100); g.beginPath(); g.moveTo(rx, q); g.lineTo(rx + (c % 5 ? 5 : 10), q); g.stroke(); }
+    const xl = cx - bw / 2 - 22, xd = xl - (forced ? 54 : 34);
+    dash2(xl, yO, rx, yO, C.ink3, 1.2); txt('O', rx + 16, yO + 5, C.ink, 'left', fs + 1, 700, g);
+    if (!forced) { [-1, 1].forEach(q => { const v = Y(q * ampM); if (ampM * s > 14) { dash2(cx - bw / 2 - 6, v, rx, v, C.x, 1.2, [3, 4]); txt(q < 0 ? '−A' : 'A', rx + 16, v + 5, C.x, 'left', fs + 1, 700, g); } }); }
+    // vị trí lò xo không biến dạng và độ dãn Δℓ₀ ở vị trí cân bằng
+    dash2(xd - 8, yN, cx + bw / 2 + 8, yN, C.w, 1.3, [6, 4]); dash2(xd - 8, yO, xl, yO, C.ink3, 1.2);
+    if (dl * s > 12) { g.strokeStyle = C.w; g.lineWidth = 1.6; g.beginPath(); g.moveTo(xd, yN); g.lineTo(xd, yO); g.moveTo(xd - 4, yN); g.lineTo(xd + 4, yN); g.moveTo(xd - 4, yO); g.lineTo(xd + 4, yO); g.stroke(); }
+    txt('Δℓ₀', xd - 10, (yN + yO) / 2 - 2, C.w, 'right', fs + 1, 700, g); txt(fx(dl * 100, 1) + ' cm', xd - 10, (yN + yO) / 2 + 15, C.w, 'right', fs - 2, 500, g);
+  }
+  // lò xo và vật: tâm vật ở li độ x
+  g.save(); g.translate(cx, top); g.rotate(Math.PI / 2); coil2(0, Math.max(10, y - bh / 2 - top), 0, bw * .26, 13, S.proj ? '#4a5d75' : '#b8c8dc', 2); g.restore();
+  if (sh.labels) txt('k', cx + bw * .26 + 10, top + Math.max(14, (y - bh / 2 - top) * .3), C.ink2, 'left', fs, 600, g);
+  g.fillStyle = S.proj ? '#d3e4f3' : '#123a52'; g.strokeStyle = C.x; g.lineWidth = 2; g.beginPath(); g.roundRect(cx - bw / 2, y - bh / 2, bw, bh, 6); g.fill(); g.stroke(); txt('m', cx, y + 5, C.ink, 'center', fs + 1, 700, g);
+  if (sh.vec) {
+    const q = quantities(), [vr, ar] = vref(), mL = Math.min(110, H * .2), cl = v => Math.max(-1.4, Math.min(1.4, v)) * mL;
+    const put = (l, x, col, n, side) => { arrow2(x, y, x, y + l, col, 3); if (Math.abs(l) > 8) txt(n, x + side * 8, y + l + 4, col, side > 0 ? 'left' : 'right', fs + 1, 700, g); };
+    put(cl(q.v / vr), cx + bw / 2 + 14, C.v, 'v', 1); put(cl(q.a / ar), cx + bw / 2 + (W < 440 ? 32 : 44), C.a, 'a', 1);
+    const fo = forceAcc();
+    if (Math.abs(fo.c) > 1e-9) { let l = cl(fo.c / ar); if (Math.abs(l) < 14) l = Math.sign(l) * 14; put(l, cx - bw / 2 - 12, C.fc, 'Fc', -1); }
+    if (forced && p.F0 > 0) put(cl(fo.f / ar), cx - bw / 2 - (W < 440 ? 34 : 44), C.f, 'F', -1);
+  }
+  G2.hit = { x: cx - bw / 2, y: y - bh / 2, w: bw, h: bh }; G2.obj = { x: cx, y, r: bh / 2 }; G2.s = s; G2.cx = cx; G2.cy = yO; G2.sg = 1; G2.M = null;
+}
 function draw2DPend() {
   const g = g2, W = G2.W, H = G2.H, p = S.pd, sh = S.show, forced = S.mode === 'forced';
   const envA = envAmp(), amp = forced ? circRef() : envA != null ? envA : Phys.pAmp(p), ampD = Math.max(25 * D, Math.min(Math.PI / 2, (forced ? circRef() : Phys.pAmp(p)) * 1.1));
@@ -1550,19 +1705,25 @@ function draw2DPend() {
     txt('τ', px + (c >= 0 ? r + 6 : -r - 6), py + r + 4, C.w, c >= 0 ? 'left' : 'right', 13, 700, g);
   }
 }
+// kéo điểm M trên đường tròn: đổi pha ban đầu, hút về các góc đặc biệt
+function dragM(x, y) {
+  const dx = x - G2.M.cx, dy = y - G2.M.cy; let deg = (isVert() ? Math.atan2(-dx, -dy) : Math.atan2(-dy, dx)) / D;
+  const n = Math.round(deg / 15) * 15; deg = Math.abs(deg - n) < 3 ? n : Math.round(deg); if (deg <= -180) deg += 360;
+  S.sp.phi = deg * D; resetSim(); syncSlider('phi'); dragLbl.element.textContent = 'φ = ' + phiLabel(S.sp.phi); drag.val = true;
+}
 const pos2 = e => { const r = cv2.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 function hit2D(x, y) { const h = G2.hit; if (!h) return false; if (h.r) return Math.hypot(x - h.x, y - h.y) < h.r; return x >= h.x - 8 && x <= h.x + h.w + 8 && y >= h.y - 8 && y <= h.y + h.h + 8; }
 cv2.addEventListener('pointerdown', e => {
   if (S.dim !== '2d' || (e.pointerType === 'mouse' && e.button !== 0)) return;
-  const [x, y] = pos2(e); if (!hit2D(x, y)) return;
+  const [x, y] = pos2(e), onM = isSurvey() && G2.M && Math.hypot(x - G2.M.x, y - G2.M.y) < 24; if (!hit2D(x, y) && !onM) return;
   e.preventDefault(); e.stopPropagation(); hideTip();
-  drag = { id: e.pointerId, d2: true, was: S.running, val: null, offPx: S.module === 'spring' ? x - G2.obj.x : 0, lastX: sim.y, dir: sim.v < 0 ? -1 : sim.v > 0 ? 1 : (sim.y > 0 ? -1 : 1) };
+  drag = { id: e.pointerId, d2: true, M: onM && !hit2D(x, y), was: S.running, val: null, offPx: S.module !== 'spring' ? 0 : isVert() ? y - G2.obj.y : x - G2.obj.x, lastX: sim.y, dir: sim.v < 0 ? -1 : sim.v > 0 ? 1 : (sim.y > 0 ? -1 : 1) };
   S.running = false; setPlayIcon(); cv2.style.cursor = 'grabbing'; try { cv2.setPointerCapture(e.pointerId); } catch (er) { }
 });
 cv2.addEventListener('pointermove', e => {
   const [x, y] = pos2(e);
-  if (drag && drag.d2) { if (e.pointerId !== drag.id) return; if (S.module === 'spring') dragSpring(Math.max(-XDRAG, Math.min(XDRAG, (x - drag.offPx - G2.cx) / G2.s))); else dragPend(Math.atan2(x - G2.px, y - G2.py)); return; }
-  if (e.pointerType === 'mouse') { const h = hit2D(x, y); if (h !== G2.hover) { G2.hover = h; cv2.style.cursor = h ? 'grab' : ''; } }
+  if (drag && drag.d2) { if (e.pointerId !== drag.id) return; if (drag.M) dragM(x, y); else if (S.module === 'spring') dragSpring(Math.max(-XDRAG, Math.min(XDRAG, isVert() ? G2.sg * (y - drag.offPx - G2.cy) / G2.s : (x - drag.offPx - G2.cx) / G2.s))); else dragPend(Math.atan2(x - G2.px, y - G2.py)); return; }
+  if (e.pointerType === 'mouse') { const h = hit2D(x, y) || !!(isSurvey() && G2.M && Math.hypot(x - G2.M.x, y - G2.M.y) < 24); if (h !== G2.hover) { G2.hover = h; cv2.style.cursor = h ? 'grab' : ''; } }
 });
 cv2.addEventListener('pointerleave', () => { if (!drag) { G2.hover = false; cv2.style.cursor = ''; } });
 cv2.addEventListener('lostpointercapture', e => { if (drag && drag.d2 && e.pointerId === drag.id) endDrag(); });
@@ -1606,14 +1767,19 @@ roLater(resize).observe(stage);
 function fitCredit() { const ok = c => c.offsetWidth > 0 && c.firstElementChild.scrollWidth <= c.clientWidth + 1; const a = $('#credit'), b = $('#credit2'), A = ok(a), B = !A && ok(b); a.classList.toggle('off', !A); b.classList.toggle('off', !B); $('#credit3').classList.toggle('on', !A && !B); }
 { const ro = roLater(fitCredit); ['#topbar', '#parBar', '#chips'].forEach(q => ro.observe($(q))); }
 addEventListener('resize', () => { applyLW(); placeTheoryWin(); closePop(); setLayerPop(false); hideTip(); if (tourI >= 0) place(tst(TOUR[tourI])); });
-function setWide(v) { S.wide = v; applyLW(); closePop(); setLayerPop(false); }
-const LW_MIN = 240, GRAPH_MIN = 380;
+// ba trạng thái: 'both' hai bên, 'M' chỉ mô hình, 'G' chỉ đồ thị
+function setPane(p) {
+  S.pane = p; S.wide = p === 'M'; document.body.classList.toggle('pM', p === 'M'); document.body.classList.toggle('pG', p === 'G');
+  closePop(); setLayerPop(false); hideTip(); applyLW();
+}
+const setWide = v => setPane(v ? 'M' : 'both');
+const LW_MIN = 300, GRAPH_MIN = 380;
 const clampLW = v => Math.max(LW_MIN, Math.min(innerWidth - GRAPH_MIN, v));
 function applyLW() {
-  const a = $('#app'); document.body.classList.toggle('wide', S.wide);
-  if (!S.wide && S.lw) a.style.setProperty('--lw', Math.round(clampLW(S.lw)) + 'px'); else a.style.removeProperty('--lw');
+  const a = $('#app'); 
+  if (S.lw) a.style.setProperty('--lw', Math.round(clampLW(S.lw)) + 'px'); else a.style.removeProperty('--lw');
   if (isMobile() && S.mh) a.style.setProperty('--mh', Math.round(S.mh) + 'px'); else a.style.removeProperty('--mh');
-  const b = $('#btnWide'); b.setAttribute('aria-pressed', S.wide); b.setAttribute('aria-label', S.wide ? 'Thu cột mô hình' : 'Phóng to mô hình');
+  const b = $('#btnWide'); b.setAttribute('aria-pressed', S.wide); b.setAttribute('aria-label', S.wide ? 'Mở lại đồ thị' : 'Phóng to mô hình');
   $('#icoWide').innerHTML = S.wide ? '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M10 14l-7 7"/>' : '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/>';
 }
 // kéo một khe: ghi lại kích thước lúc bắt đầu, mỗi lần di chuột tính lại; nhả tay thì lưu
@@ -1628,16 +1794,27 @@ function dragHandle(el, axis, onStart, onMove, onEnd) {
 }
 {
   const sm = $('#splitM');
-  const start = e => { const m = $('#modelCol').getBoundingClientRect(), g = phPaneEl().getBoundingClientRect(); return { x: e ? e.clientX : 0, y: e ? e.clientY : 0, w: m.width, h: m.height, room: m.height + g.height }; };
+  const start = e => { const m = $('#modelCol').getBoundingClientRect(), g = phPaneEl().getBoundingClientRect(); return { pane: S.pane, lw: S.lw, x: e ? e.clientX : 0, y: e ? e.clientY : 0, w: m.width, h: m.height, room: m.height + g.height }; };
   const move = (st, dx, dy) => {
     if (isMobile()) S.mh = Math.max(150, Math.min(st.room - 150, st.h + dy));
-    else { S.lw = clampLW(st.w + dx); S.wide = false; }
+    else {   // kéo sát mép thì đóng hẳn bên đó, kéo ngược lại thì mở ra
+      const w = (S0 => S0 === 'M' ? innerWidth - 30 : S0 === 'G' ? 0 : st.w)(st.pane) + dx, p = w < 170 ? 'G' : w > innerWidth - 220 ? 'M' : 'both';
+      S.lw = p === 'both' ? clampLW(w) : st.lw; if (p !== S.pane) setPane(p);
+    }
     applyLW();
   };
-  dragHandle(sm, isMobile() ? 'y' : 'x', start, (ev, st) => move(st, ev.clientX - st.x, ev.clientY - st.y), () => store.set('ddh-lw', S.lw ? String(Math.round(S.lw)) : ''));
-  sm.addEventListener('dblclick', () => { S.lw = S.mh = null; S.wide = false; applyLW(); store.set('ddh-lw', ''); toast('Đã đưa khung mô hình về kích thước mặc định'); });
-  sm.addEventListener('keydown', e => { const k = e.key, d = { ArrowLeft: -24, ArrowRight: 24, ArrowUp: -24, ArrowDown: 24 }[k]; if (!d) return; e.preventDefault(); e.stopPropagation(); const st = start(); move(st, d, d); store.set('ddh-lw', S.lw ? String(Math.round(S.lw)) : ''); });
+  dragHandle(sm, isMobile() ? 'y' : 'x', start, (ev, st) => move(st, ev.clientX - st.x, ev.clientY - st.y), () => store.set('ddh4-lw', S.lw ? String(Math.round(S.lw)) : ''));
+  sm.addEventListener('dblclick', () => { S.lw = S.mh = null; setPane('both'); store.set('ddh4-lw', ''); toast('Đã đưa khung mô hình về kích thước mặc định'); });
+  sm.addEventListener('keydown', e => { const k = e.key, d = { ArrowLeft: -24, ArrowRight: 24, ArrowUp: -24, ArrowDown: 24 }[k]; if (!d) return; e.preventDefault(); e.stopPropagation(); const st = start(); move(st, d, d); store.set('ddh4-lw', S.lw ? String(Math.round(S.lw)) : ''); });
 }
+
+// mũi tên trên khe: bấm một cái là đóng hẳn một bên, bấm chiều ngược lại để mở ra
+[['#sbL', 'G', 'M'], ['#sbR', 'M', 'G']].forEach(([q, to, from]) => { const b = $(q); b.addEventListener('pointerdown', e => e.stopPropagation()); b.addEventListener('dblclick', e => e.stopPropagation()); b.onclick = () => setPane(S.pane === from ? 'both' : to); });
+/* bảng số đo: kéo tay nắm xuống để đóng, kéo lên để mở, hoặc bấm */
+function setRdClose(v) { document.body.classList.toggle('rdclose', v); $('#rdGrip').setAttribute('aria-expanded', String(!v)); store.set('ddh4-rdc', v ? '1' : '0'); hideTip(); }
+{ const el = $('#rdGrip'); let mv = false;
+  dragHandle(el, 'y', e => { mv = false; return e.clientY; }, (ev, y0) => { const d = ev.clientY - y0; if (Math.abs(d) > 18) { mv = true; setRdClose(d > 0); } });
+  el.addEventListener('click', () => { if (mv) { mv = false; return; } setRdClose(!document.body.classList.contains('rdclose')); }); }
 
 /* ================= VẼ ĐỒ THỊ ================= */
 let C = {};
@@ -1650,26 +1827,20 @@ function txt(s, x, y, col, al = 'left', size = 12, w = 400, g = gx) { g.save(); 
 // lề chung cho mọi đồ thị theo thời gian: hai khung xếp chồng có trục t thẳng hàng
 const GL = 66, GR = 16, GT = 10, GBM = 22;
 
+// hai nhóm; mỗi lần chỉ hiện tối đa 2 đồ thị của cùng một nhóm
 const GDEF = [
-  { id: 'x', c: 'x', chip: () => S.module === 'spring' ? 'x(t)' : 'α(t)', title: () => S.module === 'spring' ? 'x(t) · Li độ theo thời gian' : 'α(t) · Li độ góc theo thời gian',
-    help: () => 'Đồ thị li độ là đường hình sin: đọc biên độ (độ cao đỉnh) và chu kì T (khoảng cách hai đỉnh liền nhau). Mép phải là thời điểm hiện tại. Rê chuột hoặc chạm lên đồ thị để đọc giá trị, vạch đọc hiện cùng thời điểm trên mọi đồ thị theo thời gian.' },
-  { id: 'v', c: 'v', chip: () => 'v(t)', title: () => 'v(t) · Vận tốc theo thời gian',
-    help: () => 'Vận tốc sớm pha π/2 so với li độ: v = 0 khi vật ở biên, |v| lớn nhất khi vật qua vị trí cân bằng. Chọn cùng x(t) để thấy hai đồ thị lệch nhau một phần tư chu kì.' },
-  { id: 'a', c: 'a', chip: () => S.module === 'spring' ? 'a(t)' : 'aₜ(t)', title: () => S.module === 'spring' ? 'a(t) · Gia tốc theo thời gian' : 'aₜ(t) · Gia tốc tiếp tuyến theo thời gian',
-    help: () => 'Gia tốc ngược pha với li độ (a = −ω²x): khi li độ cực đại thì gia tốc cực tiểu và ngược lại. Chọn cùng x(t) để so sánh.' },
-  { id: 'E', c: 'w', chip: () => 'Năng lượng', title: () => 'Năng lượng · Wđ, Wt, W theo thời gian',
-    help: () => 'Động năng (xanh lục) và thế năng (xanh lam) chuyển hoá qua lại với chu kì T/2; cơ năng W (tím) không đổi khi không có lực cản và giảm dần khi dao động tắt dần.' },
-  { id: 'circ', c: 'acc', chip: () => 'Vòng tròn LG', title: () => 'Vòng tròn lượng giác',
-    help: () => 'Điểm M chuyển động tròn đều, góc quay là pha (ωt + φ). Hình chiếu P của M lên trục x là li độ của vật. Ở dao động điều hoà, kéo điểm M để đổi pha ban đầu φ (hút về các góc đặc biệt).' },
-  { id: 'res', c: 'a', chip: () => 'Cộng hưởng', title: () => S.module === 'spring' ? 'Cộng hưởng · biên độ A theo tần số lực f' : 'Cộng hưởng · biên độ góc α theo tần số lực f', ok: () => S.mode === 'forced', no: 'Chỉ có ở dao động cưỡng bức',
-    help: () => 'Biên độ ổn định theo tần số ngoại lực, vẽ từ công thức lí thuyết với b hiện tại, b/2 và 2b. Chấm cam là f đang chọn, vòng xanh là biên độ đo được trên mô phỏng.' }
+  { id: 'x', c: 'x', grp: 1, chip: () => (S.module === 'spring' ? 'x' : 'α') + ' - t' },
+  { id: 'v', c: 'v', grp: 1, chip: () => 'v - t' },
+  { id: 'a', c: 'a', grp: 1, chip: () => 'a - t' },
+  { id: 'E', c: 'w', grp: 2, chip: () => 'W - t' },
+  { id: 'Wx', c: 'w', grp: 2, chip: () => 'W - ' + (S.module === 'spring' ? 'x' : 'α') }
 ];
 const gdef = id => GDEF.find(g => g.id === id);
 const TIME = ['x', 'v', 'a', 'E'];
 
 const SLOTS = [0, 1, 2, 3].map(i => {
   const el = $('#slot' + i), cv = el.querySelector('canvas');
-  const s = { i, el, cv, gb: el.querySelector('.gb'), cap: el.querySelector('.ccap'), h: el.querySelector('h2'), leg: el.querySelector('.leg'), help: el.querySelector('.mini.help'), g: cv.getContext('2d'), W: 0, H: 0, dpr: 1, id: null, legKey: null };
+  const s = { i, el, cv, gb: el.querySelector('.gb'), cap: el.querySelector('.ccap'), h: el.querySelector('h2'), leg: el.querySelector('.leg'), x: el.querySelector('.mini.gx'), g: cv.getContext('2d'), W: 0, H: 0, dpr: 1, id: null, legKey: null };
   roLater(() => sizeSlot(s)).observe(s.gb);
   return s;
 });
@@ -1691,16 +1862,11 @@ function drawSlot(s) {
   if (!s.W || !s.H) return;
   gx = s.g; GW = s.W; GH = s.H;
   gx.setTransform(s.dpr, 0, 0, s.dpr, 0, 0); gx.clearRect(0, 0, GW, GH);
-  if (s.id === 'circ') drawCircle(s); else if (s.id === 'E') drawEnergy(); else if (s.id === 'res') drawRes(); else drawSeries(s.id);
+  if (s.id === 'E') drawEnergy(); else if (s.id === 'Wx') drawWx(); else drawSeries(s.id);
   const lg = legendFor(s.id); if (lg !== s.legKey) { s.legKey = lg; s.leg.innerHTML = lg; }
 }
-function legendFor(id) {
-  const sp = S.module === 'spring';
-  if (id === 'x') { if (sp && S.show.ghost && S.mode === 'free') return '<span style="color:var(--g)">- - vật so sánh (lệch pha Δφ)</span>'; if (!sp && S.mode === 'free') return '<span>- - điều hoà gần đúng</span>'; if (sp && S.mode === 'damped' && S.sp.dmp === 'fric') return '<span style="color:var(--w)">- - đường bao giảm đều (ma sát)</span>'; if (sp && S.mode === 'damped' && S.sp.dmp === 'visc' && bEff() > 0 && regime() === 'under') return '<span style="color:var(--w)">- - đường bao ±A₀e<sup>−γt</sup></span>'; return ''; }
-  if (id === 'E') return '<b style="color:var(--v)">Wđ</b><b style="color:var(--x)">Wt</b><b style="color:var(--w)">W = Wđ + Wt</b>';
-  if (id === 'res') return '<span>— b · - - b/2 · ··· 2b</span><span style="color:var(--a)">● f đang chọn</span><span style="color:var(--v)">○ A đo được</span>';
-  return '';
-}
+// chỉ giữ tên ba đường năng lượng để phân biệt màu, các đồ thị khác không chú thích
+function legendFor(id) { return id === 'E' || id === 'Wx' ? '<b style="color:var(--w)">W</b><b style="color:var(--v)">Wđ</b><b style="color:var(--x)">Wt</b>' : ''; }
 function timeAxis(top, bot) {
   const w = graphWin(), t0 = Math.max(0, sim.t - w), X = t => GL + (t - t0) / w * (GW - GL - GR);
   const st = niceStep(w, GW < 520 ? 4 : 8);
@@ -1754,7 +1920,7 @@ function hoverLine(ax, top, bot, rows) {
 function seriesDef(id) {
   const sp = S.module === 'spring', vr = vref();
   if (id === 'x') return sp ? { k: 'x', n: 'x', u: 'cm', m: 100, c: C.x, ref: circRef(), d: 'x2', dOn: S.show.ghost && S.mode === 'free', dc: C.g, dg: 2 }
-    : { k: 'x', n: 'α', u: '°', m: 180 / Math.PI, c: C.x, ref: circRef(), d: 'ref', dOn: S.mode === 'free', dc: C.ink2, dg: 2 };
+    : { k: 'x', n: 'α', u: '°', m: 180 / Math.PI, c: C.x, ref: circRef(), d: 'ref', dOn: false, dc: C.ink2, dg: 2 };
   if (id === 'v') return { k: 'v', n: 'v', u: 'cm/s', m: 100, c: C.v, ref: vr[0], dg: 1 };
   return { k: 'a', n: sp ? 'a' : 'aₜ', u: 'm/s²', m: 1, c: C.a, ref: vr[1], dg: 2 };
 }
@@ -1804,6 +1970,27 @@ function drawEnergy() {
   const f = v => fs(v * 1000);
   hoverLine(ax, T, B, [{ k: 'Wd', n: 'Wđ', u: 'mJ', c: C.v, Y, f }, { k: 'Wt', n: 'Wt', u: 'mJ', c: C.x, Y, f }, { k: 'W', n: 'W', u: 'mJ', c: C.w, Y, f }]);
 }
+// W theo li độ: Wt là parabol (lò xo), Wđ = W − Wt; tắt dần, cưỡng bức thì vẽ theo số liệu thật vừa chạy
+function drawWx() {
+  const T = GT, B = GH - GBM, sp = S.module === 'spring', p = sp ? S.sp : S.pd, free = S.mode === 'free', k = sp ? 100 : 1 / D;
+  const Wt = x => sp ? .5 * p.k * x * x : p.m * p.g * p.L * (1 - Math.cos(x)), now = quantities(), W0 = now.Wd + now.Wt;
+  let xm = free || S.mode === 'damped' ? circRef() : Math.abs(now.x), wm = free ? W0 : Math.max(W0, sim.W0);
+  if (!free) for (const q of buf) { const a = Math.abs(q.x), w = q.Wd + q.Wt; if (a > xm) xm = a; if (w > wm) wm = w; }
+  xm = Math.max(xm, 1e-4); const XM = xm * 1.12, ym = niceMax(wm * 1000 * 1.06), X = x => (GL + GW - GR) / 2 + x / XM * (GW - GL - GR) / 2, Y = w => B - w * 1000 / ym * (B - T);
+  gx.lineWidth = 1; gx.strokeStyle = C.line; gx.strokeRect(GL + .5, T + .5, GW - GL - GR - 1, B - T - 1);
+  [0, .5, 1].forEach(f => { const y = B - f * (B - T); gx.strokeStyle = f ? C.line : C.line2; gx.beginPath(); gx.moveTo(GL, y); gx.lineTo(GW - GR, y); gx.stroke(); txt(fa(ym * f), GL - 6, y + (f === 1 ? 10 : f ? 4 : -2), C.ink2, 'right', 11); });
+  const st = niceStep(2 * XM * k, GW < 520 ? 5 : 9);
+  for (let i = Math.ceil(-XM * k / st); i * st <= XM * k; i++) { const x = X(i * st / k); gx.strokeStyle = i ? C.line : C.line2; gx.beginPath(); gx.moveTo(x, T); gx.lineTo(x, B); gx.stroke(); if (x < GW - GR - 48 && x > GL + 8) txt(fa(i * st), x, B + 15, C.ink2, 'center', 11.5); }
+  txt(sp ? 'x (cm)' : 'α (°)', GW - GR, B + 15, C.ink2, 'right', 11.5); txt('W', 10, (T + B) / 2 - 3, C.w, 'left', 18, 600); txt('mJ', 10, (T + B) / 2 + 14, C.ink2, 'left', 11.5);
+  gx.save(); gx.beginPath(); gx.rect(GL, T, GW - GL - GR, B - T); gx.clip(); gx.lineWidth = 2.3;
+  const curve = (f, col, lim) => { gx.strokeStyle = col; gx.beginPath(); for (let i = 0; i <= 160; i++) { const x = -lim + 2 * lim * i / 160; i ? gx.lineTo(X(x), Y(f(x))) : gx.moveTo(X(x), Y(f(x))); } gx.stroke(); };
+  const trace = (f, col) => { gx.strokeStyle = col; gx.beginPath(); buf.forEach((q, i) => i ? gx.lineTo(X(q.x), Y(f(q))) : gx.moveTo(X(q.x), Y(f(q)))); gx.lineTo(X(now.x), Y(f(now))); gx.stroke(); };
+  curve(Wt, C.x, xm);
+  if (free) { curve(x => Math.max(0, W0 - Wt(x)), C.v, xm); curve(() => W0, C.w, xm); } else { gx.lineWidth = 1.6; trace(q => q.Wd, C.v); trace(q => q.Wd + q.Wt, C.w); }
+  dashG(X(now.x), T, B); [[now.Wt, C.x], [now.Wd, C.v], [W0, C.w]].forEach(([w, c]) => { gx.fillStyle = c; gx.beginPath(); gx.arc(X(now.x), Y(w), 4.5, 0, TAU); gx.fill(); });
+  gx.restore();
+}
+function dashG(x, a, b) { gx.strokeStyle = C.ink2; gx.lineWidth = 1; gx.setLineDash([4, 4]); gx.beginPath(); gx.moveTo(x, a); gx.lineTo(x, b); gx.stroke(); gx.setLineDash([]); }
 function drawRes() {
   const L = GL, R = GR, T = GT, B = GH - GBM, sp = S.module === 'spring', p = sp ? S.sp : S.pd;
   const f0 = (sp ? Phys.w0(p) : Math.sqrt(p.g / p.L)) / TAU, fmax = Math.max(2.4 * f0, p.f * 1.15, .5), b = Math.max(p.b, sp ? .02 : .002);
@@ -1947,7 +2134,7 @@ const IC = {
   pendulum: [['edge', 'Thả từ α₀', 'Thả từ góc α₀ (v₀ = 0)', 'Kéo lệch góc α₀ rồi thả nhẹ'], ['custom', 'α₀ và v₀', 'Tuỳ chọn α₀ và v₀', 'Kéo lệch góc α₀ rồi truyền thêm vận tốc v₀']]
 };
 const icNow = () => S.module === 'spring' ? S.sp.ic : S.pd.ic;
-const icOn = () => S.module === 'pendulum' || S.mode !== 'forced';
+const icOn = () => !isSurvey() && (S.module === 'pendulum' || S.mode !== 'forced');
 function setIC(v) {
   if (S.module === 'spring') {
     const p = S.sp, w = Phys.w0(p); syncIC();
@@ -1962,7 +2149,6 @@ function buildParams() {
   const defs = curDefs().filter(d => d.chip !== false);
   const ico = icOn() ? IC[S.module].find(o => o[0] === icNow()) : null;
   let h = (ico ? `<button type="button" class="pchip" id="c_ic" data-p="ic" aria-haspopup="dialog" aria-expanded="false" data-tip="Điều kiện ban đầu (lúc t = 0): bấm để chọn cách đặt"><span class="u">Ban đầu</span><b>${ico[1]}</b></button>` : '') + defs.map(d => `<button type="button" class="pchip" id="c_${d.id}" data-p="${d.id}" aria-haspopup="dialog" aria-expanded="false" data-tip="${esc(lab(d))}: bấm để chỉnh"><span class="sy">${symOf(d)}</span><b id="o_${d.id}">${d.fmt(d.get())}</b>${d.unit ? `<span class="u${d.unit === '°' ? ' tight' : ''}">${d.unit}</span>` : ''}</button>`).join('');
-  if (!dmpOn()) h += `<button type="button" class="pchip go" id="c_dmpGo" data-tip="Lực cản, ma sát chỉ có khi vật dao động tắt dần: bấm để chuyển sang dao động tắt dần và chỉnh">＋ Lực cản</button>`;
   if (dmpOn()) h += `<button type="button" class="pchip" id="c_dmp" data-p="dmp" aria-haspopup="dialog" aria-expanded="false" data-tip="Lực cản: chọn kiểu cản, mức cản nhanh hoặc chỉnh hệ số"><span class="u">Lực cản</span><b id="o_dmp">${dmpSummary()}</b></button>`;
   if (S.module === 'pendulum') h += `<button type="button" class="pchip" id="c_g" data-p="g" aria-haspopup="dialog" aria-expanded="false" data-tip="Nơi đặt con lắc (gia tốc trọng trường): bấm để chọn"><span class="sy">g</span><b id="o_g">${fx(S.pd.g, 2)}</b><span class="u">m/s²</span></button>`;
   if (S.mode === 'forced') h += `<button type="button" class="pchip go" id="setF0" data-tip="Đặt tần số ngoại lực bằng tần số riêng để thấy cộng hưởng">Đặt f = f₀ = <span id="f0v"></span> Hz</button>`;
@@ -1971,12 +2157,12 @@ function buildParams() {
   const dg = $('#c_dmpGo'); if (dg) dg.onclick = e => { e.stopPropagation(); goDamped(); if (!phOn) openPop('dmp'); };
   const sf = $('#setF0'); if (sf) sf.onclick = () => { setParam(findDef(S.module === 'spring' ? 'f' : 'pf'), Math.round(f0Now() * 100) / 100); toast('Đã đặt f = f₀: hệ cộng hưởng'); };
   refreshFHint(); buildPhPar();
-  $('#dragTip').textContent = S.module === 'pendulum' ? 'Kéo quả nặng trong khung 3D để đặt góc lệch ban đầu.' : S.mode === 'forced' || S.sp.ic !== 'phase' ? 'Kéo khối vật trong khung 3D để đặt li độ ban đầu x₀.' : 'Kéo khối vật: trong khoảng ±A thì đổi pha (theo chiều kéo), kéo ra ngoài thì tăng A.';
+  $('#dragTip').textContent = S.module === 'pendulum' ? 'Kéo quả nặng để đặt góc lệch ban đầu.' : S.mode === 'forced' || S.sp.ic !== 'phase' ? 'Kéo vật để đặt li độ ban đầu x₀.' : 'Kéo vật: trong khoảng ±A thì đổi pha (theo chiều kéo), kéo ra ngoài thì tăng A.';
 }
 const f0Now = () => S.module === 'spring' ? Phys.w0(S.sp) / TAU : Math.sqrt(S.pd.g / S.pd.L) / TAU;
 function refreshFHint() { const e = $('#f0v'); if (e) e.textContent = fx(f0Now(), 2); }
 let popId = null;
-function bigVal(d) { if (d.id === 'phi') return phiLabel(S.sp.phi); if (d.id === 'phF' || d.id === 'pphF') return phiLabel(d.get() * D); if (d.id === 'f' || d.id === 'pf') return fx(d.get(), 2) + '<small>Hz · ω = 2πf = ' + fx(TAU * d.get(), 2) + ' rad/s</small>'; return d.fmt(d.get()) + (d.unit ? `<small>${d.unit}</small>` : ''); }
+function bigVal(d) { if (d.id === 'phi') return phiLabel(S.sp.phi); if (d.id === 'Ts') return fx(d.get(), 2) + '<small>s · ω = ' + fx(TAU / d.get(), 2) + ' rad/s · f = ' + fx(1 / d.get(), 2) + ' Hz</small>'; if (d.id === 'phF' || d.id === 'pphF') return phiLabel(d.get() * D); if (d.id === 'f' || d.id === 'pf') return fx(d.get(), 2) + '<small>Hz · ω = 2πf = ' + fx(TAU * d.get(), 2) + ' rad/s</small>'; return d.fmt(d.get()) + (d.unit ? `<small>${d.unit}</small>` : ''); }
 const inVal = d => fx(d.get(), decOf(d));
 function openPop(id) {
   hideTip(); setLayerPop(false);
@@ -2021,7 +2207,7 @@ function wireSlider(d) {
 const LEVELS = [['Rất nhẹ', .02], ['Nhẹ', .06], ['Vừa', .15], ['Mạnh', .4], ['Tới hạn', 1], ['Quá mạnh', 2.5]];
 const levelName = z => !(z > 0) ? 'không cản' : Math.abs(z - 1) < .03 ? 'tới hạn' : z > 1 ? 'quá mạnh' : z < .035 ? 'rất nhẹ' : z < .1 ? 'nhẹ' : z < .25 ? 'vừa' : 'mạnh';
 const dmpOn = () => S.mode !== 'free';
-const dmpTypeOn = () => S.module === 'spring' && S.mode === 'damped';
+const dmpTypeOn = () => S.module === 'spring' && S.mode === 'damped' && !isVert();   // lò xo treo đứng: không có mặt sàn nên không có ma sát trượt
 const bDef = () => findDef(S.module === 'spring' ? 'b' : 'pb');
 function dmpSummary() {
   const sp = S.module === 'spring', p = sp ? S.sp : S.pd, t = dmpTypeOn() ? p.dmp : 'visc';
@@ -2081,7 +2267,7 @@ $('#chips').addEventListener('scroll', closePop, { passive: true });
 
 /* ---- bảng Hiển thị ---- */
 function buildLayers() {
-  $('#layerList').innerHTML = LAYERS.map(L => { const ok = !L.only || L.only(); const on = L.id === 'predict' ? S.predict : S.show[L.id]; return `<label class="tg ${ok ? '' : 'off'}" data-tip="${esc(ok ? L.s : 'Chỉ có ở con lắc lò xo, dao động điều hoà.')}"><input type="checkbox" data-layer="${L.id}" ${on && ok ? 'checked' : ''} ${ok ? '' : 'disabled'}><span>${L.l}</span></label>`; }).join('');
+  $('#layerList').innerHTML = LAYERS.filter(L => !L.only || L.only()).map(L => { const ok = true; const on = L.id === 'predict' ? S.predict : S.show[L.id]; return `<label class="tg ${ok ? '' : 'off'}" data-tip="${esc(ok ? L.s : 'Chỉ có ở con lắc lò xo, dao động điều hoà.')}"><input type="checkbox" data-layer="${L.id}" ${on && ok ? 'checked' : ''} ${ok ? '' : 'disabled'}><span>${L.l}</span></label>`; }).join('');
   $$('#layerList input').forEach(i => i.addEventListener('change', () => { const id = i.dataset.layer; if (id === 'predict') setPredict(i.checked); else { S.show[id] = i.checked; if (id === 'ghost') { buildParams(); capKey = ''; } } }));
 }
 function setLayerPop(v) {
@@ -2091,7 +2277,7 @@ function setLayerPop(v) {
 }
 function buildPresets() { $('#presetLbl').textContent = isMobile() && !phOn ? 'Kịch bản' : 'Kịch bản dạy…'; if (!$('#scnWin').hidden) fillScn(); }
 function resetParams() {
-  if (S.module === 'spring') Object.assign(S.sp, JSON.parse(JSON.stringify(DEF.sp))); else Object.assign(S.pd, JSON.parse(JSON.stringify(DEF.pd)));
+  if (S.module === 'spring') { Object.assign(S.sp, JSON.parse(JSON.stringify(isSurvey() ? DEF.survey : DEF.sp))); fixVert(); } else Object.assign(S.pd, JSON.parse(JSON.stringify(DEF.pd)));
   applyAll(); toast('Đã đưa thông số về mặc định');
 }
 $('#btnDefaults').onclick = resetParams;
@@ -2117,15 +2303,16 @@ function closeScn() { if ($('#scnWin').hidden) return; $('#scnBg').hidden = true
 $('#presetSel').onclick = openScn; $('#scnX').onclick = closeScn; $('#scnBg').onclick = closeScn;
 
 /* ---- chọn đồ thị: tối đa 4 (điện thoại 2) ---- */
-function setGCol(v) { document.body.classList.toggle('gcol', v); $('#gToggle').setAttribute('aria-expanded', String(!v)); store.set('ddh-gcol', v ? '1' : '0'); hideTip(); }
+function setGCol(v) { document.body.classList.toggle('gcol', v); $('#gToggle').setAttribute('aria-expanded', String(!v)); store.set('ddh4-gcol', v ? '1' : '0'); hideTip(); }
 $('#gToggle').onclick = () => setGCol(!document.body.classList.contains('gcol'));
 function buildGraphChips() {
-  $('#gChips').innerHTML = GDEF.map(g => `<button type="button" class="gchip" data-g="${g.id}" style="--c:var(--${g.c})" aria-pressed="false"><span class="dot"></span><span class="gl"></span></button>`).join('');
+  $('#gChips').innerHTML = GDEF.map((g, i) => (i && g.grp !== GDEF[i - 1].grp ? '<span class="gsep"></span>' : '') + `<button type="button" class="gchip" data-g="${g.id}" style="--c:var(--${g.c})" aria-pressed="false"><span class="dot"></span><span class="gl"></span></button>`).join('');
   $$('#gChips .gchip').forEach(b => b.onclick = () => pickGraph(b.dataset.g));
+  SLOTS.forEach(s => s.x.onclick = () => pickGraph(s.id));
 }
-const maxG = () => isMobile() ? 2 : 4;   // điện thoại dọc không đủ chỗ cho hơn 2 đồ thị mà không phải cuộn
+const maxG = () => 2;
 // cho phép không hiện đồ thị nào; chỉ khi đồ thị đang xem không còn hợp lệ (ví dụ rời dao động cưỡng bức) mới thay bằng x(t)
-function validGraphs() { const had = S.graphs.length; let g = [...new Set(S.graphs)].filter(id => { const d = gdef(id); return d && (!d.ok || d.ok()); }); if (g.length > maxG()) g = g.slice(-maxG()); if (!g.length && had) g = ['x']; S.graphs = g; }
+function validGraphs() { let g = [...new Set(S.graphs)].filter(gdef); if (g.length) { const k = gdef(g[g.length - 1]).grp; g = g.filter(id => gdef(id).grp === k).slice(-2); S.gmem[k] = g.slice(); } S.graphs = g; }
 // 1–2 đồ thị xếp chồng; 3 đồ thị xếp chồng nếu đủ cao (trục t thẳng hàng), không thì lưới 2 cột; 4 đồ thị lưới 2×2
 function layoutGraphs() {
   const box = $('#graphs'), n = SLOTS.filter(s => s.id).length, W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
@@ -2159,40 +2346,38 @@ function bindGSplit(el, h, i) {
   const start = e => { const R = SLOTS.filter(s => s.id).map(s => s.el.getBoundingClientRect()), a = h ? R[i * G.cols] : R[0], b = h ? R[(i + 1) * G.cols] : R[1]; return { p: e ? (h ? e.clientY : e.clientX) : 0, sa: h ? a.height : a.width, sb: h ? b.height : b.width, key: G.key, fr: JSON.parse(JSON.stringify(G.fr)) }; };
   const move = (st, d) => {
     if (st.key !== G.key) return;
-    const tot = st.sa + st.sb, lim = h ? (isMobile() ? 60 : 90) : 220, na = Math.max(Math.min(lim, tot / 2), Math.min(tot - Math.min(lim, tot / 2), st.sa + d));
+    const tot = st.sa + st.sb; st.cut = st.sa + d < 48 ? 0 : st.sb - d < 48 ? 1 : -1; const lim = h ? (isMobile() ? 60 : 90) : 220, na = Math.max(Math.min(lim, tot / 2), Math.min(tot - Math.min(lim, tot / 2), st.sa + d));
     const fr = JSON.parse(JSON.stringify(st.fr)), A = h ? fr.r : fr.c, j = h ? i : 0, fs = A[j] + A[j + 1]; A[j] = fs * na / tot; A[j + 1] = fs - A[j];
     S.gfr[st.key] = fr; layoutGraphs();
   };
-  const save = () => store.set('ddh-gfr', JSON.stringify(S.gfr));
-  dragHandle(el, h ? 'y' : 'x', start, (ev, st) => move(st, (h ? ev.clientY : ev.clientX) - st.p), save);
+  const save = () => store.set('ddh4-gfr', JSON.stringify(S.gfr));
+  dragHandle(el, h ? 'y' : 'x', start, (ev, st) => move(st, (h ? ev.clientY : ev.clientX) - st.p), st => { if (st.cut >= 0 && G.n === 2) { const id = SLOTS[st.cut].id; delete S.gfr[G.key]; save(); pickGraph(id); } else save(); });
   el.addEventListener('dblclick', () => { delete S.gfr[G.key]; layoutGraphs(); save(); toast('Đã chia đều các đồ thị'); });
   el.addEventListener('keydown', e => { const d = (h ? { ArrowUp: -24, ArrowDown: 24 } : { ArrowLeft: -24, ArrowRight: 24 })[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); move(start(), d); save(); });
 }
 roLater(layoutGraphs).observe($('#graphs'));
 matchMedia('(max-width: 820px)').addEventListener('change', () => applyGraphs());
 function pickGraph(id) {
-  const d = gdef(id); if (!d) return;
-  if (d.ok && !d.ok()) { toast(d.no); return; }
-  const cur = S.graphs.slice(), i = cur.indexOf(id);
-  if (i >= 0) { cur.splice(i, 1); if (!cur.length) toast(phOn ? 'Đã tắt hết đồ thị' : 'Đã tắt hết đồ thị: khung mô hình được mở rộng'); }
-  else { if (cur.length >= maxG()) { const out = cur.shift(); toast('Tối đa ' + maxG() + ' đồ thị' + (isMobile() ? ' trên điện thoại' : '') + ': đã thay ' + gdef(out).chip() + ' bằng ' + d.chip()); } cur.push(id); }
+  const d = gdef(id); if (!d) return; let cur = S.graphs.slice(); const i = cur.indexOf(id);
+  if (i >= 0) cur.splice(i, 1);
+  else if (cur.length && gdef(cur[0]).grp !== d.grp) cur = [...S.gmem[d.grp].filter(q => q !== id).slice(-1), id];   // sang nhóm kia: hiện cặp đồ thị xem gần nhất của nhóm đó
+  else { if (cur.length >= 2) cur.shift(); cur.push(id); }
   S.graphs = cur; applyGraphs();
 }
 function applyGraphs() {
-  validGraphs(); store.set('ddh-graphs', S.graphs.join(',') || '-'); document.body.classList.toggle('nog', !S.graphs.length);
+  validGraphs(); store.set('ddh4-graphs', S.graphs.join(',') || '-'); document.body.classList.toggle('nog', !S.graphs.length);
   $$('#gChips .gchip').forEach(b => {
     const d = gdef(b.dataset.g), ok = !d.ok || d.ok(), on = S.graphs.includes(d.id);
     b.setAttribute('aria-pressed', on); b.setAttribute('aria-disabled', !ok);
-    b.dataset.tip = !ok ? d.no : on ? 'Đang hiển thị, bấm để ẩn' : S.graphs.length >= maxG() ? 'Bấm để hiển thị, thay cho ' + gdef(S.graphs[0]).chip() + ' (tối đa ' + maxG() + ' đồ thị)' : 'Bấm để hiển thị thêm';
+    b.dataset.tip = on ? 'Bấm để đóng' : 'Bấm để hiện';
     b.querySelector('.gl').textContent = d.chip();
   });
   const shown = GDEF.filter(d => S.graphs.includes(d.id)).map(d => d.id);
   SLOTS.forEach((s, i) => {
     const id = shown[i] || null, changed = s.id !== id; s.id = id; s.el.hidden = !id; if (!id) { s.W = s.H = 0; return; }
-    const d = gdef(id); s.h.textContent = d.title(); s.help.dataset.tip = d.help(); s.gb.classList.toggle('circ', id === 'circ');
+    const d = gdef(id); s.h.textContent = d.chip(); s.gb.classList.toggle('circ', id === 'circ');
     if (changed) { s.legKey = null; s.leg.innerHTML = ''; s.cap.innerHTML = ''; s.cv.style.cursor = ''; }
   });
-  const gm = $('#gMax'); if (gm) gm.textContent = 'chọn tối đa ' + maxG();
   layoutGraphs(); SLOTS.forEach(s => { if (s.id) sizeSlot(s); });
   capKey = ''; S.hx = null; circCaption();
 }
@@ -2325,7 +2510,7 @@ function updateNotice() {
   else {
     if (fricOn() && sim.stuck) { const dl = S.sp.mu * S.sp.m * GRAV / S.sp.k; m = `Vật đã dừng ở x = ${fx(sim.y * 100, 2)} cm: lực đàn hồi k|x| không thắng nổi ma sát nghỉ (|x| ≤ μmg/k = ${fx(dl * 100, 2)} cm).`; }
     else if (S.mode === 'damped' && S.sp.dmp !== 'fric' && regime() !== 'under') m = regime() === 'crit' ? 'Cản tới hạn: vật trở về vị trí cân bằng nhanh nhất mà không dao động.' : 'Cản lớn hơn mức tới hạn: vật từ từ trở về vị trí cân bằng mà không dao động.';
-    if (sim.over) m = (m ? m + ' ' : '') + 'Li độ vượt 15 cm nên hình 3D bị chặn ở mép thước; số đo và đồ thị vẫn đúng. Lò xo thật có thể đã vượt giới hạn đàn hồi.';
+    if (sim.over) m = (m ? m + ' ' : '') + 'Li độ vượt 15 cm nên hình vẽ bị chặn ở mép thước; số đo và đồ thị vẫn đúng. Lò xo thật có thể đã vượt giới hạn đàn hồi.';
     if (S.mode === 'forced' && S.sp.b === 0) m = (m ? m + ' ' : '') + 'b = 0: tại cộng hưởng biên độ tăng mãi, điều không xảy ra trong thực tế vì luôn có lực cản.';
     if (S.mode === 'forced' && S.sp.F0 === 0) m = (m ? m + ' ' : '') + 'F₀ = 0: không có ngoại lực nên vật chỉ dao động tắt dần (nếu được kéo lệch ban đầu).';
   }
@@ -2333,13 +2518,24 @@ function updateNotice() {
 }
 function onParam(d) { if (d.reset) resetSim(); rebuildStatic(); refreshFHint(); updateNotice(); refreshTheory(); capKey = ''; }
 function applyAll() {
-  $$('#modTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mod === S.module));
+  $$('#modTabs button').forEach(b => { b.setAttribute('aria-pressed', b.dataset.topic === S.topic); b.hidden = b.dataset.topic === 'survey' && S.mode !== 'free'; });
+  $('#oriSeg').hidden = S.module !== 'spring'; $$('#oriSeg button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ori === 'v') === isVert()));
   $$('#modeSeg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === S.mode));
   closePop();
   buildParams(); buildLayers(); buildPresets(); buildReadouts();
   resetSim(); rebuildStatic(); updateNotice(); refreshTheory(); applyGraphs(); updateReadouts();
 }
-function setModule(m) { if (S.module === m) return; S.module = m; applyAll(); goView(S.view); }
+// lò xo treo đứng: không có mặt sàn nên chỉ có lực cản môi trường; giữ độ dãn Δℓ₀ trong giới hạn
+function fixVert() { if (S.topic !== 'spring' || !isVert()) return; S.sp.dmp = 'visc'; S.sp.k = Math.max(S.sp.k, kMin()); }
+function setTopic(t) {
+  if (t === 'survey') S.mode = 'free';
+  if (S.mode === 'free') S.freeTopic = t;
+  S.topic = t; S.module = t === 'pendulum' ? 'pendulum' : 'spring'; S.sp = SP[t === 'survey' ? 'survey' : 'spring'];
+  S.show.ghost = S.show.ghost && onlyFreeSpring(); fixVert(); applyAll(); setDim(null, true); goView(S.view);
+}
+// tắt dần, cưỡng bức không có phần khảo sát: chuyển sang con lắc lò xo; quay lại điều hoà thì về phần đang xem trước đó
+function setMode(m) { if (m === S.mode) return; const t = m === 'free' ? S.freeTopic : isSurvey() ? 'spring' : S.topic; S.mode = m; SP.spring.x0f = 0; setTopic(t); }
+function setOri(o) { if (S.module !== 'spring') return; S.ori[S.topic] = o; setTopic(S.topic); }
 function setPredict(v) { S.predict = v; document.body.classList.toggle('predict', v); const i = $('#layerList input[data-layer=predict]'); if (i) i.checked = v; if (v) S.hx = null; }
 function setProj(v) {
   S.proj = v; document.body.classList.toggle('proj', v); $('#btnProj').classList.toggle('on', v);
@@ -2366,8 +2562,9 @@ async function toggleFull() { try { if (!document.fullscreenElement) await docum
 function stepFwd() { S.running = false; setPlayIcon(); advance(Tref() / 40); }
 
 /* ---- sự kiện ---- */
-$$('#modTabs button').forEach(b => b.onclick = () => setModule(b.dataset.mod));
-$$('#modeSeg button').forEach(b => b.onclick = () => { if (b.disabled) return; S.mode = b.dataset.mode; S.sp.x0f = 0; applyAll(); });
+$$('#modTabs button').forEach(b => b.onclick = () => { if (b.dataset.topic !== S.topic) setTopic(b.dataset.topic); });
+$$('#oriSeg button').forEach(b => b.onclick = () => setOri(b.dataset.ori));
+$$('#modeSeg button').forEach(b => b.onclick = () => { setMode(b.dataset.mode); });
 $$('#viewSeg button').forEach(b => b.onclick = () => { if (b.dataset.view === 'top' && !S.show.trace) { S.show.trace = true; buildLayers(); } goView(b.dataset.view); });   // góc nhìn Trên dùng để xem băng giấy: bật bút ghi
 $$('#dimSeg button').forEach(b => b.onclick = () => setDim(b.dataset.dim));
 $$('#autoSeg button').forEach(b => b.onclick = () => { S.autoStop = b.dataset.auto; sim.nextStop = sim.t + Tref(); $$('#autoSeg button').forEach(x => x.setAttribute('aria-pressed', x === b)); toast(S.autoStop === 'none' ? 'Tắt tự dừng' : 'Mô phỏng sẽ tự dừng: ' + b.textContent.toLowerCase()); });
@@ -2378,9 +2575,9 @@ function exportCSV() {
   const sp = S.module === 'spring', n = v => String(+(+v).toFixed(5)).replace('.', ',');
   const head = sp ? ['t (s)', 'x (cm)', 'v (cm/s)', 'a (m/s²)', 'Wđ (mJ)', 'Wt (mJ)', 'W (mJ)'] : ['t (s)', 'α (°)', 's (cm)', 'v (cm/s)', 'aₜ (m/s²)', 'Wđ (mJ)', 'Wt (mJ)', 'W (mJ)'];
   const rows = buf.map(q => (sp ? [q.t, q.x * 100, q.v * 100, q.a, q.Wd * 1000, q.Wt * 1000, (q.Wd + q.Wt) * 1000] : [q.t, q.x / D, q.x * S.pd.L * 100, q.v * 100, q.a, q.Wd * 1000, q.Wt * 1000, (q.Wd + q.Wt) * 1000]).map(n).join(';'));
-  const info = [(sp ? 'Con lắc lò xo' : 'Con lắc đơn') + ' · ' + { free: 'Dao động điều hoà', damped: 'Dao động tắt dần', forced: 'Dao động cưỡng bức' }[S.mode]].concat(curDefs().filter(d => d.chip !== false).map(d => lab(d) + ' = ' + d.fmt(d.get()) + (d.unit ? ' ' + d.unit : '')), dmpOn() ? ['Lực cản: ' + dmpSummary()] : []).join(';');
+  const info = [(isSurvey() ? 'Khảo sát dao động điều hoà' : sp ? 'Con lắc lò xo' + (isVert() ? ' treo thẳng đứng' : ' nằm ngang') : 'Con lắc đơn') + ' · ' + { free: 'Dao động điều hoà', damped: 'Dao động tắt dần', forced: 'Dao động cưỡng bức' }[S.mode]].concat(curDefs().filter(d => d.chip !== false).map(d => lab(d) + ' = ' + d.fmt(d.get()) + (d.unit ? ' ' + d.unit : '')), dmpOn() ? ['Lực cản: ' + dmpSummary()] : []).join(';');
   const blob = new Blob(['\ufeff' + info + '\n' + head.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
-  const name = 'dao-dong-' + (sp ? 'lo-xo' : 'con-lac-don') + '-' + S.mode + '.csv', done = 'Đã tải ' + rows.length + ' dòng số liệu (' + fx(buf[buf.length - 1].t - buf[0].t, 1) + ' s gần nhất)';
+  const name = 'dao-dong-' + (isSurvey() ? 'khao-sat' : sp ? 'lo-xo' + (isVert() ? '-dung' : '') : 'con-lac-don') + '-' + S.mode + '.csv', done = 'Đã tải ' + rows.length + ' dòng số liệu (' + fx(buf[buf.length - 1].t - buf[0].t, 1) + ' s gần nhất)';
   // trong trình xem artifact của Claude: lưu qua quyền "downloads"; trên GitHub Pages: tải trực tiếp
   if (dlNS) { dlNS.save({ filename: name, data: blob }).then(r => { if (r && r.status === 'saved') toast(done); }).catch(e => { const c = e && e.code; if (c !== 'declined') toast(c === 'rate_limited' ? 'Đang có một hộp lưu file mở, thử lại sau' : 'Không lưu được file ở chế độ xem này'); }); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -2416,7 +2613,7 @@ addEventListener('keydown', e => {
   if (k === ' ') { if (tg.tagName === 'BUTTON') return; e.preventDefault(); S.running = !S.running; if (S.running) sim.nextStop = sim.t + Tref(); setPlayIcon(); return; }
   if (inRange && k.startsWith('Arrow')) return;
   if (k === 'ArrowRight') { e.preventDefault(); stepFwd(); return; }
-  const map = { r: () => $('#btnReset').click(), d: () => setDim(S.dim === '2d' ? '3d' : '2d'), m: () => setWide(!S.wide), g: () => $('#btnHelp').click(), '?': () => $('#btnHelp').click(), p: () => setProj(!S.proj), f: toggleFull, '1': () => setModule('spring'), '2': () => setModule('pendulum') };
+  const map = { r: () => $('#btnReset').click(), d: () => setDim(S.dim === '2d' ? '3d' : '2d'), m: () => setWide(!S.wide), g: () => $('#btnHelp').click(), '?': () => $('#btnHelp').click(), p: () => setProj(!S.proj), f: toggleFull, '1': () => setTopic('survey'), '2': () => setTopic('pendulum'), '3': () => setTopic('spring') };
   const fn = map[k.toLowerCase()]; if (fn) { e.preventDefault(); fn(); }
 });
 
@@ -2438,28 +2635,22 @@ function placeTheoryWin() { }
 function refreshTheory() { }
 /* ================= HƯỚNG DẪN ================= */
 const TOUR = [
-  { sel: '#modTabs', t: 'Chọn mô hình', d: 'Chuyển giữa con lắc lò xo và con lắc đơn. Phím tắt 1 và 2.' },
-  { sel: '#modeSeg', t: 'Ba nội dung dao động', d: 'Dao động điều hoà: lí tưởng, không lực cản, không ma sát. Dao động tắt dần: có lực cản hoặc ma sát, biên độ giảm dần. Dao động cưỡng bức: có ngoại lực (lò xo) hoặc mômen lực (con lắc đơn) tuần hoàn, dùng để xem cộng hưởng.' },
-  { ph: { sel: '#phTabs', t: 'Bốn nút bật cửa sổ', d: 'Đồ thị · Thông số · Số đo · Hiển thị: bấm một nút để bật cửa sổ đó, mỗi lúc chỉ một cửa sổ; bấm lại nút hoặc nút Đóng để tắt, mô hình hiện to. Cửa sổ Thông số có sẵn mọi thanh trượt (bấm − / + để chỉnh từng bước), điều kiện ban đầu và lực cản, ma sát.' }, sel: '#chips', t: 'Hàng nút thông số', d: 'Nút đầu tiên “Ban đầu” chọn điều kiện lúc t = 0: cho A và φ, thả từ biên (v₀ = 0), đẩy từ VTCB (x₀ = 0) hoặc tuỳ chọn x₀ và v₀. Mỗi thông số là một nút, luôn hiện giá trị đang dùng. Bấm vào nút để mở thanh trượt ngay bên dưới; có nút − / + (giữ để chỉnh liên tục) và ô nhập số chính xác. Bấm ra ngoài hoặc nhấn Esc để đóng.' },
-  { ph: { sel: '#phDisp', tab: 'd' }, sel: '#btnLayers', t: 'Hiển thị, tự dừng, tải số liệu', d: 'Bật hoặc tắt vectơ v, a, bút ghi, vật so sánh, thước đo. “Tự dừng” cho mô phỏng tự dừng khi vật ở biên, qua VTCB hoặc sau 1 chu kì để hỏi học sinh. “Tải số liệu” xuất bảng t, x, v, a, năng lượng ra file CSV mở bằng Excel. “Ẩn để đoán” che số đo và đồ thị để học sinh dự đoán trước, nhấn vào chỗ bị che để hiện lại.' },
-  { sel: '#stage', obj: true, t: 'Kéo vật bằng chuột', d: 'Nhấn giữ khối vật rồi kéo. Trong khoảng −A…+A: biên độ giữ nguyên, pha thay đổi theo chiều kéo; vòng tròn lượng giác và số đo cập nhật ngay. Kéo ra ngoài ±A thì biên độ tăng. Đang chạy thì thả tay vật dao động tiếp; đang dừng thì vật đứng yên ở vị trí mới, nhấn ▶ để chạy. Con lắc đơn: kéo quả nặng để đặt góc lệch ban đầu.' },
-  { ph: { tab: 'd' }, sel: '#dimSeg', t: 'Chọn 2D hoặc 3D', d: '2D: hình phẳng giống SGK, có vòng tròn lượng giác đặt ngay trên vật và băng giấy ghi đồ thị x(t), máy yếu chạy mượt hơn. 3D: mô hình không gian, xoay và phóng to được. Hai kiểu dùng chung số liệu, đồ thị; trong cả hai đều kéo vật được. Phím D. Trang nhớ lựa chọn.' },
-  { sel: '#stage', t: 'Xoay và phóng to cảnh 3D', d: 'Ở chế độ 3D: kéo chỗ trống để xoay, cuộn chuột để phóng to hoặc thu nhỏ, kéo chuột phải để dời khung. Trên điện thoại: một ngón để xoay, hai ngón để phóng to.' },
-  { ph: { tab: 'd' }, sel: '#viewSeg', alt: '#dimSeg', t: 'Góc nhìn (3D)', d: 'Chỉ có ở chế độ 3D. Nghiêng: góc nhìn chéo. Trước: nhìn chính diện như hình SGK. Trên: nhìn từ trên xuống, vết bút ghi trên băng giấy chính là đồ thị x(t).' },
-  { ph: { sel: '#splitM', tab: 'g', d: 'Trên điện thoại: khi đang bật cửa sổ, nhấn giữ thanh ngang giữa mô hình và bảng bên dưới rồi kéo lên hoặc xuống để đổi kích thước; chạm đúp để về mặc định.' }, sel: '#btnWide', t: 'Phóng to mô hình', d: 'Mở rộng cột mô hình khi cần quan sát kĩ, vùng đồ thị co lại; bấm lần nữa để thu về. Phím M.' },
-  { sel: '#playbar', t: 'Chạy, dừng, tốc độ', d: 'Đặt lại (R), chạy hoặc dừng (Space), chạy từng bước nhỏ (→), chọn tốc độ từ chậm ×0,1 đến nhanh ×2. Bấm vào đồng hồ t để nhập thời điểm bất kì (ví dụ 20 s, không âm): mô phỏng tính tới đúng lúc đó rồi dừng.' },
-  { ph: { tab: 'r' }, sel: '#readBox', t: 'Số đo trực tiếp', d: 'Ba thanh x, v, a: vạch giữa là 0, lệch phải là dương, lệch trái là âm, dài tới mép là cực đại. Bấm “Xem thêm số đo” để thấy năng lượng, pha, chu kì đo được.' },
-  { ph: { tab: 'g' }, sel: '#gChips', t: 'Chọn đồ thị', d: 'Nút tròn có hình đồ thị mở hoặc thu gọn hàng này. Bấm để bật hoặc tắt từng đồ thị: x(t), v(t), a(t), năng lượng, vòng tròn lượng giác, cộng hưởng (dao động cưỡng bức). Hiện tối đa 4 đồ thị cùng lúc (điện thoại: 2), các khung tự xếp chồng hoặc xếp lưới cho vừa một màn hình; khi đã đủ mà chọn thêm thì đồ thị chọn trước nhất được thay ra. Có thể tắt hết đồ thị để khung mô hình rộng hơn.' },
-  { ph: { tab: 'g' }, alt: '#gChips', sel: '#graphs', t: 'Đọc giá trị trên đồ thị', d: 'Các đồ thị theo thời gian dùng chung trục t nên thấy rõ độ lệch pha. Rê chuột hoặc chạm lên một đồ thị: vạch đọc hiện ở cùng thời điểm trên mọi đồ thị theo thời gian, kèm giá trị. Dấu ? ở góc mỗi đồ thị giải thích cách đọc. Với vòng tròn lượng giác, kéo điểm M để đổi pha ban đầu.' },
-  { ph: { tab: 'g', d: 'Khi đang bật cửa sổ: nhấn giữ thanh ngang giữa mô hình và cửa sổ rồi kéo để phóng to phần đang giảng; khe giữa hai đồ thị cũng kéo được. Chạm đúp để về mặc định.' }, sel: '#splitM', t: 'Kéo đổi kích thước khung', d: 'Rê chuột vào khe giữa khung mô hình và vùng đồ thị, hoặc khe giữa hai đồ thị, sẽ thấy vạch sáng: nhấn giữ rồi kéo để phóng to khung này, thu nhỏ khung kia. Bấm đúp vào khe để về mặc định. Trang nhớ kích thước đã chỉnh.' },
-  { ph: { tab: 'd' }, sel: '#btnProj', t: 'Chế độ máy chiếu', d: 'Nền sáng, tương phản cao, dễ đọc khi phòng học nhiều ánh sáng. Phím P.' },
-  { sel: '#btnHelp', t: 'Hướng dẫn', d: 'Nút này luôn ở góc trên cùng: mở lại danh sách tính năng, phím tắt và chạy lại phần tham quan. Phím G.' }
+  { sel: '#modeSeg', t: 'Ba nhóm dao động', d: 'Dao động điều hoà, dao động tắt dần và dao động cưỡng bức.' },
+  { sel: '#modTabs', t: 'Các phần nhỏ', d: 'Dao động điều hoà có ba phần: khảo sát dao động điều hoà, con lắc đơn, con lắc lò xo. Tắt dần và cưỡng bức: chọn con lắc đơn hoặc con lắc lò xo. Phím 1, 2, 3.' },
+  { sel: '#oriSeg', alt: '#stage', t: 'Phương ngang hoặc đứng', d: 'Phần khảo sát và con lắc lò xo có thể dao động theo phương ngang hoặc phương thẳng đứng.' },
+  { ph: { sel: '#phTabs', t: 'Bốn nút bật cửa sổ', d: 'Đồ thị, Thông số, Số đo, Hiển thị: bấm một nút để bật, bấm lại để tắt.' }, sel: '#chips', t: 'Thông số', d: 'Bấm một nút để mở thanh trượt, nút − / + hoặc nhập số.' },
+  { sel: '#stage', obj: true, t: 'Kéo vật bằng chuột', d: 'Kéo vật để đặt vị trí ban đầu; kéo ra ngoài ±A thì biên độ tăng. Phần khảo sát: kéo được cả điểm M trên đường tròn để đổi pha.' },
+  { sel: '#playbar', t: 'Chạy, dừng, tốc độ', d: 'Đặt lại (R), chạy hoặc dừng (Space), từng bước (→), tốc độ. Bấm đồng hồ t để nhập một thời điểm.' },
+  { ph: { tab: 'g' }, sel: '#gChips', alt: '#graphPick', t: 'Chọn đồ thị', d: 'Nhóm 1: x - t, v - t, a - t. Nhóm 2: W - t, W - x. Mỗi lần hiện tối đa hai đồ thị trong cùng một nhóm.' },
+  { ph: { tab: 'g', d: 'Kéo thanh ngang giữa mô hình và cửa sổ để đổi kích thước.' }, sel: '#splitM', t: 'Kéo và đóng', d: 'Kéo khe này để chia lại màn hình. Kéo sát mép, hoặc bấm mũi tên, thì đóng hẳn một bên để bên kia bung hết màn hình. Khe giữa hai đồ thị và tay nắm trên bảng số đo cũng kéo và đóng được như vậy.' },
+  { ph: { sel: '#phDisp', tab: 'd' }, sel: '#btnLayers', t: 'Hiển thị', d: 'Bật hoặc tắt đường tròn, vectơ, thước; tự dừng ở biên hoặc VTCB; tải số liệu.' },
+  { sel: '#btnHelp', t: 'Hướng dẫn', d: 'Mở lại hướng dẫn và phím tắt. Phím G.' }
 ];
 function buildGuide() {
   $('#guideBody').innerHTML = `<p class="crLine">Tác giả: <b>Giáo sư Minh &amp; Tiến sĩ Huy</b><br>THPT Trần Quốc Toản · Tỉnh Đồng Tháp</p><h3>Bắt đầu nhanh</h3><p>Xem lần lượt từng phần của màn hình, khoảng 1 phút.</p><button class="tbtn p" id="gTour">Tham quan từng bước</button>
 <h3>Từng tính năng</h3>${TOUR.map(tst).map((s, i) => `<div class="gitem"><div><b>${s.t}</b><p>${s.d}</p></div><button class="chip" data-step="${i}">Chỉ vị trí</button></div>`).join('')}
-<h3>Phím tắt</h3><table class="keys"><tbody>${[['Space', 'Chạy / dừng'], ['→', 'Chạy từng bước nhỏ'], ['D', 'Chuyển mô hình 2D / 3D'], ['R', 'Đặt lại về t = 0'], ['1 · 2', 'Con lắc lò xo · con lắc đơn'], ['M', 'Phóng to / thu cột mô hình'], ['G', 'Mở hướng dẫn'], ['P', 'Chế độ máy chiếu'], ['F', 'Toàn màn hình'], ['Esc', 'Đóng bảng đang mở']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
-<h3>Gợi ý dùng trên lớp</h3><ul><li><b>Lệch pha x, v, a:</b> chọn cùng lúc x(t), v(t), a(t) (ba đồ thị xếp chồng, chung trục t), dừng mô phỏng, rê chuột tới đỉnh của x: v đúng bằng 0 còn a đạt cực tiểu.</li><li><b>Kéo rồi thả:</b> kéo vật ra ngoài mốc +A tới 8 cm rồi thả, hỏi học sinh chu kì có đổi không so với A = 5 cm, rồi so “T đo được”.</li><li><b>Đọc pha từ vị trí:</b> chọn đồ thị Vòng tròn LG, dừng mô phỏng, kéo vật tới x = A/2 theo chiều âm; vòng tròn cho φ = π/3 (60°). Kéo theo chiều dương thì φ = −π/3.</li><li><b>Dự đoán, quan sát, giải thích:</b> bật “Ẩn để đoán”, hỏi học sinh (ví dụ: tăng m lên 4 lần thì T thay đổi thế nào?), cho chạy, rồi nhấn vào khung bị che để đối chiếu.</li><li><b>Năng lượng:</b> chọn x(t) và Năng lượng để thấy Wđ, Wt đổi với chu kì T/2 trong khi W không đổi; chuyển sang dao động tắt dần để thấy W giảm.</li><li><b>Từ chuyển động đến đồ thị:</b> chọn góc nhìn Trên (bút ghi tự bật) để học sinh thấy vết bút trên băng giấy chính là đồ thị x(t).</li><li><b>Giới hạn của công thức:</b> con lắc đơn, đặt α₀ = 60°, so chu kì đo được với T₀ và xem M rời khỏi đường tròn.</li><li><b>Tự dừng để hỏi:</b> trong Hiển thị chọn “Ở biên”: mô phỏng dừng đúng lúc v = 0, hỏi học sinh gia tốc lúc đó lớn nhất hay nhỏ nhất rồi đối chiếu số đo.</li><li><b>Hai kiểu tắt dần:</b> chọn Dao động tắt dần, nút Lực cản: so sánh “Môi trường −b·v” (đường bao hàm mũ) với “Ma sát trượt μ” (biên độ giảm đều, vật dừng hẳn). Mức cản nhanh từ rất nhẹ đến tới hạn.</li><li><b>Đổi kích thước khung:</b> kéo khe giữa mô hình và đồ thị, hoặc giữa các đồ thị, để phóng to phần đang giảng; bấm đúp vào khe để về mặc định.</li><li>Phòng sáng thì bật chế độ máy chiếu (P).</li></ul>`;
+<h3>Phím tắt</h3><table class="keys"><tbody>${[['Space', 'Chạy / dừng'], ['→', 'Chạy từng bước nhỏ'], ['D', 'Chuyển mô hình 2D / 3D'], ['R', 'Đặt lại về t = 0'], ['1 · 2 · 3', 'Khảo sát · con lắc đơn · con lắc lò xo'], ['M', 'Đóng / mở đồ thị'], ['G', 'Mở hướng dẫn'], ['P', 'Chế độ máy chiếu'], ['F', 'Toàn màn hình'], ['Esc', 'Đóng bảng đang mở']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
+<h3>Gợi ý dùng trên lớp</h3><ul><li><b>Từ chuyển động tròn đến dao động:</b> phần Khảo sát, kéo điểm M tới từng góc để thấy hình chiếu của M trùng với viên bi.</li><li><b>Lệch pha:</b> chọn x - t và v - t, dừng mô phỏng, rê chuột tới đỉnh của x: v bằng 0.</li><li><b>Con lắc lò xo treo đứng:</b> thay đổi m hoặc k để thấy độ dãn Δℓ₀ = mg/k thay đổi, vật vẫn dao động quanh O.</li><li><b>Năng lượng:</b> chọn W - t và W - x để thấy Wđ và Wt chuyển hoá cho nhau; sang dao động tắt dần để thấy W giảm.</li></ul>`;
   $('#gTour').onclick = () => startTour(0);
   $$('#guideBody [data-step]').forEach(b => b.onclick = () => startTour(+b.dataset.step, true));
 }
@@ -2494,7 +2685,7 @@ function place(st) {
 
 /* ================= ĐIỆN THOẠI DỌC: mô hình sạch + bảng dưới theo thẻ ================= */
 // các phần dùng chung được chuyển (không nhân bản) vào bảng của điện thoại, rời điện thoại thì trả về chỗ cũ
-const PH_MOVE = [['#graphArea', '#phGraphSlot'], ['#presetSel', '#phParTop'], ['#btnDefaults', '#phParTop'], ['#notice', '#phNoteSlot'], ['#readBox', '#phRead'], ['#dimSeg', '#phDimSlot'], ['#viewSeg', '#phViewSlot'], ['#layerPop', '#phLayerSlot'], ['#btnProj', '#phProjSlot']];
+const PH_MOVE = [['#modTabs', '#phSub'], ['#oriSeg', '#phSub'], ['#graphArea', '#phGraphSlot'], ['#presetSel', '#phParTop'], ['#btnDefaults', '#phParTop'], ['#notice', '#phNoteSlot'], ['#readBox', '#phRead'], ['#dimSeg', '#phDimSlot'], ['#viewSeg', '#phViewSlot'], ['#layerPop', '#phLayerSlot'], ['#btnProj', '#phProjSlot']];
 const PH_HOME = PH_MOVE.map(([q]) => { const el = $(q); return { el, p: el.parentNode, n: el.nextSibling }; });
 const phPaneEl = () => phOn ? $('#phWin') : $('#graphArea');
 const PH_TITLE = { g: 'Đồ thị', p: 'Thông số · lực cản, ma sát', r: 'Số đo trực tiếp', d: 'Hiển thị' };
@@ -2518,7 +2709,7 @@ function setTab(t) {
 $$('#phTabs [data-tab]').forEach(b => b.onclick = () => setTab(phTab === b.dataset.tab ? null : b.dataset.tab));
 $('#phWx').onclick = () => setTab(null);
 phMQ.addEventListener('change', applyPhone);
-function goDamped() { S.mode = 'damped'; S.sp.x0f = 0; applyAll(); toast('Đã chuyển sang dao động tắt dần: chỉnh lực cản, ma sát'); }
+function goDamped() { setMode('damped'); toast('Đã chuyển sang dao động tắt dần: chỉnh lực cản, ma sát'); }
 // bảng Thông số của điện thoại: mọi thanh trượt hiện sẵn, kể cả lực cản
 function buildPhPar() {
   if (!phOn) return;
@@ -2582,13 +2773,13 @@ $('#clock').onclick = editClock;
 /* ================= KHỞI ĐỘNG ================= */
 $('#wGo').onclick = () => startTour(0);
 $('#wSkip').onclick = () => { $('#welcome').classList.remove('show'); store.set('ddh-seen', '1'); };
-{ const raw = store.get('ddh-graphs') || '', g = raw.split(',').filter(id => gdef(id)); if (raw === '-') S.graphs = []; else if (g.length) S.graphs = g; else if (phMQ.matches) S.graphs = ['x']; }
-{ const w = +store.get('ddh-lw'); if (w > 0) S.lw = w; try { const f = JSON.parse(store.get('ddh-gfr') || '{}'); if (f && typeof f === 'object') S.gfr = f; } catch (e) { } }
+{ const raw = store.get('ddh4-graphs') || '', g = raw.split(',').filter(id => gdef(id)); if (raw === '-') S.graphs = []; else if (g.length) S.graphs = g; else if (phMQ.matches) S.graphs = ['x']; }
+{ const w = +store.get('ddh4-lw'); if (w > 0) S.lw = w; try { const f = JSON.parse(store.get('ddh4-gfr') || '{}'); if (f && typeof f === 'object') S.gfr = f; } catch (e) { } }
 applyLW();
-S.dim = store.get('ddh-dim') === '2d' ? '2d' : '3d';
-setGCol(store.get('ddh-gcol') !== '0');
+S.dimPref = store.get('ddh4-dim') === '3d' ? '3d' : '2d';
+setGCol(store.get('ddh4-gcol') === '1'); setRdClose(store.get('ddh4-rdc') === '1');
 document.body.classList.toggle('rdmore', store.get('ddh-rdmore') === '1');   // mặc định thu gọn hàng chọn đồ thị
-readColors(); buildGuide(); buildGraphChips(); applyAll(); setDim(S.dim); setPlayIcon(); goView('3d', true); applyPhone(); resize();
+readColors(); buildGuide(); buildGraphChips(); applyAll(); setDim(null, true); setPlayIcon(); goView('3d', true); applyPhone(); resize();
 if (store.get('ddh-seen') !== '1' && !/[?&]notour/.test(location.search)) setTimeout(() => $('#welcome').classList.add('show'), 700);
 let lastStuck = false; setInterval(() => { if (S.module === 'spring' && (sim.over || sim.stuck !== lastStuck)) { lastStuck = sim.stuck; updateNotice(); } }, 400);
 let lastNow = performance.now(), roT = 0;
@@ -2626,7 +2817,7 @@ function frame(now) {
 requestAnimationFrame(frame);
 window.__sim.objScreen = () => { if (S.dim === '2d' && G2.obj) { const r = cv2.getBoundingClientRect(); return { x: r.left + G2.obj.x, y: r.top + G2.obj.y }; } const o = (S.module === 'spring' ? block : bob).getWorldPosition(V3(0, 0, 0)).project(camera), r = renderer.domElement.getBoundingClientRect(); return { x: r.left + (o.x + 1) / 2 * r.width, y: r.top + (1 - o.y) / 2 * r.height }; };
 window.__sim.circM = () => { const s = circSlot(); if (!s || !lastM) return null; const r = s.cv.getBoundingClientRect(); return { x: r.left + lastM.x, y: r.top + lastM.y, cx: r.left + lastM.cx, cy: r.top + lastM.cy, R: lastM.Rr }; };
-window.__sim.SLOTS = SLOTS; window.__sim.setGraphs = g => { S.graphs = g; applyGraphs(); }; window.__sim.FIT = FIT; window.__sim.refit = () => { fitZoom(); layoutCamera(true); return camera.zoom; };
+window.__sim.SLOTS = SLOTS; Object.assign(window.__sim, { setTopic, setMode, setOri, setPane, setParam, findDef, G2, SP, dl0 }); window.__sim.setGraphs = g => { S.graphs = g; applyGraphs(); }; window.__sim.FIT = FIT; window.__sim.refit = () => { fitZoom(); layoutCamera(true); return camera.zoom; };
 window.__simReady = true;
 $('#fail').style.display = 'none';
 </script>
