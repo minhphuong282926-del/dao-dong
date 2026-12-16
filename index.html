@@ -38,7 +38,7 @@ body.proj .solid{box-shadow:0 10px 34px rgba(20,40,70,.22)}
  body.pM.nog:not(.ph) #splitM{display:block}
  body:not(.ph) #readBox{height:var(--rh,auto)}
  body.rdclose:not(.ph) #readBox{display:none}
- body.pbclose:not(.ph) #playbar{height:15px;padding:0}body.pbclose:not(.ph) #playbar>:not(#rdGrip){display:none}
+ body.pbclose:not(.ph) #playbar{height:15px;padding:0}body.pbclose:not(.ph) #playbar>:not(#rdGrip):not(.rb){display:none}
 }
 .sb{position:absolute;left:50%;width:18px;height:44px;margin-left:-9px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--glass2);color:var(--ink2);cursor:pointer;z-index:2}
 .sb:hover{color:var(--acc);border-color:var(--acc)}
@@ -46,14 +46,16 @@ body.proj .solid{box-shadow:0 10px 34px rgba(20,40,70,.22)}
 #sbL{top:calc(50% - 104px)}#sbR{top:calc(50% + 60px)}
 body.pG #sbL,body.pM #sbR{display:none}
 #rdGrip{position:absolute;left:50%;top:-8px;width:120px;height:18px;margin-left:-60px;z-index:5;padding:0;border:0;background:transparent;cursor:row-resize;touch-action:none}
-#rdGrip::after{content:"";position:absolute;left:32px;right:32px;top:6px;height:5px;border-radius:3px;background:var(--ink3)}body.pbclose #rdGrip{top:-2px}
-#rdGrip:hover::after,#rdGrip.drag::after,#rdGrip:focus-visible::after{background:var(--acc);left:16px;right:16px}
+#rdGrip::after{content:"";position:absolute;left:38px;right:38px;top:6px;height:5px;border-radius:3px;background:var(--ink3)}body.pbclose #rdGrip{top:-2px}
+#rdGrip:hover::after,#rdGrip.drag::after,#rdGrip:focus-visible::after{background:var(--acc);left:28px;right:28px}
+.rb{position:absolute;left:50%;top:-10px;width:44px;height:20px;display:grid;place-items:center;padding:0;border:1px solid var(--line2);border-radius:8px;background:var(--glass2);color:var(--ink2);cursor:pointer;z-index:6}.rb:hover{color:var(--acc);border-color:var(--acc)}.rb svg{width:15px;height:15px}
+#rbD,#rbU{margin-left:-22px;touch-action:none}body.rdclose:not(.pbclose) #rbD{margin-left:-48px}body.rdclose:not(.pbclose) #rbU{margin-left:4px}body.pbclose:not(.resizing) #rbD,body:not(.rdclose):not(.resizing) #rbU,body.resizing #rbD:not(.drag)+#rbU:not(.drag){display:none}.rb.drag{color:var(--acc);border-color:var(--acc)}#rdGrip::after{display:none}body.pbclose .rb{top:-4px}body.ph .rb,body.ph #rdGrip{display:none}
 #phSub{display:none}
 body.only2d #dimSeg,body.only2d #viewSeg,body.only2d #phDimWrap,body.only2d #phViewWrap{display:none}
 #oriSeg[hidden]{display:none}
 #oriSeg button{display:inline-flex;align-items:center;gap:5px}#oriSeg svg{width:15px;height:15px}
 .gsep{width:1px;height:26px;background:var(--line2);flex:none;margin:0 5px}
-@media (max-width:820px){#rdGrip,.sb{display:none}}
+@media (max-width:820px){#rdGrip,.sb,.rb{display:none}}
 .split{position:relative;touch-action:none;z-index:6;outline:none}
 #splitM{grid-area:spl;cursor:col-resize}
 #splitM::before{content:"";position:absolute;top:0;bottom:0;left:-9px;right:-9px}
@@ -76,6 +78,7 @@ body.rz-row,body.rz-row *{cursor:row-resize!important}
 .brand{display:flex;align-items:center;gap:10px;margin-right:4px}
 .brand svg{width:36px;height:36px;flex:none}
 .brand b{font-weight:800;font-size:clamp(17px,1.28vw,25px);letter-spacing:.02em;display:block;line-height:1.15;white-space:nowrap}
+.brand b{background:linear-gradient(180deg,#fff3c4 0%,#ffd766 48%,#f5a623 100%);-webkit-background-clip:text;background-clip:text;color:transparent}body.proj .brand b{background-image:linear-gradient(180deg,#b26a00 0%,#8f4a00 100%)}
 .brand small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.2;white-space:nowrap}
 .seg{display:inline-flex;background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--ink2);font-size:14px;min-height:36px;white-space:nowrap}
@@ -670,6 +673,8 @@ body.ph.nog #gChips{-webkit-mask-image:none;mask-image:none;padding:0}
     <select class="msel" id="speedSel" aria-label="Tốc độ phát" data-tip="Tốc độ phát: chiếu chậm để quan sát kĩ"></select>
     <button type="button" class="tclock" id="clock" data-tip="Bấm để nhập thời điểm t bất kì (giây, không âm): mô phỏng tính tới đúng lúc đó rồi dừng lại">t = 0,00 s</button>
     <input id="clockIn" class="tclockIn" type="text" inputmode="decimal" enterkeyhint="go" autocomplete="off" spellcheck="false" aria-label="Nhập thời điểm t (giây)" hidden>
+    <button type="button" class="rb" id="rbD" aria-label="Thu khung dưới xuống" data-tip="Thu xuống để mở rộng hình"><svg class="i" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    <button type="button" class="rb" id="rbU" aria-label="Mở khung dưới lên" data-tip="Mở lên lại"><svg class="i" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
     <button type="button" id="rdGrip" aria-label="Kéo để thu hoặc mở khung điều khiển và số đo" aria-expanded="true" data-tip="Kéo xuống để mở rộng hình, kéo lên để hiện lại khung này (hoặc bấm)"></button>
   </div>
   <div id="readBox" aria-label="Số đo trực tiếp"><div id="readBody"></div><div class="crFoot" id="credit3"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></div><div class="veil" data-unveil><div><b>Đang ẩn số đo</b>Học sinh dự đoán trước, nhấn để hiện lại</div></div></div>
@@ -1964,12 +1969,16 @@ function setRdClose(v) { document.body.classList.toggle('rdclose', v); $('#rdGri
     cl.remove('rdclose', 'pbclose'); setRh(null); const full = rb.offsetHeight, bar = pb.offsetHeight - 15; if (old) setRh(parseFloat(old)); cl.toggle('rdclose', c); cl.toggle('pbclose', p);
     mv = false; return { y: e.clientY, h: p ? -bar : cur, full, bar };
   };
-  dragHandle(el, 'y', start, (ev, st) => {
+  const move = (ev, st) => {
     const d = ev.clientY - st.y; if (Math.abs(d) < 5 && !mv) return; mv = true; const h = st.h - d, shut = h < 22;
     if (shut !== cl.contains('rdclose')) setRdClose(shut); setPbClose(h < -st.bar * .5); if (!shut) setRh(h > st.full - 8 ? null : h);
-  });
+  };
+  dragHandle(el, 'y', start, move);
   el.addEventListener('click', () => { if (mv) { mv = false; return; } setRh(null); setRdClose(!cl.contains('rdclose')); });
-  el.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); e.stopPropagation(); setRh(null); if (e.key === 'ArrowDown') { if (cl.contains('rdclose')) setPbClose(true); else setRdClose(true); } else if (cl.contains('pbclose')) setPbClose(false); else setRdClose(false); }); }
+  // mỗi lần bấm là một nấc: ẩn bảng số đo, rồi ẩn hàng nút; chiều ngược lại thì hiện dần ra
+  const step = down => { setRh(null); hideTip(); if (down) { if (cl.contains('rdclose')) setPbClose(true); else setRdClose(true); } else if (cl.contains('pbclose')) setPbClose(false); else setRdClose(false); };
+  [['#rbD', true], ['#rbU', false]].forEach(([q, dn]) => { const b = $(q); dragHandle(b, 'y', start, move); b.addEventListener('click', () => { if (mv) { mv = false; return; } step(dn); }); });   // nút vừa bấm vừa kéo được
+  el.addEventListener('keydown', e => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault(); e.stopPropagation(); step(e.key === 'ArrowDown'); }); }
 
 /* ================= VẼ ĐỒ THỊ ================= */
 let C = {};
