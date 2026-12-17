@@ -148,6 +148,10 @@ body.proj .ibtn.hl{color:#fff}
 .pchip .sy{font:italic 17px/1 "Cambria Math","STIX Two Math","Times New Roman",serif;color:var(--ink2)}
 .pchip b{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
 .pchip .u{font-size:12.5px;color:var(--ink2)}
+@media (max-width:1500px){.pchip{padding:0 9px;gap:5px}}
+#vLeg.tl{top:10px;left:10px;right:auto!important;bottom:auto!important;width:max-content;height:max-content}
+sub.ws{font-size:.7em;line-height:0;vertical-align:baseline;position:relative;top:.34em;margin-left:.04em}
+.pchip .pe{color:var(--ink2);font-size:15px;margin:0 -1px}
 .pchip .u.tight{margin-left:-5px}
 .pchip[aria-expanded=true]{border-color:var(--acc);background:rgba(56,214,255,.16);box-shadow:inset 0 0 0 1px var(--acc)}
 .pchip.go{border-style:dashed;color:var(--acc);font-weight:600}
@@ -157,7 +161,7 @@ body.proj .ibtn.hl{color:#fff}
 #pPop{width:min(350px,calc(100vw - 16px))}
 .pp-h{display:flex;align-items:center;gap:8px}
 .pp-h h3{margin:0;font-size:15px;font-weight:600;flex:1}
-.pp-big{font-size:24px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;color:var(--acc);margin:2px 0}
+.pp-big{font-size:24px;line-height:1.3;font-weight:600;font-variant-numeric:tabular-nums;color:var(--acc);margin:2px 0 8px}
 .pp-big small{font-size:14px;color:var(--ink2);font-weight:400;margin-left:5px}
 .pp-tip{margin:2px 0 10px;font-size:13px;color:var(--ink2);line-height:1.5}
 .pp-r{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center}
@@ -207,7 +211,7 @@ body.d2 #stage canvas.cv2d{display:block}
 body.d2 #stage>canvas:not(.cv2d),body.d2 #stage .labels,body.d2 .vignette,body.d2 #viewSeg{display:none}
 .eqLine{font:600 13.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);margin:0 0 6px;padding:4px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .eqLine sup{font-size:.72em}
-.lesson{margin-left:auto;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.lesson{display:none;font-size:11.5px;color:var(--ink3);white-space:nowrap}
 .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .vignette{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 95% at 50% 42%,transparent 55%,rgba(0,0,0,.5))}
 body.proj .vignette{display:none}
@@ -259,11 +263,11 @@ body.proj .gt{background:rgba(20,40,70,.09)}
 .gt i{position:absolute;top:0;bottom:0;border-radius:5px;background:var(--c)}
 .gv{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3);font-size:12px;white-space:nowrap}
 .gv b{color:var(--ink);font-size:15px;font-weight:600}
-.rdmore{position:absolute;top:5px;right:8px;z-index:2;display:block;margin:0;padding:3px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink3);font-size:12.5px;cursor:pointer}
-.rdmore:hover{color:var(--acc);background:var(--card2)}
+button.rdmore{position:absolute;top:5px;right:8px;z-index:2;display:block;margin:0;padding:3px 12px;border:0;border-radius:999px;background:transparent;color:var(--ink3);font-size:12.5px;cursor:pointer}
+button.rdmore:hover{color:var(--acc);background:var(--card2)}
 /* bảng chi tiết chỉ hiện khi bấm "Xem thêm số đo" (điện thoại: luôn hiện trong cửa sổ Số đo) */
 body:not(.rdmore):not(.ph) #readBox .rd,body:not(.rdmore):not(.ph) #readBox .rhead{display:none!important}
-body.ph .rdmore{display:none}
+body.ph button.rdmore{display:none}
 body.rdmore:not(.ph) #readBox .rd{display:grid!important;grid-template-columns:1fr 1fr;gap:2px 16px;width:auto;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
 body.rdmore:not(.ph) #readBox .rc:not(.hide){display:flex!important;justify-content:space-between}
 body.rdmore:not(.ph) #readBox .rd{max-height:96px;overflow-y:auto}
@@ -627,13 +631,13 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
     <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="#38d6ff" stroke-opacity=".5"/><path d="M4 16c2.4-7 5.6-7 8 0s5.6 7 8 0 5.6-7 8 0" fill="none" stroke="#38d6ff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="2.4" fill="#5dffa8"/></svg>
     <div><b>MÔ PHỎNG DAO ĐỘNG</b></div>
   </div>
-  <div class="seg" id="modeSeg" role="group" aria-label="Ba nhóm: dao động điều hoà, tắt dần, cưỡng bức">
-    <button data-mode="free" aria-pressed="true"><span class="mw">Dao động</span> <span class="mw">điều hoà</span></button>
+  <div class="seg" id="modeSeg" role="group" aria-label="Ba nhóm: dao động điều hòa, tắt dần, cưỡng bức">
+    <button data-mode="free" aria-pressed="true"><span class="mw">Dao động</span> <span class="mw">điều hòa</span></button>
     <button data-mode="damped" aria-pressed="false"><span class="mw">Dao động</span> <span class="mw">tắt dần</span></button>
     <button data-mode="forced" aria-pressed="false"><span class="mw">Dao động</span> <span class="mw">cưỡng bức</span></button>
   </div>
   <div id="phSub"></div>
-  <div class="credit" id="credit"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
+  <div class="credit" id="credit"><div class="crIn"><span><b>Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
   <button class="ibtn sq" id="btnProj" aria-label="Chế độ máy chiếu" data-tip="Chế độ máy chiếu: nền sáng, tương phản cao (phím P)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="phl">Nền sáng cho máy chiếu</span></button>
   <button class="ibtn sq" id="btnFull" aria-label="Toàn màn hình" data-tip="Toàn màn hình (phím F)"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <button class="ibtn hl" id="btnHelp" data-tip="Hướng dẫn sử dụng từng tính năng (phím G)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span class="lbl">Hướng dẫn</span></button>
@@ -642,13 +646,13 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
 <section id="parBar" class="card" aria-label="Thông số">
   <button type="button" id="presetSel" aria-haspopup="dialog" aria-controls="scnWin" data-tip="Mở bảng các tình huống dạy học dựng sẵn"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="pl" id="presetLbl">Kịch bản dạy…</span></button>
   <div class="seg" id="modTabs" role="group" aria-label="Chọn phần nhỏ">
-    <button data-topic="survey" aria-pressed="true"><span class="tl">Khảo sát dao động điều hoà</span><span class="ts">Khảo sát</span></button>
+    <button data-topic="survey" aria-pressed="true"><span class="tl">Khảo sát dao động điều hòa</span><span class="ts">Khảo sát</span></button>
     <button data-topic="pendulum" aria-pressed="false">Con lắc đơn</button>
     <button data-topic="spring" aria-pressed="false">Con lắc lò xo</button>
   </div>
   <span class="dsep"></span>
   <div id="chips" role="group" aria-label="Thông số: bấm một nút để chỉnh"></div>
-  <div class="credit" id="credit2" aria-hidden="true"><div class="crIn"><span><b>Tác giả: Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
+  <div class="credit" id="credit2" aria-hidden="true"><div class="crIn"><span><b>Nhóm GV Vật Lí<i> - </i><br>Trường THPT Trần Quốc Toản - Đồng Tháp</b></span></div></div>
   <button class="ibtn sq" id="btnDefaults" aria-label="Về thông số mặc định" data-tip="Đưa các thông số về giá trị ban đầu (giữ nguyên loại dao động)"><svg class="i" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/><path d="M12 8v4l2.5 2"/></svg></button>
   <span class="dsep"></span>
   <button class="ibtn" id="btnLayers" aria-expanded="false" aria-label="Hiển thị" data-tip="Bật/tắt vectơ, bút ghi, vật so sánh, thước đo và chế độ ẩn để học sinh dự đoán"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>Hiển thị</span></button>
@@ -657,7 +661,7 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
 <section id="modelCol" class="card" aria-label="Mô hình dao động">
   <div id="stage" aria-label="Khung mô phỏng 3D">
     <div class="vignette"></div>
-    <div id="eBar" aria-hidden="true"><span class="t">W</span><div class="eb"><i class="wt"></i><i class="wd"></i><b class="w0"></b></div><span class="lt">Wt</span><span class="lv">Wđ</span></div>
+    <div id="eBar" aria-hidden="true"><span class="t">W</span><div class="eb"><i class="wt"></i><i class="wd"></i><b class="w0"></b></div><span class="lt">W<sub class="ws">t</sub></span><span class="lv">W<sub class="ws">đ</sub></span></div>
     <div id="vLeg" aria-label="Chú thích các vectơ"></div>
     <div class="stTop">
       <div class="views" id="oriSeg" role="group" aria-label="Phương dao động"><button data-ori="h" aria-pressed="true" data-tip="Dao động theo phương ngang"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Ngang</button><button data-ori="v" aria-pressed="false" data-tip="Dao động theo phương thẳng đứng"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>Đứng</button></div>
@@ -682,7 +686,7 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
     <button type="button" class="rb" id="rbU" aria-label="Mở khung dưới lên" data-tip="Mở lên lại"><svg class="i" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
     <button type="button" id="rdGrip" aria-label="Kéo để thu hoặc mở khung điều khiển và số đo" aria-expanded="true" data-tip="Kéo xuống để mở rộng hình, kéo lên để hiện lại khung này (hoặc bấm)"></button>
   </div>
-  <div id="readBox" aria-label="Số đo trực tiếp"><div id="readBody"></div><div class="crFoot" id="credit3"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></div><div class="veil" data-unveil><div><b>Đang ẩn số đo</b>Học sinh dự đoán trước, nhấn để hiện lại</div></div></div>
+  <div id="readBox" aria-label="Số đo trực tiếp"><div id="readBody"></div><div class="crFoot" id="credit3"><b>Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></div><div class="veil" data-unveil><div><b>Đang ẩn số đo</b>Học sinh dự đoán trước, nhấn để hiện lại</div></div></div>
 </section>
 
 <div id="splitM" class="split" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Kéo để đổi kích thước cột mô hình" data-tip="Kéo để đổi kích thước · kéo sát mép để đóng hẳn một bên · bấm đúp để về mặc định"><button type="button" class="sb" id="sbL" aria-label="Mở rộng đồ thị"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="sb" id="sbR" aria-label="Mở rộng mô hình"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
@@ -712,7 +716,7 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
       <div id="phViewWrap"><div class="phSec">Góc nhìn 3D</div><div id="phViewSlot"></div></div>
       <div id="phLayerSlot"></div>
       <div class="phSec">Màn hình</div><div id="phProjSlot"></div>
-      <p class="phCredit"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p>
+      <p class="phCredit"><b>Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p>
     </div></div>
   </div>
 </section>
@@ -750,7 +754,7 @@ body:not(.proj) .solid{box-shadow:inset 0 1px 0 rgba(190,230,255,.1),0 10px 30px
   <p class="wDesk">Chọn loại dao động → bấm ▶ → kéo vật để đặt vị trí đầu.</p>
   <p class="wPh">Chọn loại dao động → bấm ▶ → kéo vật để đặt vị trí đầu.</p>
   <div class="cleg"><span style="--c:var(--x)">x li độ</span><span style="--c:var(--v)">v vận tốc</span><span style="--c:var(--a)">a gia tốc</span><span style="--c:var(--fc)">F<sub>c</sub> lực cản</span><span style="--c:var(--f)">F ngoại lực</span></div>
-  <p class="crLine"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p>
+  <p class="crLine"><b>Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p>
   <div class="tnav"><span class="n"></span><button class="tbtn" id="wSkip">Để sau</button><button class="tbtn p" id="wGo">Xem hướng dẫn</button></div>
 </div>
 <div id="spot"></div>
@@ -801,7 +805,7 @@ const S = {
   pd: { L: 1.0, m: 0.2, a0: 8 * D, g: 9.81, b: 0.03, side: 1, ic: 'edge', v0: 0.2, tau0: 0.02, f: 0.45, phF: 0 },
   show: { vec: true, vname: false, circle: false, ghost: false, trace: false, labels: true, ebar: true, scirc: true }
 };
-// Khảo sát dao động điều hoà: chỉ có viên bi, đặt trực tiếp A, φ, T (k suy từ m và T); con lắc lò xo giữ bộ thông số riêng
+// Khảo sát dao động điều hòa: chỉ có viên bi, đặt trực tiếp A, φ, T (k suy từ m và T); con lắc lò xo giữ bộ thông số riêng
 const SP = { spring: S.sp, survey: { ...S.sp, m: 0.1, k: 0.1 * Math.PI * Math.PI, A: 0.1 } };
 S.sp = SP.survey;
 const isSurvey = () => S.topic === 'survey';
@@ -976,7 +980,7 @@ const PARAMS = {
     { id: 'm', sym: 'm', bs: .05, label: 'Khối lượng m', unit: 'kg', min: .1, max: mMax, step: .05, get: () => S.sp.m, set: v => { if (isSurvey()) S.sp.k *= v / S.sp.m; S.sp.m = v; }, fmt: v => fx(v, 2), reset: true, modes: ALL, tip: 'Khối lượng của vật.' },
     { id: 'Ts', sym: 'T', bs: .1, label: 'Chu kì T', unit: 's', min: .5, max: 5, step: .05, get: () => Math.round(TAU / Phys.w0(S.sp) * 1000) / 1000, set: v => S.sp.k = S.sp.m * (TAU / v) ** 2, fmt: v => fx(v, 2), reset: true, modes: ['free'], when: isSurvey, tip: 'Thời gian vật thực hiện một dao động toàn phần. Tần số góc ω = 2π/T, tần số f = 1/T.' },
     { id: 'k', sym: 'k', bs: 5, label: 'Độ cứng k', unit: 'N/m', min: kMin, max: 200, step: 1, get: () => S.sp.k, set: v => S.sp.k = v, fmt: v => fx(v, 0), reset: true, modes: ALL, when: () => !isSurvey(), tip: 'Độ cứng của lò xo: lực đàn hồi F = −k·x. Lò xo càng cứng thì dao động càng nhanh.' },
-    { id: 'A', sym: () => S.mode === 'damped' ? 'A₀' : 'A', bs: .5, label: () => S.mode === 'damped' ? 'Biên độ đầu A₀' : 'Biên độ A', unit: 'cm', min: .5, max: 10, step: .1, get: () => S.sp.A * 100, set: v => S.sp.A = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'phase', tip: 'Độ lệch lớn nhất khỏi vị trí cân bằng O. Có thể kéo trực tiếp vật trong khung 3D. Trong dao động điều hoà, chu kì không phụ thuộc biên độ.' },
+    { id: 'A', sym: () => S.mode === 'damped' ? 'A₀' : 'A', bs: .5, label: () => S.mode === 'damped' ? 'Biên độ đầu A₀' : 'Biên độ A', unit: 'cm', min: .5, max: 10, step: .1, get: () => S.sp.A * 100, set: v => S.sp.A = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'phase', tip: 'Độ lệch lớn nhất khỏi vị trí cân bằng O. Có thể kéo trực tiếp vật trong khung 3D. Trong dao động điều hòa, chu kì không phụ thuộc biên độ.' },
     { id: 'phi', sym: 'φ', bs: 15, inUnit: '°', label: 'Pha ban đầu φ', unit: '', min: -180, max: 180, step: 1, get: () => Math.round(S.sp.phi / D), set: v => S.sp.phi = v * D, fmt: v => (v % 15 === 0 ? piFrac(v / 15) : fx(v, 0) + '°'), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'phase', tip: 'Trạng thái lúc t = 0: x₀ = A·cos φ, v₀ = −ωA·sin φ. φ = 0: thả từ biên dương; φ = −π/2: đẩy vật từ O theo chiều dương. Chỉnh từng 1°; cũng có thể kéo vật hoặc kéo điểm M trên vòng tròn lượng giác.' },
     { id: 'x0', sym: 'x₀', bs: .5, label: 'Li độ ban đầu x₀', unit: 'cm', min: -10, max: 10, step: .1, get: () => Math.round(S.sp.x0 * 1000) / 10, set: v => S.sp.x0 = v / 100, fmt: v => fx(v, 1), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'edge' || S.sp.ic === 'custom', tip: 'Vị trí của vật lúc t = 0, tính từ vị trí cân bằng O (theo chiều dương của trục Ox). Có thể kéo trực tiếp vật trong khung 3D.' },
     { id: 'v0', sym: 'v₀', bs: 5, label: 'Vận tốc ban đầu v₀', unit: 'cm/s', min: () => -vmaxSpring(), max: () => vmaxSpring(), step: 1, get: () => Math.round(S.sp.v0 * 100), set: v => S.sp.v0 = v / 100, fmt: v => fx(v, 0), reset: true, modes: ['free', 'damped'], when: () => S.sp.ic === 'center' || S.sp.ic === 'custom', tip: 'Vận tốc truyền cho vật lúc t = 0; dấu + là theo chiều dương. Biên độ A = √(x₀² + v₀²/ω²). Giới hạn để biên độ không vượt 15 cm.' },
@@ -990,7 +994,7 @@ const PARAMS = {
   pendulum: [
     { id: 'L', sym: 'ℓ', bs: .05, label: 'Chiều dài ℓ', unit: 'm', min: .2, max: 2, step: .01, get: () => S.pd.L, set: v => S.pd.L = v, fmt: v => fx(v, 2), reset: true, modes: ALL, tip: 'Tính từ điểm treo đến tâm vật. Dây càng dài, dao động càng chậm: T₀ = 2π√(ℓ/g).' },
     { id: 'pm', sym: 'm', bs: .05, label: 'Khối lượng m', unit: 'kg', min: .05, max: 1, step: .01, get: () => S.pd.m, set: v => S.pd.m = v, fmt: v => fx(v, 2), reset: true, modes: ALL, tip: 'Khối lượng vật nặng. Chu kì con lắc đơn không phụ thuộc m: hãy thay đổi để kiểm chứng.' },
-    { id: 'a0', sym: 'α₀', bs: 1, label: 'Góc lệch ban đầu α₀', unit: '°', min: 1, max: 90, step: 1, get: () => Math.round(S.pd.a0 / D), set: v => S.pd.a0 = v * D, fmt: v => fx(v, 0), reset: true, modes: ALL, tip: 'Góc lệch lúc t = 0 (có thể kéo trực tiếp quả nặng). Chỉ khi biên độ góc nhỏ (khoảng dưới 10°) dao động mới gần đúng là điều hoà.' },
+    { id: 'a0', sym: 'α₀', bs: 1, label: 'Góc lệch ban đầu α₀', unit: '°', min: 1, max: 90, step: 1, get: () => Math.round(S.pd.a0 / D), set: v => S.pd.a0 = v * D, fmt: v => fx(v, 0), reset: true, modes: ALL, tip: 'Góc lệch lúc t = 0 (có thể kéo trực tiếp quả nặng). Chỉ khi biên độ góc nhỏ (khoảng dưới 10°) dao động mới gần đúng là điều hòa.' },
     { id: 'pv0', sym: 'v₀', bs: 5, label: 'Vận tốc ban đầu v₀', unit: 'cm/s', min: () => -vmaxPend(), max: () => vmaxPend(), step: 1, get: () => Math.round(S.pd.v0 * 100), set: v => S.pd.v0 = v / 100, fmt: v => fx(v, 0), reset: true, modes: ALL, when: () => S.pd.ic === 'custom', tip: 'Vận tốc truyền cho quả nặng lúc t = 0, theo phương tiếp tuyến; dấu + là sang phải. Biên độ góc thật: cos α_max = cos α₀ − v₀²/(2gℓ). Giới hạn để α_max ≤ 90°.' },
     { id: 'pb', sym: 'b', bs: .005, chip: false, label: 'Hệ số lực cản b', unit: 'kg/s', min: 0, max: () => Math.max(.5, Math.ceil(5 * S.pd.m * Math.sqrt(S.pd.g / S.pd.L) * 100) / 100), step: .005, get: () => S.pd.b, set: v => S.pd.b = v, fmt: v => fx(v, 3), reset: false, modes: ['damped', 'forced'], tip: 'Hệ số lực cản của không khí: lực cản −b·v tỉ lệ với vận tốc của vật; hệ số tắt γ = b/(2m).' },
     { id: 'tau0', sym: 'τ₀', bs: .005, label: 'Mômen lực τ₀', unit: 'N·m', min: 0, max: .1, step: .001, get: () => S.pd.tau0, set: v => S.pd.tau0 = v, fmt: v => fx(v, 3), reset: false, modes: ['forced'], tip: 'Biên độ của mômen ngoại lực tuần hoàn τ = τ₀·cos(2πf·t + φF) tác dụng quanh điểm treo (như đẩy nhẹ đều đặn vào xích đu).' },
@@ -1013,8 +1017,8 @@ const PRESETS = {
   ],
   pendulum: [
     { m: 'free', d: 'Đưa mọi thông số của con lắc đơn về giá trị ban đầu.', n: '↺ Thông số mặc định', f: () => { Object.assign(S.pd, JSON.parse(JSON.stringify(DEF.pd))); S.mode = 'free'; S.graphs = ['x', 'v']; } },
-    { m: 'free', d: 'Biên độ α₀ = 5°: dao động điều hoà, chu kì T = 2π√(ℓ/g).', n: 'Góc nhỏ 5°', f: () => { S.mode = 'free'; S.pd.a0 = 5 * D; } },
-    { m: 'free', d: 'α₀ = 60°: không còn là dao động điều hoà, chu kì lớn hơn 2π√(ℓ/g) khoảng 7 %.', n: 'Góc lớn 60°', f: () => { S.mode = 'free'; S.pd.a0 = 60 * D; S.graphs = ['x', 'circ']; } },
+    { m: 'free', d: 'Biên độ α₀ = 5°: dao động điều hòa, chu kì T = 2π√(ℓ/g).', n: 'Góc nhỏ 5°', f: () => { S.mode = 'free'; S.pd.a0 = 5 * D; } },
+    { m: 'free', d: 'α₀ = 60°: không còn là dao động điều hòa, chu kì lớn hơn 2π√(ℓ/g) khoảng 7 %.', n: 'Góc lớn 60°', f: () => { S.mode = 'free'; S.pd.a0 = 60 * D; S.graphs = ['x', 'circ']; } },
     { m: 'free', d: 'ℓ = 0,99 m, g = 9,81 m/s²: chu kì xấp xỉ 2 s.', n: 'Con lắc giây', f: () => { S.mode = 'free'; S.pd.L = 0.99; S.pd.g = 9.81; S.pd.a0 = 6 * D; } },
     { m: 'keep', d: 'g = 1,62 m/s², giữ nguyên chiều dài: chu kì dài gấp khoảng 2,5 lần trên Trái Đất.', n: 'Trên Mặt Trăng', f: () => { S.pd.g = 1.62; } },
     { m: 'damped', d: 'Lực cản b = 0,03 kg/s, α₀ = 10°: biên độ góc giảm dần theo thời gian.', n: 'Tắt dần', f: () => { S.mode = 'damped'; S.pd.b = 0.03; S.pd.a0 = 10 * D; S.graphs = ['x', 'E']; } },
@@ -1029,7 +1033,7 @@ const LAYERS = [
   { id: 'trace', l: 'Bút ghi x(t)', s: 'Vết bút ghi trên băng giấy chạy chính là đồ thị x(t). Xem rõ nhất ở góc nhìn Trên.', only: notFlat },
   { id: 'ghost', l: 'Vật so sánh', s: 'Thêm vật thứ hai màu tím dao động lệch pha Δφ; hiện cả trên vòng tròn lượng giác.', only: onlyFreeSpring },
   { id: 'circle', l: 'Vòng tròn', s: 'Vẽ thêm đường tròn lượng giác ngay trên vật, có đường chiếu xuống vật.', only: onlyFreeSpring },
-  { id: 'ebar', l: 'Thanh năng lượng', s: 'Cột năng lượng cạnh mô hình: phần lục là động năng Wđ, phần lam là thế năng Wt; vạch đứt là cơ năng lúc đầu.' },
+  { id: 'ebar', l: 'Thanh năng lượng', s: 'Cột năng lượng cạnh mô hình: phần lục là động năng, phần lam là thế năng; vạch đứt là cơ năng lúc đầu.' },
   { id: 'labels', l: 'Thước, mốc', s: 'Thước chia 1 cm, các mốc O, −A, +A (con lắc đơn: phương thẳng đứng, biên độ góc, cung quỹ đạo) và nhãn.' },
   { id: 'predict', l: 'Ẩn để đoán', s: 'Che số đo và đồ thị để học sinh dự đoán trước, nhấn vào chỗ bị che để hiện lại.' }
 ];
@@ -1177,8 +1181,8 @@ function mkMotor() {
   [1, 2, 3].forEach(i => { add(cyl(.055, .02), dk, .23 * Math.cos(i * Math.PI / 2), .23 * Math.sin(i * Math.PI / 2), .055, disc).rotation.x = Math.PI / 2; });
   const pin = add(cyl(.045, .16), dk, 0, 0, .28); pin.rotation.x = Math.PI / 2;
   const con = add(new THREE.BoxGeometry(1, .08, .05), st, 0, 0, .3), sl = add(box(.26, .24, .5), st, -.9, 0, .1);
-  [-.22, .22].forEach(y => { add(cyl(.032, 1.05), st, -.85, y, 0).rotation.z = Math.PI / 2; });   // thanh dẫn hướng
-  add(box(.12, .78, .34), st, -.36, -.03, 0);
+  [-.22, .22].forEach(y => { add(cyl(.032, 1.12), st, -.815, y, 0).rotation.z = Math.PI / 2; });   // thanh dẫn hướng
+  add(box(.12, .78, .34), st, -.285, -.03, 0);
   const rod = add(cyl(.05, .9), st, -.45, 0, 0); rod.rotation.z = Math.PI / 2; const tip = add(box(.13, .17, .17), st, 0, 0, 0);
   // r: bán kính lệch tâm, th: góc quay của đĩa
   G.set = (r, th) => { const u = r * Math.cos(th), px = -1.8 + u, py = r * Math.sin(th); disc.rotation.z = th; pin.position.set(px, py, .28); sl.position.x = -.9 + u; rod.position.x = -.45 + u; tip.position.x = u - .04;
@@ -1340,7 +1344,7 @@ function updateScene() {
     fLblP.position.set(bx + tdir.x * sf * lf + nx * .46, by + tdir.y * sf * lf + ny * .46, 0); fLblP.userData.want = fArrP.visible && lf > .22;
     // tắt dần: hai vạch biên độ góc và cung quỹ đạo co lại theo đường bao
     const env = envAmp(); envMark(env);
-    swArea.visible = S.show.labels; M.string.color.set(S.proj ? 0x2a3c55 : 0xdfeaf8); swArea.material.opacity = S.proj ? .62 : .58; swArea.material.color.set(S.proj ? 0xffcd32 : 0xffe05c);
+    swArea.visible = S.show.labels; M.bob.color.set(S.proj ? 0x1f55d8 : 0xffc928); M.bob.emissive.set(S.proj ? 0x0b2a86 : 0x8a5200); bobGlow.material.color.set(S.proj ? 0x4f8cff : 0xffcf4a); M.string.color.set(S.proj ? 0x2a3c55 : 0xdfeaf8); swArea.material.opacity = S.proj ? .62 : .58; swArea.material.color.set(S.proj ? 0xffcd32 : 0xffe05c);
     { const am = swAmp(), k = Lw.toFixed(3) + '|' + am.toFixed(3); if (k !== swKey) { swKey = k; swArea.geometry.dispose(); swArea.geometry = new THREE.CircleGeometry(Lw, 48, -Math.PI / 2 - am, 2 * am); { const n = swArea.geometry.attributes.position.count, c = new Float32Array(n * 4).fill(1); c[3] = 0; swArea.geometry.setAttribute('color', new THREE.BufferAttribute(c, 4)); } } }
     if (env != null && S.show.labels) { const am = Math.min(Math.PI / 2, env), r = Lw + .25; setLine(ampL1, [PIV.clone(), V3(PIV.x + r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(ampL2, [PIV.clone(), V3(PIV.x - r * Math.sin(am), PIV.y - r * Math.cos(am), 0)]); setLine(pathArc, arcPts(PIV.x, PIV.y, Lw, -am, am, 64, 0, true)); }
     const ra = Math.min(.75, Lw * .45);
@@ -1501,7 +1505,7 @@ function vecs2(x, y, ux, uy, nx, ny, o, fs = 14, K = 1) {
     const tx = ex + nx * off, ty = ey + ny * off + fs * .35; txt(name, tx, ty, col, 'center', fs, 700, g2); { const w = fs * .42, yy = ty - fs * (name === 'F' ? .92 : .74); g2.strokeStyle = col; g2.lineWidth = Math.max(1.3, fs * .1); g2.lineCap = g2.lineJoin = 'round'; g2.beginPath(); g2.moveTo(tx - w, yy); g2.lineTo(tx + w, yy); g2.moveTo(tx + w - fs * .22, yy - fs * .17); g2.lineTo(tx + w, yy); g2.lineTo(tx + w - fs * .22, yy + fs * .17); g2.stroke(); } if (sub) txt(sub, tx + fs * .36, ty + 4, col, 'left', fs * .7, 700, g2);
   };
   put(o.f, C.f, 8.5, 'F', '', 34); put(o.a, C.a, 5.6, 'a', o.sa || '', o.up ? 15 + 19 * Math.max(0, Math.min(1, (34 - Math.abs((o.a || 0) - (o.v || 0))) / 16)) : -19); put(o.c, C.fc, 3, 'F', o.nc || 'c', 15); put(o.v, C.v, 2.8, 'v', '', 15);
-  g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6 * K, 0, TAU); g2.fill();   // trọng tâm
+  g2.fillStyle = S.proj ? '#0b1626' : '#fff'; g2.beginPath(); g2.arc(x, y, 3.6 * K, 0, TAU); g2.fill(); if (!S.proj) { g2.strokeStyle = 'rgba(20,12,0,.75)'; g2.lineWidth = 1.2; g2.stroke(); }   // trọng tâm
 }
 function coil2(x1, x2, y, amp, n, col, lw, dash) {
   const g = g2, L = x2 - x1, lead = Math.min(10, Math.max(3, L * .1)), m = n * 2;
@@ -1549,7 +1553,7 @@ function motor2(tip, ay, w, h, r, th, fy) {
   const bt = Math.max(5, h * .26); slab(x0, fy - bt, w * .9, bt, d, ['#c3cad2', '#8d959e', '#666e78']);           // đế
   slab(hx, top, hw, fy - bt - top, d * 1.15);                                                                  // hộp máy
   { const q = Math.max(1.8, h * .09), a = h * .2; [[hx + a, top + a], [hx + hw - a, top + a], [hx + a, fy - bt - a], [hx + hw - a, fy - bt - a]].forEach(p => bolt(p[0], p[1], q)); }
-  const sup = tip - w * .17, gy = h * .68, gt = Math.max(3, h * .15), sw = Math.max(9, h * .42);
+  const sup = tip - w * .135, gy = h * .68, gt = Math.max(3, h * .15), sw = Math.max(9, h * .42);
   bar(hx + hw, sup, ay - gy, gt); bar(hx + hw, sup, ay + gy, gt);                                            // hai thanh dẫn hướng
   // đĩa quay: vành, mặt lõm, ba lỗ, vạch đỏ chỉ pha
   disc(cxm, ay, Rd, ['#ffffff', '#b9c0c8', '#6d757f']); disc(cxm, ay, Rd * .84, ['#eef1f4', '#9aa2ab', '#79818b']);
@@ -1560,10 +1564,11 @@ function motor2(tip, ay, w, h, r, th, fy) {
   bar(sl, tip + u - rod * .5, ay, rod);
   { const a = Math.atan2(ay - py, sl - px), n = [-Math.sin(a), Math.cos(a)], q1 = rod * .95, q2 = rod * .55; disc(px, py, q1, ['#ffffff', '#c3cad2', '#7b838d']); poly([[px + n[0] * q1 * .8, py + n[1] * q1 * .8], [sl + n[0] * q2, ay + n[1] * q2], [sl - n[0] * q2, ay - n[1] * q2], [px - n[0] * q1 * .8, py - n[1] * q1 * .8]], grad(0, ay - q1, 0, ay + q1, ['#ffffff', '#c0c7cf', '#7a828c'])); disc(px, py, q1 * .62, ['#e9edf1', '#59616b']); }
   slab(sl - slw / 2, ay - h * .36, slw, h * .72, d * .5, ['#f3f5f7', '#b3bac2', '#7c848e']); bolt(sl, ay, Math.max(1.8, h * .11));
+  const cw = rod * 1.5; bar(tip + u - cw * 1.35, tip + u - cw * .35, ay, rod * 1.75);   // đầu kẹp vẽ trước gối đỡ: lùi sâu thì chui vào gối
   slab(sup - sw / 2, ay - gy - h * .28, sw, fy - bt - ay + gy + h * .28, d * .7, ['#e6eaee', '#a7aeb7', '#737b85']);   // gối đỡ
   bolt(sup, ay - gy, Math.max(1.8, h * .1)); bolt(sup, ay + gy, Math.max(1.8, h * .1));
   // đầu kẹp nối lò xo
-  const cw = rod * 1.5; bar(tip + u - cw * 1.5, tip + u - cw * .35, ay, rod * 1.75); g.strokeStyle = edge; g.lineWidth = rod * .62 + 2; g.beginPath(); g.arc(tip + u - rod * .1, ay, rod * .62, 0, TAU); g.stroke(); g.strokeStyle = '#d5dae0'; g.lineWidth = rod * .62; g.stroke();
+  g.strokeStyle = edge; g.lineWidth = rod * .62 + 2; g.beginPath(); g.arc(tip + u - rod * .1, ay, rod * .62, 0, TAU); g.stroke(); g.strokeStyle = '#d5dae0'; g.lineWidth = rod * .62; g.stroke();
   g.restore();
   return u;
 }
@@ -1705,13 +1710,13 @@ function draw2DSpring() {
     txt('băng giấy: vết bút là đồ thị x(t)', x1 + 6, yS + stripH - 6, C.ink3, 'left', 11, 500, g);
   }
 }
-/* ---- Khảo sát dao động điều hoà: viên bi trên trục Ox và đường tròn lượng giác, không vẽ lò xo ---- */
+/* ---- Khảo sát dao động điều hòa: viên bi trên trục Ox và đường tròn lượng giác, không vẽ lò xo ---- */
 function ball2(x, y, rr) {
   const g = g2, lt = S.proj, disc = (q, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); };
-  const hl = g.createRadialGradient(x, y, rr * .8, x, y, rr * 1.7); hl.addColorStop(0, lt ? 'rgba(20,50,130,.28)' : 'rgba(60,110,255,.3)'); hl.addColorStop(1, 'rgba(80,140,255,0)'); disc(rr * 1.7, hl);   // quầng sáng
-  const gr = g.createRadialGradient(x - rr * .3, y - rr * .38, rr * .05, x, y, rr); gr.addColorStop(0, '#5c8cf5'); gr.addColorStop(.3, '#2a5cdc'); gr.addColorStop(.7, '#1236a0'); gr.addColorStop(1, '#081a5c'); disc(rr, gr);
-  const rim = g.createRadialGradient(x - rr * .25, y - rr * .3, rr * .82, x, y, rr); rim.addColorStop(0, 'rgba(120,180,255,0)'); rim.addColorStop(1, 'rgba(110,165,255,.28)'); disc(rr, rim);   // ánh hắt ở mép
-  g.strokeStyle = lt ? '#08194f' : '#8fb4ff'; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.stroke();
+  const hl = g.createRadialGradient(x, y, rr * .8, x, y, rr * 1.7); hl.addColorStop(0, lt ? 'rgba(20,50,130,.28)' : 'rgba(255,200,50,.3)'); hl.addColorStop(1, lt ? 'rgba(80,140,255,0)' : 'rgba(255,200,50,0)'); disc(rr * 1.7, hl);   // quầng sáng
+  const gr = g.createRadialGradient(x - rr * .3, y - rr * .38, rr * .05, x, y, rr); gr.addColorStop(0, lt ? '#5c8cf5' : '#fff0a0'); gr.addColorStop(.3, lt ? '#2a5cdc' : '#ffd43b'); gr.addColorStop(.7, lt ? '#1236a0' : '#eda70c'); gr.addColorStop(1, lt ? '#081a5c' : '#a86400'); disc(rr, gr);
+  const rim = g.createRadialGradient(x - rr * .25, y - rr * .3, rr * .82, x, y, rr); rim.addColorStop(0, lt ? 'rgba(120,180,255,0)' : 'rgba(255,225,120,0)'); rim.addColorStop(1, lt ? 'rgba(110,165,255,.28)' : 'rgba(255,225,120,.3)'); disc(rr, rim);   // ánh hắt ở mép
+  g.strokeStyle = lt ? '#08194f' : '#ffe9a3'; g.lineWidth = 1.1; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.stroke();
   const sp = g.createRadialGradient(x - rr * .36, y - rr * .46, 0, x - rr * .36, y - rr * .46, rr * .34); sp.addColorStop(0, 'rgba(255,255,255,.95)'); sp.addColorStop(.35, 'rgba(255,255,255,.4)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sp; g.beginPath(); g.arc(x - rr * .36, y - rr * .46, rr * .34, 0, TAU); g.fill();
 }
 // trục Ox có vạch chia từng cm; P đổi li độ (m) thành điểm trên hình, (nx, ny) là phía đặt vạch và số
@@ -1806,7 +1811,7 @@ function draw2DVert() {
   const XV = forced ? forcedXV() : drag && G2.XV ? G2.XV : (G2.XV = p.A > .055 ? .11 : .06), L0 = XV + .02;
   const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 1.6 + 8, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(32, Math.min(forced ? 74 : 60, W * .07, H * .13)), bh = bw, fs = W < 440 ? 12 : 14;   // vật là quả cầu đường kính bw
   const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
-  const xt = xtOn(), cx = !xt ? W * .44 : forced ? Math.min(W * .44, Math.max(W * .3, mh * 8.5 + 80)) : 150 + bw / 2, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : xt ? 66 : 110);   // rx: trục Ox và thước
+  const xt = xtOn(), cx = !xt ? W * .44 : forced ? Math.min(W * .44, Math.max(W * .3, mh * 8.5 + 80)) : 110 + bw / 2, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : xt ? 66 : 110);   // rx: trục Ox và thước
   // giá treo
   let uy = 0;
   if (forced) {   // máy ở bên trái kéo dây vắt qua ròng rọc: thanh đẩy sang phải bao nhiêu thì đầu trên lò xo hạ xuống bấy nhiêu
@@ -1824,13 +1829,9 @@ function draw2DVert() {
   arrow2(rx, yO - XV * s, rx, Math.min(bot - (xt ? 28 : 0), yO + XV * s + 12), C.ink2, 1.6); txt('x (cm)', rx + 14, Math.min(bot - (xt ? 28 : 0), yO + XV * s + 10), C.ink2, 'left', fs - 2, 500, g);
   if (sh.labels) {
     const n = Math.floor(XV * 100 + 1e-9); g.strokeStyle = C.ink2; g.lineWidth = 1; for (let c = -n; c <= n; c++) { const q = Y(c / 100); g.beginPath(); g.moveTo(rx, q); g.lineTo(rx + (c % 5 ? 5 : 10), q); g.stroke(); }
-    const xl = cx - bw / 2 - 22, xd = xl - (forced ? 54 : 34);
+    const xl = cx - bw / 2 - 22;
     dash2(xl, yO, rx, yO, C.ink3, 1.2); txt('O', rx + 16, yO + 5, C.ink, 'left', fs + 1, 700, g);
     if (!forced) { [-1, 1].forEach(q => { const v = Y(q * ampM); if (ampM * s > 14) { dash2(cx - bw / 2 - 6, v, rx, v, C.x, 1.2, [3, 4]); if (ampM * s > 19) txt(q < 0 ? '−A' : 'A', rx + 16, v + 5, C.x, 'left', fs + 1, 700, g); } }); }
-    // vị trí lò xo không biến dạng và độ dãn Δℓ₀ ở vị trí cân bằng
-    dash2(xd - 8, yN, cx + bw / 2 + 8, yN, C.w, 1.3, [6, 4]); dash2(xd - 8, yO, xl, yO, C.ink3, 1.2);
-    if (dl * s > 12) { g.strokeStyle = C.w; g.lineWidth = 1.6; g.beginPath(); g.moveTo(xd, yN); g.lineTo(xd, yO); g.moveTo(xd - 4, yN); g.lineTo(xd + 4, yN); g.moveTo(xd - 4, yO); g.lineTo(xd + 4, yO); g.stroke(); }
-    txt('Δℓ₀', xd - 10, (yN + yO) / 2 - 2, C.w, 'right', fs + 1, 700, g); txt(fx(dl * 100, 1) + ' cm', xd - 10, (yN + yO) / 2 + 15, C.w, 'right', fs - 2, 500, g);
   }
   if (xt) xtSide(rx + 60, W - (sh.ebar && !S.predict ? 44 : 12) - 34, Y, S.mode === 'free' ? ampM : 0, cx, y);
   // lò xo và vật: tâm vật ở li độ x
@@ -2082,7 +2083,7 @@ function drawSlot(s) {
   const lg = legendFor(s.id); if (lg !== s.legKey) { s.legKey = lg; s.leg.innerHTML = lg; }
 }
 // chỉ giữ tên ba đường năng lượng để phân biệt màu, các đồ thị khác không chú thích
-function legendFor(id) { return id === 'E' || id === 'Wx' ? '<b style="color:var(--w)">W</b><b style="color:var(--v)">Wđ</b><b style="color:var(--x)">Wt</b>' : ''; }
+function legendFor(id) { return id === 'E' || id === 'Wx' ? '<b style="color:var(--w)">W</b><b style="color:var(--v)">W<sub class="ws">đ</sub></b><b style="color:var(--x)">W<sub class="ws">t</sub></b>' : ''; }
 function timeAxis(top, bot) {
   const w = graphWin(), t0 = Math.max(0, sim.t - w), X = t => GL + (t - t0) / w * (GW - GL - GR);
   const st = niceStep(w, GW < 520 ? 4 : 8);
@@ -2132,7 +2133,11 @@ function hoverLine(ax, top, bot, rows) {
   const by = top + 4;
   gx.fillStyle = C.box; gx.strokeStyle = C.line2; gx.beginPath(); gx.rect(bx, by, bw, bh); gx.fill(); gx.stroke();
   gx.restore();
-  lines.forEach((l, i) => txt(l[0], bx + 8, by + 17 + i * 17, l[1], 'left', 12.5, 600));
+  lines.forEach((l, i) => {
+    const X0 = bx + 8, y0 = by + 17 + i * 17, m = /^W([đt])(.*)$/.exec(l[0]); if (!m) { txt(l[0], X0, y0, l[1], 'left', 12.5, 600); return; }
+    gx.save(); gx.font = '600 12.5px "Be Vietnam Pro",system-ui,sans-serif'; const a = gx.measureText('W').width; gx.font = '600 9px "Be Vietnam Pro",system-ui,sans-serif'; const b = gx.measureText(m[1]).width; gx.restore();
+    txt('W', X0, y0, l[1], 'left', 12.5, 600); txt(m[1], X0 + a + .5, y0 + 3.5, l[1], 'left', 9, 600); txt(m[2], X0 + a + b + 1, y0, l[1], 'left', 12.5, 600);   // đ, t là chỉ số dưới
+  });
   if (q) rows.forEach(r => { gx.fillStyle = r.c; gx.beginPath(); gx.arc(ax.X(q.t), r.Y(q[r.k]), 4, 0, TAU); gx.fill(); });
 }
 function seriesDef(id) {
@@ -2290,7 +2295,7 @@ function buildCircCap(c) {
   } else {
     const a = Math.round(Phys.pAmp(S.pd) / D);
     if (S.mode === 'forced') h = `<div>Ổn định: M quay đều theo mômen ngoại lực.</div><div>Bán kính = α lí thuyết = <b id="cc2"></b></div><div>Li độ góc α = <b id="cc5"></b></div>`;
-    else h = `<div>Điểm M(α, −α′/ω), biên độ góc ${a}°</div><div>Li độ góc α = <b id="cc5"></b></div><div class="dir">${a <= 10 ? 'Góc nhỏ: M gần như chạy trên đường tròn.' : 'Góc lớn: M lệch khỏi đường tròn, không điều hoà.'}</div>`;
+    else h = `<div>Điểm M(α, −α′/ω), biên độ góc ${a}°</div><div>Li độ góc α = <b id="cc5"></b></div><div class="dir">${a <= 10 ? 'Góc nhỏ: M gần như chạy trên đường tròn.' : 'Góc lớn: M lệch khỏi đường tròn, không điều hòa.'}</div>`;
   }
   c.innerHTML = h;
 }
@@ -2352,7 +2357,7 @@ const IC = {
   pendulum: [['edge', 'Thả từ α₀', 'Thả từ góc α₀ (v₀ = 0)', 'Kéo lệch góc α₀ rồi thả nhẹ'], ['custom', 'α₀ và v₀', 'Tuỳ chọn α₀ và v₀', 'Kéo lệch góc α₀ rồi truyền thêm vận tốc v₀']]
 };
 const icNow = () => S.module === 'spring' ? S.sp.ic : S.pd.ic;
-const icOn = () => !isSurvey() && (S.module === 'pendulum' || S.mode !== 'forced');
+const icOn = () => false;   // bỏ nút "Ban đầu": lò xo luôn đặt bằng A, φ; con lắc đơn luôn thả từ α₀
 function setIC(v) {
   if (S.module === 'spring') {
     const p = S.sp, w = Phys.w0(p); syncIC();
@@ -2366,9 +2371,9 @@ function setIC(v) {
 function buildParams() {
   const defs = curDefs().filter(d => d.chip !== false);
   const ico = icOn() ? IC[S.module].find(o => o[0] === icNow()) : null;
-  let h = (ico ? `<button type="button" class="pchip" id="c_ic" data-p="ic" aria-haspopup="dialog" aria-expanded="false" data-tip="Điều kiện ban đầu (lúc t = 0): bấm để chọn cách đặt"><span class="u">Ban đầu</span><b>${ico[1]}</b></button>` : '') + defs.map(d => `<button type="button" class="pchip" id="c_${d.id}" data-p="${d.id}" aria-haspopup="dialog" aria-expanded="false" data-tip="${esc(lab(d))}: bấm để chỉnh"><span class="sy">${symOf(d)}</span><b id="o_${d.id}">${d.fmt(d.get())}</b>${d.unit ? `<span class="u${d.unit === '°' ? ' tight' : ''}">${d.unit}</span>` : ''}</button>`).join('');
+  let h = (ico ? `<button type="button" class="pchip" id="c_ic" data-p="ic" aria-haspopup="dialog" aria-expanded="false" data-tip="Điều kiện ban đầu (lúc t = 0): bấm để chọn cách đặt"><span class="u">Ban đầu</span><b>${ico[1]}</b></button>` : '') + defs.map(d => `<button type="button" class="pchip" id="c_${d.id}" data-p="${d.id}" aria-haspopup="dialog" aria-expanded="false" data-tip="${esc(lab(d))}: bấm để chỉnh"><span class="sy">${symOf(d)}</span><span class="pe">=</span><b id="o_${d.id}">${d.fmt(d.get())}</b>${d.unit ? `<span class="u${d.unit === '°' ? ' tight' : ''}">${d.unit}</span>` : ''}</button>`).join('');
   if (dmpOn()) h += `<button type="button" class="pchip" id="c_dmp" data-p="dmp" aria-haspopup="dialog" aria-expanded="false" data-tip="Lực cản: chọn kiểu cản, mức cản nhanh hoặc chỉnh hệ số"><span class="u">Lực cản</span><b id="o_dmp">${dmpSummary()}</b></button>`;
-  if (S.module === 'pendulum') h += `<button type="button" class="pchip" id="c_g" data-p="g" aria-haspopup="dialog" aria-expanded="false" data-tip="Nơi đặt con lắc (gia tốc trọng trường): bấm để chọn"><span class="sy">g</span><b id="o_g">${fx(S.pd.g, 2)}</b><span class="u">m/s²</span></button>`;
+  if (S.module === 'pendulum') h += `<button type="button" class="pchip" id="c_g" data-p="g" aria-haspopup="dialog" aria-expanded="false" data-tip="Nơi đặt con lắc (gia tốc trọng trường): bấm để chọn"><span class="sy">g</span><span class="pe">=</span><b id="o_g">${fx(S.pd.g, 2)}</b><span class="u">m/s²</span></button>`;
   if (S.mode === 'forced') h += `<button type="button" class="pchip go" id="setF0" data-tip="Đặt tần số ngoại lực bằng tần số riêng để thấy cộng hưởng">Đặt f = f₀ = <span id="f0v"></span> Hz</button>`;
   $('#chips').innerHTML = h;
   $$('#chips .pchip[data-p]').forEach(c => c.onclick = e => { e.stopPropagation(); if (popId === c.dataset.p) closePop(); else openPop(c.dataset.p); });
@@ -2391,12 +2396,12 @@ function openPop(id) {
     pop.innerHTML = `<div class="pp-h"><h3>Điều kiện ban đầu (t = 0)</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div><p class="pp-tip">Chọn cách đặt trạng thái của vật lúc bắt đầu; các nút thông số tương ứng sẽ hiện ra trong hàng ngang.</p><div class="pp-opts one">${IC[S.module].map(o => `<button type="button" data-ic="${o[0]}" aria-pressed="${o[0] === icNow()}"><b>${o[2]}</b>${o[3]}</button>`).join('')}</div>`;
     pop.querySelectorAll('[data-ic]').forEach(b => b.onclick = () => setIC(b.dataset.ic));
   } else if (id === 'g') {
-    pop.innerHTML = `<div class="pp-h"><h3>Nơi đặt con lắc</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div><p class="pp-tip">Gia tốc trọng trường g nơi làm thí nghiệm. g nhỏ thì con lắc dao động chậm hơn: T₀ = 2π√(ℓ/g).</p><div class="pp-opts">${GOPTS.map(o => `<button type="button" data-g="${o[1]}" aria-pressed="${Math.abs(o[1] - S.pd.g) < 1e-6}"><b>${o[0]}</b>g = ${fx(o[1], 2)} m/s²</button>`).join('')}</div>`;
+    pop.innerHTML = `<div class="pp-h"><h3>Nơi đặt con lắc</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div><div class="pp-opts">${GOPTS.map(o => `<button type="button" data-g="${o[1]}" aria-pressed="${Math.abs(o[1] - S.pd.g) < 1e-6}"><b>${o[0]}</b>g = ${fx(o[1], 2)} m/s²</button>`).join('')}</div>`;
     pop.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.pd.g = +b.dataset.g; $('#o_g').textContent = fx(S.pd.g, 2); pop.querySelectorAll('[data-g]').forEach(x => x.setAttribute('aria-pressed', x === b)); onParam({ reset: true }); });
   } else if (id === 'dmp') { openDmp(pop); }
   else {
     const d = findDef(id); if (!d) return;
-    pop.innerHTML = `<div class="pp-h"><h3>${lab(d)}</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div><div class="pp-big" id="ppBig_${d.id}"></div><p class="pp-tip">${esc(d.tip)}</p>${sliderHTML(d)}`;
+    pop.innerHTML = `<div class="pp-h"><h3>${lab(d)}</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div><div class="pp-big" id="ppBig_${d.id}"></div>${sliderHTML(d)}`;
     wireSlider(d);
   }
   pop.querySelector('[data-pclose]').onclick = closePop;
@@ -2437,8 +2442,8 @@ function openDmp(pop) {
   const sp = S.module === 'spring', p = sp ? S.sp : S.pd, t = dmpTypeOn() ? p.dmp : 'visc', bd = bDef(), md = findDef('mu');
   pop.innerHTML = `<div class="pp-h"><h3>Lực cản · tiêu hao năng lượng</h3><button class="mini" data-pclose aria-label="Đóng">${ICO.x}</button></div>
 ${dmpTypeOn() ? `<div class="seg wide" role="group" aria-label="Kiểu lực cản">${[['visc', 'Môi trường −b·v'], ['fric', 'Ma sát trượt μ'], ['both', 'Cả hai']].map(o => `<button type="button" data-dt="${o[0]}" aria-pressed="${o[0] === t}">${o[1]}</button>`).join('')}</div>` : ''}
-${t !== 'fric' ? `<div class="pp-sub">Lực cản của không khí, chất lỏng: F<sub>c</sub> = −b·v</div><div class="pp-lv" aria-label="Mức cản nhanh">${LEVELS.map(l => `<button type="button" data-lv="${l[1]}">${l[0]}</button>`).join('')}</div><div class="pp-big" id="ppBig_${bd.id}"></div>${sliderHTML(bd)}<p class="pp-tip" id="dmpInfoB"></p>` : ''}
-${t !== 'visc' ? `<div class="pp-sub">Ma sát trượt với mặt sàn: F<sub>ms</sub> = μmg</div><div class="pp-lv" aria-label="Hệ số ma sát nhanh">${[.01, .02, .05, .1].map(v => `<button type="button" data-mu="${v}">μ = ${fx(v, 2)}</button>`).join('')}</div><div class="pp-big" id="ppBig_mu"></div>${sliderHTML(md)}<p class="pp-tip" id="dmpInfoM"></p>` : ''}`;
+${t !== 'fric' ? `<div class="pp-sub">Lực cản của không khí, chất lỏng: F<sub>c</sub> = −b·v</div><div class="pp-lv" aria-label="Mức cản nhanh">${LEVELS.map(l => `<button type="button" data-lv="${l[1]}">${l[0]}</button>`).join('')}</div><div class="pp-big" id="ppBig_${bd.id}"></div>${sliderHTML(bd)}` : ''}
+${t !== 'visc' ? `<div class="pp-sub">Ma sát trượt với mặt sàn: F<sub>ms</sub> = μmg</div><div class="pp-lv" aria-label="Hệ số ma sát nhanh">${[.01, .02, .05, .1].map(v => `<button type="button" data-mu="${v}">μ = ${fx(v, 2)}</button>`).join('')}</div><div class="pp-big" id="ppBig_mu"></div>${sliderHTML(md)}` : ''}`;
   pop.querySelectorAll('[data-dt]').forEach(b => b.onclick = () => { S.sp.dmp = b.dataset.dt; buildParams(); if (!phOn) openPop('dmp'); onParam({ reset: true }); toast('Kiểu lực cản: ' + b.textContent); });
   pop.querySelectorAll('[data-lv]').forEach(b => b.onclick = () => { setParam(bd, +b.dataset.lv * bCrit()); toast('Mức cản: ' + b.textContent); });
   pop.querySelectorAll('[data-mu]').forEach(b => b.onclick = () => setParam(md, +b.dataset.mu));
@@ -2485,7 +2490,7 @@ $('#chips').addEventListener('scroll', closePop, { passive: true });
 
 /* ---- bảng Hiển thị ---- */
 function buildLayers() {
-  $('#layerList').innerHTML = LAYERS.filter(L => !L.only || L.only()).map(L => { const ok = true; const on = L.id === 'predict' ? S.predict : S.show[L.id]; return `<label class="tg ${ok ? '' : 'off'}" data-tip="${esc(ok ? L.s : 'Chỉ có ở con lắc lò xo, dao động điều hoà.')}"><input type="checkbox" data-layer="${L.id}" ${on && ok ? 'checked' : ''} ${ok ? '' : 'disabled'}><span>${L.l}</span></label>`; }).join('');
+  $('#layerList').innerHTML = LAYERS.filter(L => !L.only || L.only()).map(L => { const ok = true; const on = L.id === 'predict' ? S.predict : S.show[L.id]; return `<label class="tg ${ok ? '' : 'off'}" data-tip="${esc(ok ? L.s : 'Chỉ có ở con lắc lò xo, dao động điều hòa.')}"><input type="checkbox" data-layer="${L.id}" ${on && ok ? 'checked' : ''} ${ok ? '' : 'disabled'}><span>${L.l}</span></label>`; }).join('');
   $$('#layerList input').forEach(i => i.addEventListener('change', () => { const id = i.dataset.layer; if (id === 'predict') setPredict(i.checked); else { S.show[id] = i.checked; if (id === 'ghost') { buildParams(); capKey = ''; } } }));
 }
 function setLayerPop(v) {
@@ -2501,7 +2506,7 @@ function resetParams() {
 $('#btnDefaults').onclick = resetParams;
 function applyPreset(i) { const pr = PRESETS[S.module][i]; if (!pr) return; S.sp.x0f = 0; S.pd.side = 1; if (S.module === 'pendulum' && pr.n !== 'Trên Mặt Trăng') S.pd.ic = 'edge'; pr.f(); applyAll(); toast('Đã dựng: ' + pr.n); }
 /* cửa sổ Kịch bản dạy: liệt kê theo ba nội dung dao động, bấm một thẻ để dựng */
-const SCN_GROUPS = [['free', 'Dao động điều hoà', 'var(--acc)'], ['damped', 'Dao động tắt dần', 'var(--a)'], ['forced', 'Dao động cưỡng bức', 'var(--g)']];
+const SCN_GROUPS = [['free', 'Dao động điều hòa', 'var(--acc)'], ['damped', 'Dao động tắt dần', 'var(--a)'], ['forced', 'Dao động cưỡng bức', 'var(--g)']];
 function fillScn() {
   const L = PRESETS[S.module];
   $('#scnT').textContent = 'Kịch bản dạy · ' + (S.module === 'spring' ? 'Con lắc lò xo' : 'Con lắc đơn');
@@ -2608,8 +2613,8 @@ function applyGraphs() {
 /* ---- số đo trực tiếp ---- */
 // [mã, nhãn đầy đủ, nhãn ngắn khi cột hẹp, đơn vị, màu]
 const RC = {
-  spring: [['x', 'Li độ x', 'x', 'cm', 'x'], ['wt', 'Thế năng Wt', 'Wt', 'mJ', 'x'], ['v', 'Vận tốc v', 'v', 'cm/s', 'v'], ['wd', 'Động năng Wđ', 'Wđ', 'mJ', 'v'], ['a', 'Gia tốc a', 'a', 'm/s²', 'a'], ['w', 'Cơ năng W', 'W', 'mJ', 'w'], ['e1'], ['e2'], ['e3'], ['e4'], ['T', 'Chu kì T', 'T', 's'], ['Tm', 'T đo được', 'T đo', 's']],
-  pendulum: [['x', 'Li độ góc α', 'α', '°', 'x'], ['wt', 'Thế năng Wt', 'Wt', 'mJ', 'x'], ['s', 'Li độ cung s', 's', 'cm', 'x'], ['wd', 'Động năng Wđ', 'Wđ', 'mJ', 'v'], ['v', 'Vận tốc v', 'v', 'cm/s', 'v'], ['w', 'Cơ năng W', 'W', 'mJ', 'w'], ['a', 'Gia tốc aₜ', 'aₜ', 'm/s²', 'a'], ['e1'], ['e2'], ['e3'], ['e4'], ['T', 'T chính xác', 'T', 's'], ['Tm', 'T đo được', 'T đo', 's']]
+  spring: [['x', 'Li độ x', 'x', 'cm', 'x'], ['wt', 'Thế năng W<sub class="ws">t</sub>', 'W<sub class="ws">t</sub>', 'mJ', 'x'], ['v', 'Vận tốc v', 'v', 'cm/s', 'v'], ['wd', 'Động năng W<sub class="ws">đ</sub>', 'W<sub class="ws">đ</sub>', 'mJ', 'v'], ['a', 'Gia tốc a', 'a', 'm/s²', 'a'], ['w', 'Cơ năng W', 'W', 'mJ', 'w'], ['e1'], ['e2'], ['e3'], ['e4'], ['T', 'Chu kì T', 'T', 's'], ['Tm', 'T đo được', 'T đo', 's']],
+  pendulum: [['x', 'Li độ góc α', 'α', '°', 'x'], ['wt', 'Thế năng W<sub class="ws">t</sub>', 'W<sub class="ws">t</sub>', 'mJ', 'x'], ['s', 'Li độ cung s', 's', 'cm', 'x'], ['wd', 'Động năng W<sub class="ws">đ</sub>', 'W<sub class="ws">đ</sub>', 'mJ', 'v'], ['v', 'Vận tốc v', 'v', 'cm/s', 'v'], ['w', 'Cơ năng W', 'W', 'mJ', 'w'], ['a', 'Gia tốc aₜ', 'aₜ', 'm/s²', 'a'], ['e1'], ['e2'], ['e3'], ['e4'], ['T', 'T chính xác', 'T', 's'], ['Tm', 'T đo được', 'T đo', 's']]
 };
 /* số đo trực quan: mỗi đại lượng một thanh, vạch giữa là 0, lệch phải là dương, lệch trái là âm, dài tới mép là cực đại */
 function gaugeHTML() {
@@ -2633,7 +2638,7 @@ function setRdMore(v) { setRh(null); document.body.classList.toggle('rdmore', v)
 document.addEventListener('click', e => { if (e.target.closest('#rdMore')) setRdMore(!document.body.classList.contains('rdmore')); });
 function buildReadouts() {
   const cells = RC[S.module].map(c => `<div class="rc${c[1] ? '' : ' hide'}" id="rc_${c[0]}"><span class="k">${c[4] ? `<i style="background:var(--${c[4]})"></i>` : ''}<span class="nf">${c[1] || ''}</span><span class="sym">${c[2] || ''}</span></span><span class="val" id="rv_${c[0]}">—</span><span class="u" id="ru_${c[0]}">${c[3] || ''}</span></div>`).join('');
-  $('#readBody').innerHTML = `<div class="rhead"><span class="badge" id="rdMode"></span><span class="lesson" id="rdLesson"></span></div><div class="eqLine" id="rdEq" title="Phương trình dao động với số liệu đang chọn"></div>${gaugeHTML()}<div class="rd">${cells}</div><button type="button" class="rdmore" id="rdMore" aria-expanded="false"></button><div class="ebar" aria-hidden="true"><span id="ebT" style="background:var(--x)"></span><span id="ebD" style="background:var(--v)"></span></div><div class="elab"><span>Thế năng</span><span>Động năng</span></div>`;
+  $('#readBody').innerHTML = `<div class="rhead"><span class="badge" id="rdMode"></span></div><div class="eqLine" id="rdEq" title="Phương trình dao động với số liệu đang chọn"></div>${gaugeHTML()}<div class="rd">${cells}</div><button type="button" class="rdmore" id="rdMore" aria-expanded="false"></button><div class="ebar" aria-hidden="true"><span id="ebT" style="background:var(--x)"></span><span id="ebD" style="background:var(--v)"></span></div><div class="elab"><span>Thế năng</span><span>Động năng</span></div>`;
   setRdMore(document.body.classList.contains('rdmore'));
 }
 const setv = (id, v) => { const e = document.getElementById('rv_' + id); if (e && e.textContent !== v) e.textContent = v; };
@@ -2699,7 +2704,7 @@ function updateReadouts() {
       setk('e3', 'A lí thuyết', 'A lt', 'cm'); setv('e3', isFinite(Af) ? fx(Af * 100, 2) : '∞'); setk('e4', 'A đo được', 'A đo', 'cm'); setv('e4', sim.Ameas != null ? fx(sim.Ameas * 100, 2) : '—');
       setk('T', 'Chu kì lực', 'T lực', 's');
     }
-    $('#rdMode').textContent = S.mode === 'free' ? 'Điều hoà · lí tưởng, không ma sát' : S.mode === 'damped' ? 'Tắt dần · ' + (p.dmp === 'fric' ? (sim.stuck ? 'đã dừng do ma sát' : 'ma sát trượt') : { under: 'còn dao động', crit: 'cản tới hạn', over: 'không dao động' }[regime()] + (p.dmp === 'both' ? ' + ma sát' : '')) : 'Cưỡng bức · f/f₀ = ' + fx(p.f / (w0 / TAU), 2);
+    $('#rdMode').textContent = S.mode === 'free' ? 'Điều hòa · lí tưởng, không ma sát' : S.mode === 'damped' ? 'Tắt dần · ' + (p.dmp === 'fric' ? (sim.stuck ? 'đã dừng do ma sát' : 'ma sát trượt') : { under: 'còn dao động', crit: 'cản tới hạn', over: 'không dao động' }[regime()] + (p.dmp === 'both' ? ' + ma sát' : '')) : 'Cưỡng bức · f/f₀ = ' + fx(p.f / (w0 / TAU), 2);
   } else {
     const p = S.pd, T0 = Phys.T0Pend(p), T = Phys.TPend(p), am = Phys.pAmp(p);
     setv('x', fx(q.x / D, 2)); setv('s', fx(q.x * p.L * 100, 2));
@@ -2728,8 +2733,8 @@ function updateReadouts() {
 }
 function updateNotice() {
   let m = '';
-  if (S.module === 'pendulum' && S.mode === 'forced') { const p = S.pd, Af = Phys.ampForcedPend(p, TAU * p.f); if (p.tau0 === 0) m = 'τ₀ = 0: không có mômen ngoại lực nên con lắc chỉ dao động tắt dần.'; else if (!isFinite(Af) || Af > 15 * D) m = 'Biên độ cưỡng bức theo công thức góc nhỏ vượt 15°: con lắc thật không còn dao động điều hoà nên đỉnh cộng hưởng lệch đi; mô phỏng vẫn giải phương trình đầy đủ.'; }
-  else if (S.module === 'pendulum') { const a = Math.round(Phys.pAmp(S.pd) / D); if (a > 10) { const T0 = Phys.T0Pend(S.pd), T = Phys.TPend(S.pd); m = `Biên độ góc ${a}° > 10°: dao động tuần hoàn nhưng không còn điều hoà. Chu kì thật ${fx(T, 3)} s, dài hơn công thức gần đúng ${fx((T / T0 - 1) * 100, 1)}%.`; } }
+  if (S.module === 'pendulum' && S.mode === 'forced') { const p = S.pd, Af = Phys.ampForcedPend(p, TAU * p.f); if (p.tau0 === 0) m = 'τ₀ = 0: không có mômen ngoại lực nên con lắc chỉ dao động tắt dần.'; else if (!isFinite(Af) || Af > 15 * D) m = 'Biên độ cưỡng bức theo công thức góc nhỏ vượt 15°: con lắc thật không còn dao động điều hòa nên đỉnh cộng hưởng lệch đi; mô phỏng vẫn giải phương trình đầy đủ.'; }
+  else if (S.module === 'pendulum') { const a = Math.round(Phys.pAmp(S.pd) / D); if (a > 10) { const T0 = Phys.T0Pend(S.pd), T = Phys.TPend(S.pd); m = `Biên độ góc ${a}° > 10°: dao động tuần hoàn nhưng không còn điều hòa. Chu kì thật ${fx(T, 3)} s, dài hơn công thức gần đúng ${fx((T / T0 - 1) * 100, 1)}%.`; } }
   else {
     if (fricOn() && sim.stuck) { const dl = S.sp.mu * S.sp.m * GRAV / S.sp.k; m = `Vật đã dừng ở x = ${fx(sim.y * 100, 2)} cm: lực đàn hồi k|x| không thắng nổi ma sát nghỉ (|x| ≤ μmg/k = ${fx(dl * 100, 2)} cm).`; }
     else if (S.mode === 'damped' && S.sp.dmp !== 'fric' && regime() !== 'under') m = regime() === 'crit' ? 'Cản tới hạn: vật trở về vị trí cân bằng nhanh nhất mà không dao động.' : 'Cản lớn hơn mức tới hạn: vật từ từ trở về vị trí cân bằng mà không dao động.';
@@ -2756,7 +2761,7 @@ function setTopic(t) {
   S.topic = t; S.module = t === 'pendulum' ? 'pendulum' : 'spring'; S.sp = SP[t === 'survey' ? 'survey' : 'spring'];
   S.show.ghost = S.show.ghost && onlyFreeSpring(); fixVert(); applyAll(); setDim(null, true); goView(S.view);
 }
-// tắt dần, cưỡng bức không có phần khảo sát: chuyển sang con lắc lò xo; quay lại điều hoà thì về phần đang xem trước đó
+// tắt dần, cưỡng bức không có phần khảo sát: chuyển sang con lắc lò xo; quay lại điều hòa thì về phần đang xem trước đó
 function setMode(m) { if (m === S.mode) return; const t = m === 'free' ? S.freeTopic : isSurvey() ? 'spring' : S.topic; 
   // vào cưỡng bức: hiện sẵn A - f; rời cưỡng bức: trả lại các đồ thị đang xem trước đó
   if (m === 'forced') { S.gPrev = S.graphs.slice(); if (S.graphs.length) S.graphs = [S.graphs[0], 'Af']; } else if (S.mode === 'forced' && S.graphs.includes('Af') && S.gPrev) { S.graphs = S.gPrev; S.gPrev = null; }
@@ -2802,7 +2807,7 @@ function exportCSV() {
   const sp = S.module === 'spring', n = v => String(+(+v).toFixed(5)).replace('.', ',');
   const head = sp ? ['t (s)', 'x (cm)', 'v (cm/s)', 'a (m/s²)', 'Wđ (mJ)', 'Wt (mJ)', 'W (mJ)'] : ['t (s)', 'α (°)', 's (cm)', 'v (cm/s)', 'aₜ (m/s²)', 'Wđ (mJ)', 'Wt (mJ)', 'W (mJ)'];
   const rows = buf.map(q => (sp ? [q.t, q.x * 100, q.v * 100, q.a, q.Wd * 1000, q.Wt * 1000, (q.Wd + q.Wt) * 1000] : [q.t, q.x / D, q.x * S.pd.L * 100, q.v * 100, q.a, q.Wd * 1000, q.Wt * 1000, (q.Wd + q.Wt) * 1000]).map(n).join(';'));
-  const info = [(isSurvey() ? 'Khảo sát dao động điều hoà' : sp ? 'Con lắc lò xo' + (isVert() ? ' treo thẳng đứng' : ' nằm ngang') : 'Con lắc đơn') + ' · ' + { free: 'Dao động điều hoà', damped: 'Dao động tắt dần', forced: 'Dao động cưỡng bức' }[S.mode]].concat(curDefs().filter(d => d.chip !== false).map(d => lab(d) + ' = ' + d.fmt(d.get()) + (d.unit ? ' ' + d.unit : '')), dmpOn() ? ['Lực cản: ' + dmpSummary()] : []).join(';');
+  const info = [(isSurvey() ? 'Khảo sát dao động điều hòa' : sp ? 'Con lắc lò xo' + (isVert() ? ' treo thẳng đứng' : ' nằm ngang') : 'Con lắc đơn') + ' · ' + { free: 'Dao động điều hòa', damped: 'Dao động tắt dần', forced: 'Dao động cưỡng bức' }[S.mode]].concat(curDefs().filter(d => d.chip !== false).map(d => lab(d) + ' = ' + d.fmt(d.get()) + (d.unit ? ' ' + d.unit : '')), dmpOn() ? ['Lực cản: ' + dmpSummary()] : []).join(';');
   const blob = new Blob(['\ufeff' + info + '\n' + head.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
   const name = 'dao-dong-' + (isSurvey() ? 'khao-sat' : sp ? 'lo-xo' + (isVert() ? '-dung' : '') : 'con-lac-don') + '-' + S.mode + '.csv', done = 'Đã tải ' + rows.length + ' dòng số liệu (' + fx(buf[buf.length - 1].t - buf[0].t, 1) + ' s gần nhất)';
   // trong trình xem artifact của Claude: lưu qua quyền "downloads"; trên GitHub Pages: tải trực tiếp
@@ -2862,8 +2867,8 @@ function placeTheoryWin() { }
 function refreshTheory() { }
 /* ================= HƯỚNG DẪN ================= */
 const TOUR = [
-  { sel: '#modeSeg', t: 'Ba nhóm dao động', d: 'Dao động điều hoà, dao động tắt dần và dao động cưỡng bức.' },
-  { sel: '#modTabs', t: 'Các phần nhỏ', d: 'Dao động điều hoà có ba phần: khảo sát dao động điều hoà, con lắc đơn, con lắc lò xo. Tắt dần và cưỡng bức: chọn con lắc đơn hoặc con lắc lò xo. Phím 1, 2, 3.' },
+  { sel: '#modeSeg', t: 'Ba nhóm dao động', d: 'Dao động điều hòa, dao động tắt dần và dao động cưỡng bức.' },
+  { sel: '#modTabs', t: 'Các phần nhỏ', d: 'Dao động điều hòa có ba phần: khảo sát dao động điều hòa, con lắc đơn, con lắc lò xo. Tắt dần và cưỡng bức: chọn con lắc đơn hoặc con lắc lò xo. Phím 1, 2, 3.' },
   { sel: '#oriSeg', alt: '#stage', t: 'Phương ngang hoặc đứng', d: 'Phần khảo sát và con lắc lò xo có thể dao động theo phương ngang hoặc phương thẳng đứng.' },
   { ph: { sel: '#phTabs', t: 'Bốn nút bật cửa sổ', d: 'Đồ thị, Thông số, Số đo, Hiển thị: bấm một nút để bật, bấm lại để tắt.' }, sel: '#chips', t: 'Thông số', d: 'Bấm một nút để mở thanh trượt, nút − / + hoặc nhập số.' },
   { sel: '#stage', obj: true, t: 'Kéo vật bằng chuột', d: 'Kéo vật để đặt vị trí ban đầu; kéo ra ngoài ±A thì biên độ tăng. Phần khảo sát: kéo được cả điểm M trên đường tròn để đổi pha.' },
@@ -2874,10 +2879,10 @@ const TOUR = [
   { sel: '#btnHelp', t: 'Hướng dẫn', d: 'Mở lại hướng dẫn và phím tắt. Phím G.' }
 ];
 function buildGuide() {
-  $('#guideBody').innerHTML = `<p class="crLine"><b>Tác giả: Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p><h3>Bắt đầu nhanh</h3><p>Xem lần lượt từng phần của màn hình, khoảng 1 phút.</p><button class="tbtn p" id="gTour">Tham quan từng bước</button>
+  $('#guideBody').innerHTML = `<p class="crLine"><b>Nhóm GV Vật Lí - Trường THPT Trần Quốc Toản - Đồng Tháp</b></p><h3>Bắt đầu nhanh</h3><p>Xem lần lượt từng phần của màn hình, khoảng 1 phút.</p><button class="tbtn p" id="gTour">Tham quan từng bước</button>
 <h3>Từng tính năng</h3>${TOUR.map(tst).map((s, i) => `<div class="gitem"><div><b>${s.t}</b><p>${s.d}</p></div><button class="chip" data-step="${i}">Chỉ vị trí</button></div>`).join('')}
 <h3>Phím tắt</h3><table class="keys"><tbody>${[['Space', 'Chạy / dừng'], ['→', 'Chạy từng bước nhỏ'], ['D', 'Chuyển mô hình 2D / 3D'], ['R', 'Đặt lại về t = 0'], ['1 · 2 · 3', 'Khảo sát · con lắc đơn · con lắc lò xo'], ['M', 'Đóng / mở đồ thị'], ['G', 'Mở hướng dẫn'], ['P', 'Chế độ máy chiếu'], ['F', 'Toàn màn hình'], ['Esc', 'Đóng bảng đang mở']].map(r => `<tr><td><kbd>${r[0]}</kbd></td><td>${r[1]}</td></tr>`).join('')}</tbody></table>
-<h3>Gợi ý dùng trên lớp</h3><ul><li><b>Từ chuyển động tròn đến dao động:</b> phần Khảo sát, kéo điểm M tới từng góc để thấy hình chiếu của M trùng với viên bi.</li><li><b>Lệch pha:</b> chọn x - t và v - t, dừng mô phỏng, rê chuột tới đỉnh của x: v bằng 0.</li><li><b>Con lắc lò xo treo đứng:</b> thay đổi m hoặc k để thấy độ dãn Δℓ₀ = mg/k thay đổi, vật vẫn dao động quanh O.</li><li><b>Năng lượng:</b> chọn W - t và W - x để thấy Wđ và Wt chuyển hoá cho nhau; sang dao động tắt dần để thấy W giảm.</li></ul>`;
+<h3>Gợi ý dùng trên lớp</h3><ul><li><b>Từ chuyển động tròn đến dao động:</b> phần Khảo sát, kéo điểm M tới từng góc để thấy hình chiếu của M trùng với viên bi.</li><li><b>Lệch pha:</b> chọn x - t và v - t, dừng mô phỏng, rê chuột tới đỉnh của x: v bằng 0.</li><li><b>Con lắc lò xo treo đứng:</b> thay đổi m hoặc k để thấy chu kì thay đổi, vật vẫn dao động quanh O.</li><li><b>Năng lượng:</b> chọn W - t và W - x để thấy W<sub class="ws">đ</sub> và W<sub class="ws">t</sub> chuyển hóa cho nhau; sang dao động tắt dần để thấy W giảm.</li></ul>`;
   $('#gTour').onclick = () => startTour(0);
   $$('#guideBody [data-step]').forEach(b => b.onclick = () => startTour(+b.dataset.step, true));
 }
@@ -2946,7 +2951,7 @@ function buildPhPar() {
   h += `<div class="phSec">${S.mode === 'forced' ? 'Hệ dao động và ngoại lực' : 'Thông số'}</div>` + defs.map(d => `<div class="prow"><div class="prh"><span class="nm">${lab(d)}</span><span class="pp-big" id="ppBig_${d.id}"></span></div>${sliderHTML(d)}</div>`).join('');
   if (S.mode === 'forced') h += `<button type="button" class="ibtn phGo" id="phSetF0">Đặt f = f₀ = ${fx(f0Now(), 2)} Hz để thấy cộng hưởng</button>`;
   if (S.module === 'pendulum') h += `<div class="phSec">Nơi đặt con lắc (g)</div><div class="phOpts">${GOPTS.map(o => `<button type="button" data-g="${o[1]}" aria-pressed="${Math.abs(o[1] - S.pd.g) < 1e-6}">${o[0]}<small>g = ${fx(o[1], 2)} m/s²</small></button>`).join('')}</div>`;
-  h += `<div class="phSec">Lực cản · ma sát</div>` + (dmpOn() ? '<div id="phDmp"></div>' : `<div class="phOff"><p>Dao động điều hoà là dao động lí tưởng: không có lực cản, không có ma sát.</p><button type="button" class="ibtn" id="phDmpGo">Chuyển sang dao động tắt dần để chỉnh lực cản</button></div>`);
+  h += `<div class="phSec">Lực cản · ma sát</div>` + (dmpOn() ? '<div id="phDmp"></div>' : `<div class="phOff"><p>Dao động điều hòa là dao động lí tưởng: không có lực cản, không có ma sát.</p><button type="button" class="ibtn" id="phDmpGo">Chuyển sang dao động tắt dần để chỉnh lực cản</button></div>`);
   box.innerHTML = h;
   defs.forEach(d => wireSlider(d));
   box.querySelectorAll('[data-ic]').forEach(b => b.onclick = () => setIC(b.dataset.ic));
@@ -3024,7 +3029,7 @@ function updVLeg() {
     if (S.mode === 'forced' && (sp ? p.F0 > 0 : p.tau0 > 0 && S.dim === '3d')) L.push(row('f', vq('F'), 'lực cưỡng bức'));
   }
   const W = st.clientWidth, H = st.clientHeight; VL.el.innerHTML = L.join('');
-  VL.el.className = H < 200 ? 'h' : isVert() && W >= 520 ? (L.length > 2 || W < 620 ? 'w' : 'r') : W < (isSurvey() ? 700 : 440) && isVert() ? 'c' : H < 420 && L.length > 2 && sp && !isVert() ? 'w' : '';
+  VL.el.className = H < 200 ? 'h' : phOn && isSurvey() && !isVert() && H < 340 ? 'c tl' : isVert() && W >= 520 ? (L.length > 2 || W < 620 ? 'w' : 'r') : W < (isSurvey() ? 700 : 440) && isVert() ? 'c' : H < 420 && L.length > 2 && sp && !isVert() ? 'w' : '';
   VL.el.style.bottom = VL.b = ''; VL.x = VL.el.offsetLeft || 1e9; VL.y = VL.el.offsetTop;
 }
 // khảo sát phương ngang, khung mở rộng: đầu trục x chạm bảng chú thích thì đưa bảng lên ngay trên trục
