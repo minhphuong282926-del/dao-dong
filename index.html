@@ -1769,16 +1769,16 @@ function draw2DSurvey() {
   if (sh.labels) {
     const mk = (q, t, col) => vt ? txt(t, q[0] + R0 + 8, q[1] + 5, col, 'left', fs, 700, g) : txt(t, q[0], q[1] + R0 + 17, col, 'center', fs, 700, g);
     mk(O, 'O', C.ink); mk(pa, 'A', C.x); mk(pn, '−A', C.x);
-    g.fillStyle = C.ink; g.beginPath(); g.arc(O[0], O[1], 3.5, 0, TAU); g.fill();
+    g.fillStyle = C.ink; [O, pa, pn].forEach(q => { g.beginPath(); g.arc(q[0], q[1], 3.5, 0, TAU); g.fill(); });   // chấm ở O, A, −A
   }
   if (C0) {   // đường tròn lượng giác: trục gốc của góc song song với Ox nên hình chiếu của M lên Ox đúng là vị trí viên bi
     const [cx, cy] = C0, R = A * s, dir = q => vt ? [cx - R * Math.sin(q), cy - R * Math.cos(q)] : [cx + R * Math.cos(q), cy - R * Math.sin(q)];
     const M = dir(th), e0 = vt ? -Math.PI / 2 : 0, ph = ((th % TAU) + TAU) % TAU, ra = Math.min(34, R * .3);
-    const lt = S.proj, dk = lt ? '#17305f' : '#eaf3ff', an = lt ? '#a0360f' : C.f, fi = g.createRadialGradient(cx, cy, 0, cx, cy, R), yl = lt ? '255,205,50,' : '255,224,92,';
-    [[0, lt ? .62 : .6], [.3, lt ? .46 : .43], [.65, lt ? .22 : .2], [1, lt ? .04 : .03]].forEach(q => fi.addColorStop(q[0], 'rgba(' + yl + q[1] + ')'));   // vàng nhạt, sáng ở tâm và tan dần ra viền
+    const lt = S.proj, dk = lt ? '#17305f' : '#eaf3ff', an = lt ? '#a0360f' : C.f, fi = g.createRadialGradient(cx, cy, 0, cx, cy, R), yl = lt ? '70,200,110,' : '70,235,125,';
+    [[0, lt ? .3 : .27], [.5, lt ? .21 : .19], [1, lt ? .1 : .09]].forEach(q => fi.addColorStop(q[0], 'rgba(' + yl + q[1] + ')'));   // xanh lá thật nhạt, trong suốt
     g.strokeStyle = lt ? 'rgba(18,105,47,.14)' : 'rgba(70,220,125,.13)'; g.lineWidth = 9; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.stroke();
     g.fillStyle = fi; g.strokeStyle = S.proj ? '#12692f' : '#1f9a4b'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.stroke();
-    g.save(); g.beginPath(); g.arc(cx, cy, R - 2, 0, TAU); g.clip(); { const hx = cx - R * .34, hy = cy - R * .5, hl = g.createRadialGradient(hx, hy, 0, hx, hy, R * .6); hl.addColorStop(0, lt ? 'rgba(255,255,255,.55)' : 'rgba(255,250,220,.16)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.fillRect(cx - R, cy - R, 2 * R, 2 * R); } g.restore();   // vệt bóng như mặt kính
+    g.save(); g.beginPath(); g.arc(cx, cy, R - 2, 0, TAU); g.clip(); { const hx = cx - R * .34, hy = cy - R * .5, hl = g.createRadialGradient(hx, hy, 0, hx, hy, R * .6); hl.addColorStop(0, lt ? 'rgba(255,255,255,.55)' : 'rgba(170,255,200,.1)'); hl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = hl; g.fillRect(cx - R, cy - R, 2 * R, 2 * R); } g.restore();   // vệt bóng như mặt kính
     dash2(vt ? cx : cx - R, vt ? cy + R : cy, vt ? cx : cx + R, vt ? cy - R : cy, C.ink3, 1.2, [4, 4]);
     dash2(vt ? cx - R : cx, vt ? cy : cy - R, vt ? cx + R : cx, vt ? cy : cy + R, C.ink3, 1, [2, 5]);
     if (ph > .02) { g.strokeStyle = an; g.lineWidth = 2.2; g.beginPath(); g.arc(cx, cy, ra, e0, e0 - ph, true); g.stroke(); }
