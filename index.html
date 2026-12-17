@@ -1170,27 +1170,35 @@ const vLbl = mkLabel(vq('v'), 'v', 'vec'), aLbl = mkLabel(vq('a'), 'a', 'vec'); 
 // lực cản / ma sát (hồng) và ngoại lực (vàng): mũi tên đặt ngay trên vật, cùng thang với vectơ a
 const fcArr = mkArrow(PAL.dark.fc, 1.05, 22), fArr = mkArrow(PAL.dark.f, 2.8, 20); G_sp.add(fcArr, fArr);
 const fcLbl = mkLabel(fcName('visc'), 'fc', 'vec'), fLbl = mkLabel(vq('F'), 'f', 'vec'); G_sp.add(fcLbl, fLbl);
-/* máy tạo dao động 3D: gốc toạ độ ở đầu thanh đẩy, thanh chạy theo trục x */
+/* máy tạo dao động 3D: gốc toạ độ ở đầu thanh đẩy, thanh chạy theo trục x; kích thước theo cùng bản vẽ với hình 2D, mỗi đơn vị bản vẽ dài MZ */
+const MZ = .0024;
 function mkMotor() {
-  const G = new THREE.Group(), st = new THREE.MeshStandardMaterial({ color: 0xc3cad2, metalness: .55, roughness: .32, emissive: 0x1c2228, emissiveIntensity: .8 }), dk = new THREE.MeshStandardMaterial({ color: 0x3f6488, metalness: .45, roughness: .4, emissive: 0x0c1a28, emissiveIntensity: .8 }), red = new THREE.MeshStandardMaterial({ color: 0xd4281f, emissive: 0x7a0c08, emissiveIntensity: .6 });
-  const add = (geo, m, x, y, z, p = G) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }, box = (w, h, d) => new RoundedBoxGeometry(w, h, d, 2, .03), cyl = (r, l) => new THREE.CylinderGeometry(r, r, l, 28);
-  add(box(2.25, .1, .9), st, -1.2, -.42, 0);                                   // đế
-  add(box(.95, .95, .5), st, -1.8, .08, -.12);                                 // hộp máy
-  const disc = new THREE.Group(); disc.position.set(-1.8, 0, .19); G.add(disc);
-  add(cyl(.4, .1), st, 0, 0, 0, disc).rotation.x = Math.PI / 2; add(new THREE.BoxGeometry(.2, .045, .02), red, .26, 0, .06, disc);
-  [1, 2, 3].forEach(i => { add(cyl(.055, .02), dk, .23 * Math.cos(i * Math.PI / 2), .23 * Math.sin(i * Math.PI / 2), .055, disc).rotation.x = Math.PI / 2; });
-  const pin = add(cyl(.045, .16), dk, 0, 0, .28); pin.rotation.x = Math.PI / 2;
-  const con = add(new THREE.BoxGeometry(1, .08, .05), st, 0, 0, .3), sl = add(box(.26, .24, .5), st, -.9, 0, .1);
-  [-.22, .22].forEach(y => { add(cyl(.032, 1.12), st, -.815, y, 0).rotation.z = Math.PI / 2; });   // thanh dẫn hướng
-  add(box(.12, .78, .34), st, -.285, -.03, 0);
-  const rod = add(cyl(.05, .9), st, -.45, 0, 0); rod.rotation.z = Math.PI / 2; const tip = add(box(.13, .17, .17), st, 0, 0, 0);
+  const G = new THREE.Group(), K = new THREE.Group(); K.scale.setScalar(MZ); G.add(K);
+  const mt = (c, e, r = .32) => new THREE.MeshStandardMaterial({ color: c, metalness: .55, roughness: r, emissive: e, emissiveIntensity: .8 }), st = mt(0xc3cad2, 0x1c2228), lt = mt(0xe2e6ea, 0x2a3036, .26), dk = mt(0x3b434d, 0x0a0e13, .5), go = mt(0xd3a850, 0x3a2808);
+  const X = x => x - 1305, Y = y => 383 - y;
+  const add = (geo, m, x, y, z, p = K) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; p.add(o); return o; }, box = (w, h, d, q = 8) => new RoundedBoxGeometry(w, h, d, 2, q), cyl = (r, l) => new THREE.CylinderGeometry(r, r, l, 36);
+  const alongX = (r, l, m, x, y, z, p) => { const o = add(cyl(r, l), m, x, y, z, p); o.rotation.z = Math.PI / 2; return o; }, alongZ = (r, l, m, x, y, z, p) => { const o = add(cyl(r, l), m, x, y, z, p); o.rotation.x = Math.PI / 2; return o; };
+  add(box(942, 33, 300), st, X(547), Y(502.5), 0);                                        // đế
+  add(box(330, 274, 190), st, X(273), Y(349), -50);                                       // hộp máy
+  [[132, 237], [396, 237], [132, 458], [396, 458]].forEach(q => { alongZ(13, 10, lt, X(q[0]), Y(q[1]), 47); alongZ(7, 12, dk, X(q[0]), Y(q[1]), 47); });
+  const disc = new THREE.Group(); disc.position.set(X(265), 0, 72); K.add(disc);          // đĩa quay
+  alongZ(134, 34, st, 0, 0, 0, disc); add(new THREE.TorusGeometry(124, 9, 12, 60), lt, 0, 0, 17, disc); alongZ(42, 14, lt, 0, 0, 18, disc); alongZ(31, 16, dk, 0, 0, 18, disc); alongZ(22, 20, lt, 0, 0, 18, disc);
+  [1, 2, 3].forEach(i => alongZ(21, 4, dk, 75 * Math.cos(i * Math.PI / 2), 75 * Math.sin(i * Math.PI / 2), 17, disc));
+  [291, 452].forEach(y => alongX(10.5, 520, lt, X(690), Y(y), 0));                        // thanh dẫn hướng
+  const sl = new THREE.Group(); K.add(sl);                                                // con trượt
+  add(box(86, 96, 120), st, 0, 0, 0, sl); add(box(78, 62, 70), st, 0, Y(300), 0, sl); add(box(78, 50, 70), st, 0, Y(450), 0, sl); [291, 452].forEach(y => alongX(17, 104, go, 0, Y(y), 0, sl)); alongX(31, 26, go, 50, 0, 0, sl); alongZ(13, 120, lt, 0, 0, 60, sl);
+  add(box(57, 228, 150), st, X(961), Y(372), 0); [291, 455].forEach(y => { alongZ(13, 10, lt, X(961), Y(y), 75); alongZ(7, 12, dk, X(961), Y(y), 75); }); alongX(35, 4, dk, X(990.5), 0, 0);   // gối đỡ
+  const rod = alongX(17, 520, lt, 0, 0, 0);                                               // thanh đẩy
+  const eye = (p, r) => { alongZ(r, 24, st, 0, 0, 0, p); alongZ(r * .68, 28, go, 0, 0, 0, p); alongZ(r * .5, 34, lt, 0, 0, 0, p); };
+  const con = new THREE.Group(), e1 = new THREE.Group(), e2 = new THREE.Group(), web = add(box(1, 36, 18, .4), st, 0, 0, 0, con), gr = add(new THREE.BoxGeometry(1, 16, 20), dk, 0, 0, 0, con); K.add(con); con.add(e1, e2); eye(e1, 33); eye(e2, 29);
   // r: bán kính lệch tâm, th: góc quay của đĩa
-  G.set = (r, th) => { const u = r * Math.cos(th), px = -1.8 + u, py = r * Math.sin(th); disc.rotation.z = th; pin.position.set(px, py, .28); sl.position.x = -.9 + u; rod.position.x = -.45 + u; tip.position.x = u - .04;
-    const dx = -.9 + u - px, dy = -py, L = Math.hypot(dx, dy); con.scale.x = L; con.position.set(px + dx / 2, py + dy / 2, .34); con.rotation.z = Math.atan2(dy, dx); return u; };
+  G.set = (r, th) => { const u = r * Math.cos(th), U = u / MZ, R = r / MZ, c = X(743) + U, px = X(265) + U, py = R * Math.sin(th), L = Math.hypot(c - px, py); disc.rotation.z = th; sl.position.x = c; rod.position.x = U - 260;
+    con.position.set(px, py, 108); con.rotation.z = Math.atan2(-py, c - px); e2.position.x = L; web.scale.x = L - 40; gr.scale.x = L - 110; web.position.x = gr.position.x = L / 2; return u; };
+  G.post = () => { add(cyl(17, 458), lt, X(53), Y(344), 0); add(box(118, 34, 70), st, X(87), Y(531), 0); };   // cọc đứng và kẹp
   return G;
 }
-const motorS = mkMotor(); motorS.position.set(SPR_X0, Y0, 0); G_sp.add(motorS);
-{ const b = new THREE.Mesh(new THREE.BoxGeometry(2.2, .9, .8), M.dark); b.position.set(-1.2, -.92, 0); b.receiveShadow = true; motorS.add(b); }   // bệ đặt máy
+const motorS = mkMotor(); motorS.position.set(SPR_X0, Y0, 0); G_sp.add(motorS); motorS.post();
+{ const b = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.04, .8), M.dark); b.position.set(-1.52, -.848, 0); b.receiveShadow = true; motorS.add(b); }   // bệ đặt máy
 /* vật so sánh */
 const G_gh = new THREE.Group(); G_gh.position.z = -1.7; G_sp.add(G_gh);
 const rail2 = new THREE.Mesh(new THREE.BoxGeometry(7, .06, .24), M.dark); rail2.position.set(-.3, -.03, 0); G_gh.add(rail2);
@@ -1226,7 +1234,7 @@ const swing = new THREE.Group(); swing.position.copy(PIV); G_pd.add(swing);
 const string = new THREE.Mesh(new THREE.CylinderGeometry(.009, .009, 1, 8), M.string); string.castShadow = true; swing.add(string);
 const bob = new THREE.Mesh(new THREE.SphereGeometry(.2, 40, 28), M.bob); bob.castShadow = true; swing.add(bob);
 const motorP = mkMotor(); motorP.scale.setScalar(.62); G_pd.add(motorP);
-const shelfP = new THREE.Mesh(new THREE.BoxGeometry(1.75, .06, .62), M.dark); shelfP.position.set(-1.25, -.49, 0); motorP.add(shelfP); shelfP.scale.set(1.45, 1.6, 1.6);
+const shelfP = new THREE.Mesh(new THREE.BoxGeometry(2.6, .09, .8), M.dark); shelfP.position.set(-1.75, -.372, 0); motorP.add(shelfP);
 const armP = new THREE.Mesh(new THREE.BoxGeometry(.1, .1, 1), M.metal); G_pd.add(armP);
 const springP = mkSpring(9, .07, .014, 260, 6, M.spring); G_pd.add(springP);
 const swArea = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: 0xffe05c, vertexColors: true, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); swArea.position.set(PIV.x, PIV.y, -.05); G_pd.add(swArea); let swKey = '';   // vùng dao động tô vàng nhạt
@@ -1285,7 +1293,7 @@ function updateScene() {
   if (sp) {
     const p = S.sp, xd = displayX();
     const fm = S.mode === 'forced'; M.block.color.set(fm ? 0x2b918f : 0x15344f); M.block.emissive.set(fm ? 0x0f5553 : 0x0a4f73); motorS.visible = fm; wall.visible = wallEdge.visible = !fm;
-    const us = fm ? motorS.set(p.F0 > 0 ? Math.max(.03, Math.min(.2, p.F0 / p.k * U)) : 0, motorTh()) : 0; spring.position.x = SPR_X0 + us;
+    const us = fm ? motorS.set(MZ * mR(), mTh()) : 0; spring.position.x = SPR_X0 + us;
     block.position.x = xd; spring.setLength(xd - .3 - SPR_X0 - us);
     const lv = Math.min(AMAX, Math.abs(v) / vr * AMAX * .85), la = Math.min(AMAX, Math.abs(a) / ar * AMAX * .85);
     vArr.position.set(xd, Y0, 0); vArr.setVec(v >= 0 ? XP : XN, sv ? lv : 0);
@@ -1321,8 +1329,8 @@ function updateScene() {
     const p = S.pd, Lw = LW3(p.L), th = sim.y; swing.rotation.z = th;
     const fm = S.mode === 'forced'; motorP.visible = springP.visible = armP.visible = fm;
     if (fm) {   // đầu thanh đẩy nối vào dây qua một lò xo nhẹ
-      const d = Math.min(1.7, Lw * .5), ty = PIV.y - d, tx = -1.02; motorP.position.set(tx, ty, 0); armP.position.set(-2.5, ty - .33, -.55); armP.scale.z = .95;
-      const ex = tx + .62 * motorP.set(p.tau0 > 0 ? .05 + .1 * Math.min(1, p.tau0 / .05) : 0, motorTh()), qx = PIV.x + d * Math.sin(th), qy = PIV.y - d * Math.cos(th), dx = qx - ex, dy = qy - ty;
+      const d = Math.min(1.7, Lw * .5), ty = PIV.y - d, tx = -1.02; motorP.position.set(tx, ty, 0); armP.position.set(-2.8, ty - .3, -.5); armP.scale.z = .95;
+      const ex = tx + .62 * motorP.set(MZ * mR(), mTh()), qx = PIV.x + d * Math.sin(th), qy = PIV.y - d * Math.cos(th), dx = qx - ex, dy = qy - ty;
       springP.position.set(ex, ty, 0); springP.rotation.z = Math.atan2(dy, dx); springP.setLength(Math.max(.1, Math.hypot(dx, dy)));
     }
     const bx = PIV.x + Lw * Math.sin(th), by = PIV.y - Lw * Math.cos(th);
@@ -1533,44 +1541,89 @@ function metal2(x1, x2, y, amp, n, w) {
   for (let i = 0; i <= n; i++) tube(half(Math.max(0, i * TAU - Math.PI / 2), Math.min(n * TAU, i * TAU + Math.PI / 2)), true);
   g.restore();
 }
-// máy tạo dao động: động cơ quay đều đĩa, chốt lệch tâm (bán kính r) đẩy thanh trượt đi u = r·cos θ.
-// tip: hoành độ đầu thanh đẩy khi u = 0; ay: độ cao trục; w: bề ngang; h: nửa chiều cao đĩa; fy: mặt đặt máy
-function motor2(tip, ay, w, h, r, th, fy) {
-  const g = g2, u = r * Math.cos(th), L = S.proj, edge = L ? '#2f3946' : '#0a0f16', d = h * .3, x0 = tip - w, hw = Math.min(w * .42, h * 2.35), hx = x0 + w * .03, cxm = hx + hw / 2, Rd = Math.min(h * 1.02, hw * .43), top = ay - h * 1.28, lw = Math.max(1, h * .035);
-  const grad = (x1, y1, x2, y2, c) => { const q = g.createLinearGradient(x1, y1, x2, y2); c.forEach((k, i) => q.addColorStop(i / (c.length - 1), k)); return q; };
-  const poly = (p, f) => { g.fillStyle = f; g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); g.fill(); g.stroke(); };
-  // khối hộp nhìn chếch: mặt trước, mặt trên sáng, mặt bên tối
-  const slab = (x, y, bw, bh, e, c = ['#dfe4e9', '#aab1b9', '#787f88']) => {
-    poly([[x, y], [x + e, y - e * .7], [x + bw + e, y - e * .7], [x + bw, y]], '#f1f4f7'); poly([[x + bw, y], [x + bw + e, y - e * .7], [x + bw + e, y + bh - e * .7], [x + bw, y + bh]], '#59616b');
-    poly([[x, y], [x + bw, y], [x + bw, y + bh], [x, y + bh]], grad(x, y, x + bw * .4, y + bh, c));
-  };
-  const bar = (x1, x2, y, t) => { g.fillStyle = grad(0, y - t / 2, 0, y + t / 2, ['#8b929b', '#ffffff', '#b5bcc4', '#565e68']); g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.roundRect(Math.min(x1, x2), y - t / 2, Math.abs(x2 - x1), t, t * .2); g.fill(); g.stroke(); };
-  const bolt = (x, y, q) => { const c = g.createRadialGradient(x - q * .3, y - q * .4, 0, x, y, q); c.addColorStop(0, '#f4f6f8'); c.addColorStop(1, '#6a727c'); g.fillStyle = c; g.strokeStyle = edge; g.lineWidth = lw * .8; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); g.beginPath(); g.moveTo(x - q * .5, y + q * .3); g.lineTo(x + q * .5, y - q * .3); g.stroke(); };
-  const disc = (x, y, q, c) => { const k = g.createRadialGradient(x - q * .35, y - q * .45, q * .05, x, y, q); c.forEach((v, i) => k.addColorStop(i / (c.length - 1), v)); g.fillStyle = k; g.strokeStyle = edge; g.lineWidth = lw; g.beginPath(); g.arc(x, y, q, 0, TAU); g.fill(); g.stroke(); };
-  g.save(); g.lineJoin = 'round';
-  // bóng đổ
-  g.save(); g.translate(x0 + w * .5, fy + h * .1); g.scale(1, .09); const sg = g.createRadialGradient(0, 0, w * .1, 0, 0, w * .56); sg.addColorStop(0, L ? 'rgba(20,35,60,.4)' : 'rgba(0,0,0,.75)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = sg; g.beginPath(); g.arc(0, 0, w * .56, 0, TAU); g.fill(); g.restore();
-  const bt = Math.max(5, h * .26); slab(x0, fy - bt, w * .9, bt, d, ['#c3cad2', '#8d959e', '#666e78']);           // đế
-  slab(hx, top, hw, fy - bt - top, d * 1.15);                                                                  // hộp máy
-  { const q = Math.max(1.8, h * .09), a = h * .2; [[hx + a, top + a], [hx + hw - a, top + a], [hx + a, fy - bt - a], [hx + hw - a, fy - bt - a]].forEach(p => bolt(p[0], p[1], q)); }
-  const sup = tip - w * .135, gy = h * .68, gt = Math.max(3, h * .15), sw = Math.max(9, h * .42);
-  bar(hx + hw, sup, ay - gy, gt); bar(hx + hw, sup, ay + gy, gt);                                            // hai thanh dẫn hướng
-  // đĩa quay: vành, mặt lõm, ba lỗ, vạch đỏ chỉ pha
-  disc(cxm, ay, Rd, ['#ffffff', '#b9c0c8', '#6d757f']); disc(cxm, ay, Rd * .84, ['#eef1f4', '#9aa2ab', '#79818b']);
-  for (let i = 1; i < 4; i++) { const a = -th + i * Math.PI / 2, hxx = cxm + Rd * .55 * Math.cos(a), hy = ay + Rd * .55 * Math.sin(a); g.fillStyle = '#1d242d'; g.beginPath(); g.arc(hxx, hy, Rd * .16, 0, TAU); g.fill(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = lw; g.beginPath(); g.arc(hxx, hy, Rd * .16, .3, 2.2); g.stroke(); }
-  g.lineCap = 'round'; g.strokeStyle = '#e0281c'; g.lineWidth = Math.max(2.4, h * .12); g.beginPath(); g.moveTo(cxm + Rd * .52 * Math.cos(th), ay - Rd * .52 * Math.sin(th)); g.lineTo(cxm + Rd * .92 * Math.cos(th), ay - Rd * .92 * Math.sin(th)); g.stroke();
-  // thanh đẩy, thanh truyền, con trượt
-  const px = cxm + u, py = ay - r * Math.sin(th), slw = Math.max(10, h * .62), sl = (hx + hw + d + sup - sw / 2) / 2 + u, rod = Math.max(4, h * .26);
-  bar(sl, tip + u - rod * .5, ay, rod);
-  { const a = Math.atan2(ay - py, sl - px), n = [-Math.sin(a), Math.cos(a)], q1 = rod * .95, q2 = rod * .55; disc(px, py, q1, ['#ffffff', '#c3cad2', '#7b838d']); poly([[px + n[0] * q1 * .8, py + n[1] * q1 * .8], [sl + n[0] * q2, ay + n[1] * q2], [sl - n[0] * q2, ay - n[1] * q2], [px - n[0] * q1 * .8, py - n[1] * q1 * .8]], grad(0, ay - q1, 0, ay + q1, ['#ffffff', '#c0c7cf', '#7a828c'])); disc(px, py, q1 * .62, ['#e9edf1', '#59616b']); }
-  slab(sl - slw / 2, ay - h * .36, slw, h * .72, d * .5, ['#f3f5f7', '#b3bac2', '#7c848e']); bolt(sl, ay, Math.max(1.8, h * .11));
-  const cw = rod * 1.5; bar(tip + u - cw * 1.35, tip + u - cw * .35, ay, rod * 1.75);   // đầu kẹp vẽ trước gối đỡ: lùi sâu thì chui vào gối
-  slab(sup - sw / 2, ay - gy - h * .28, sw, fy - bt - ay + gy + h * .28, d * .7, ['#e6eaee', '#a7aeb7', '#737b85']);   // gối đỡ
-  bolt(sup, ay - gy, Math.max(1.8, h * .1)); bolt(sup, ay + gy, Math.max(1.8, h * .1));
-  // đầu kẹp nối lò xo
-  g.strokeStyle = edge; g.lineWidth = rod * .62 + 2; g.beginPath(); g.arc(tip + u - rod * .1, ay, rod * .62, 0, TAU); g.stroke(); g.strokeStyle = '#d5dae0'; g.lineWidth = rod * .62; g.stroke();
+// máy tạo dao động: toạ độ bên trong theo bản vẽ mẫu (trục y = 383, mặt bàn y = 519, đầu thanh đẩy x = 1305), phóng theo k
+const MK = 1229, MH = 136;   // bề ngang và độ cao trục so với mặt bàn, theo đơn vị bản vẽ
+const mLin = (x1, y1, x2, y2, c) => { const q = g2.createLinearGradient(x1, y1, x2, y2); c.forEach((v, i) => q.addColorStop(i / (c.length - 1), v)); return q; };
+// bàn đặt máy (tới hoành độ xe), cọc đứng và kẹp; y: mặt bàn, x0: mép trái đế máy
+function bench2(x0, k, y, xe) {
+  const g = g2, L = S.proj, edge = L ? '#2f3946' : '#0a0f16', E = 76 + (xe - x0) / k, lw = Math.max(2.5, .6 / k);
+  g.save(); g.translate(x0 - 76 * k, y - 519 * k); g.scale(k, k); g.lineWidth = lw; g.strokeStyle = edge; g.lineJoin = 'round';
+  g.fillStyle = mLin(0, 485, 0, 519, L ? ['#b4c3d3', '#d3dde8'] : ['#4f6882', '#6f8aa6']); g.beginPath(); g.rect(130, 485, E - 130, 34); g.fill(); g.stroke();
+  g.fillStyle = mLin(0, 519, 0, 548, L ? ['#a3b4c6', '#8496aa'] : ['#4d6580', '#33475d']); g.beginPath(); g.rect(130, 519, E - 130, 29); g.fill(); g.stroke();
+  g.fillStyle = mLin(37, 0, 70, 0, ['#8b939c', '#f2f5f7', '#c3c9d0', '#7b838d']); g.beginPath(); g.roundRect(37, 115, 33, 458, 5); g.fill(); g.stroke();
+  g.fillStyle = '#e9edf0'; g.beginPath(); g.ellipse(53.5, 116, 16.5, 5, 0, 0, TAU); g.fill(); g.stroke();
+  g.fillStyle = '#3c444e'; [160, 488].forEach(q => { g.beginPath(); g.arc(53, q, 7, 0, TAU); g.fill(); g.stroke(); });
+  g.fillStyle = mLin(0, 513, 0, 548, ['#eef1f4', '#c2c9d0', '#8c949d']); g.beginPath(); g.roundRect(28, 515, 118, 33, 9); g.fill(); g.stroke();
+  g.fillStyle = '#3c444e'; g.beginPath(); g.arc(104, 536, 4.5, 0, TAU); g.fill();
   g.restore();
-  return u;
+}
+// bán kính lệch tâm theo đơn vị bản vẽ: lớn dần theo F₀ (hay τ₀); tắt lực thì chốt đứng yên ở dưới, đầu thanh đẩy ở giữa (u = 0)
+const mR = () => 56 + 20 * Math.min(1, S.module === 'spring' ? S.sp.F0 : S.pd.tau0 / .1), mTh = () => motorOn() ? motorTh() : -Math.PI / 2;
+// động cơ quay đều đĩa, chốt lệch tâm (bán kính r) đẩy con trượt và thanh đẩy đi u = r·cos θ
+// tip: hoành độ đầu thanh đẩy khi u = 0; ay: độ cao trục; w: bề ngang; fy: mặt đặt máy
+function motor2(tip, ay, w, fy) {
+  const g = g2, k = w / MK, th = mTh(), R = mR(), U = R * Math.cos(th), L = S.proj, edge = L ? '#2b343f' : '#10171e', lw = Math.max(2.6, .6 / k), F = 383 + (fy - ay) / k, bt = F - 33, fine = k > .15;
+  const fs = (f, w = lw) => { g.fillStyle = f; g.fill(); g.strokeStyle = edge; g.lineWidth = w; g.stroke(); };
+  const poly = (p, f, w) => { g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); fs(f, w); };
+  const line = (p, c, w) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); p.forEach((q, i) => i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.stroke(); };
+  const circ = (x, y, q, f, w) => { g.beginPath(); g.arc(x, y, q, 0, TAU); fs(f, w); };
+  const ell = (x, y, a, b, f, w) => { g.beginPath(); g.ellipse(x, y, a, b, 0, 0, TAU); fs(f, w); };
+  const rr = (x, y, a, b, q, f, w) => { g.beginPath(); g.roundRect(x, y, a, b, q); fs(f, w); };
+  const bar = (x1, x2, y, t) => { g.beginPath(); g.rect(x1, y - t / 2, x2 - x1, t); fs(mLin(0, y - t / 2, 0, y + t / 2, ['#b9c0c6', '#e9edf0', '#c3c9ce', '#9aa2a9', '#7f878f'])); };
+  // kim loại tiện tròn: vệt sáng toả quanh tâm
+  const brush = (x, y, a, b) => { if (!g.createConicGradient) return a; const c = g.createConicGradient(-.95, x, y); [0, .07, .16, .3, .43, .5, .58, .68, .8, .92, 1].forEach((p, i) => c.addColorStop(p, [b, a, '#b4bbc1', a, b, b, a, '#b4bbc1', a, b, b][i])); return c; };
+  const bolt = (x, y, q) => { circ(x, y, q, '#b3bac0'); circ(x, y, q * .68, '#d9dee1', lw * .6); if (fine) { g.beginPath(); for (let i = 0; i < 6; i++) g.lineTo(x + q * .42 * Math.cos(i * Math.PI / 3), y + q * .42 * Math.sin(i * Math.PI / 3)); g.closePath(); g.fillStyle = '#4a535c'; g.fill(); } };
+  const bush = (x, y, a, b) => rr(x, y, a, b, Math.min(a, b) * .38, mLin(0, y, 0, y + b, ['#a98343', '#e6c687', '#c9a15a', '#8f6c33']));
+  g.save(); g.translate(tip - 1305 * k, ay - 383 * k); g.scale(k, k); g.lineJoin = 'round';
+  // bóng đổ trên mặt bàn, mép phải đế và dưới đĩa
+  g.fillStyle = L ? 'rgba(30,45,70,.25)' : 'rgba(8,16,28,.35)'; g.beginPath(); g.moveTo(998, F); g.lineTo(1038, bt - 29); g.lineTo(1066, bt); g.lineTo(1030, F); g.fill(); g.beginPath(); g.ellipse(275, F + 4, 100, 13, 0, 0, TAU); g.fill();
+  // đế
+  poly([[76, bt], [106, bt - 29], [1038, bt - 29], [998, bt]], mLin(0, bt - 29, 0, bt, ['#b4bbc1', '#d3d8dc'])); poly([[998, bt], [1038, bt - 29], [1038, F - 33], [998, F]], mLin(998, 0, 1038, 0, ['#969ea6', '#808890']));
+  poly([[76, bt], [998, bt], [998, F], [76, F]], mLin(76, 0, 998, 0, ['#b9c0c6', '#ccd2d6', '#b5bcc2', '#d9dee1', '#bcc3c9', '#b0b7bd']));
+  // hộp máy: mặt trên, mặt bên, mặt trước vát cạnh
+  if (fine) { rr(84, bt - 13, 26, 13, 2, '#b3bac0'); rr(90, bt - 23, 14, 10, 3, '#cdd3d7'); }
+  poly([[108, 220], [164, 177], [460, 177], [420, 220], [412, 212], [116, 212]], mLin(120, 212, 440, 177, ['#c6ccd1', '#dde1e4', '#ccd2d6']));
+  poly([[420, 220], [462, 177], [469, 188], [469, bt - 40], [420, bt]], mLin(420, 0, 469, 0, ['#a3abb2', '#8b939b'])); line([[428, 215], [428, bt - 8]], 'rgba(255,255,255,.28)', 4);
+  poly([[108, 220], [116, 212], [412, 212], [420, 220], [420, bt], [108, bt]], mLin(108, 212, 420, bt, ['#d3d8dc', '#c0c7cc', '#ccd2d6', '#b3bac0'])); line([[112, bt - 4], [112, 221], [117, 216], [411, 216]], 'rgba(255,255,255,.55)', 3);
+  bolt(132, 237, 13.5); bolt(396, 237, 13.5); bolt(132, bt - 28, 13.5); bolt(396, bt - 28, 13.5);
+  if (fine) { [[168, 185], [432, 185], [143, 201], [408, 201]].forEach(q => ell(q[0], q[1], 7, 3, '#5d666f', lw * .6)); [[456, 212], [434, 230]].forEach(q => ell(q[0], q[1], 3.5, 7, '#5d666f', lw * .6)); }
+  // hai thanh dẫn hướng và ke chân hộp máy
+  ell(444, 291, 6, 15, '#4a535c'); bar(444, 940, 291, 21);
+  if (fine) { poly([[460, bt - 42], [488, bt - 42], [488, bt - 22], [460, bt - 22]], '#9aa2a9', lw * .7); rr(474, bt - 50, 13, 8, 3, '#c6ccd1', lw * .7); }
+  bar(444, 940, 452, 21);
+  if (fine) { poly([[426, bt - 40], [442, bt - 46], [442, bt - 14], [468, bt - 14], [468, bt - 3], [426, bt - 3]], mLin(426, 0, 468, 0, ['#c6ccd1', '#a3abb2'])); ell(434, bt - 28, 4, 6, '#5d666f', lw * .6); rr(445, bt - 22, 15, 9, 3, '#cdd3d7', lw * .7); }
+  // đĩa quay: vành dày, mặt đĩa tiện tròn, ba lỗ, ổ trục có phe cài
+  circ(269, 380, 138, '#8a929a'); circ(265, 383, 137, mLin(170, 270, 360, 500, ['#d6dbde', '#b0b7bd', '#c9cfd3', '#9ea6ad'])); circ(265, 383, 117, '#929aa1'); circ(266, 384, 110, brush(266, 384, '#c3c9ce', '#e6eaec'), lw * .8);
+  for (let i = 1; i < 4; i++) { const a = -th + i * Math.PI / 2, x = 265 + 75 * Math.cos(a), y = 383 + 75 * Math.sin(a); circ(x, y, 21, '#5d666e'); g.fillStyle = '#7d868e'; g.beginPath(); g.arc(x, y, 19, -.6, 2.3); g.arc(x - 6, y - 6, 18, 1.9, -.2, true); g.closePath(); g.fill(); }
+  circ(265, 383, 43, mLin(235, 350, 295, 416, ['#e3e7e9', '#b0b7bd'])); circ(265, 383, 32, '#59626b'); circ(265, 383, 26, '#aab1b8', lw * .6); circ(265, 383, 20, mLin(250, 368, 280, 398, ['#eef1f3', '#b0b7bd']), lw * .8); circ(265, 383, 4, '#59626b', lw * .6);
+  if (fine) { g.save(); g.translate(265, 383); g.rotate(-th + .6); [-1, 1].forEach(q => circ(q * 11, -25, 4, '#d9dee1', lw * .6)); g.restore(); }
+  // thanh đẩy phía trong, con trượt ôm hai thanh dẫn
+  const c = 743 + U; bar(c + 55, 945, 383, 34);
+  [291, 452].forEach(y => { bush(c - 41, y - 18, 14, 36); bush(c + 44, y - 18, 15, 36); });
+  rr(c - 31, 267, 78, 70, 9, mLin(0, 267, 0, 337, ['#b9c0c6', '#e3e7e9', '#c6ccd1', '#b3bac0'])); rr(c - 31, 424, 78, 50, 9, mLin(0, 424, 0, 474, ['#b0b7bd', '#c9cfd3', '#8f979f']));
+  poly([[c - 40, 337], [c - 26, 322], [c + 60, 322], [c + 41, 337]], '#dde1e4'); poly([[c + 41, 337], [c + 60, 322], [c + 60, 414], [c + 41, 430]], mLin(c + 41, 0, c + 60, 0, ['#a0a8af', '#8a929a']));
+  bush(c + 62, 360, 9, 46); bush(c + 48, 352, 17, 62);
+  poly([[c - 40, 337], [c + 41, 337], [c + 41, 430], [c - 40, 430]], mLin(c - 40, 337, c + 41, 430, ['#d3d8dc', '#bcc3c9', '#c9cfd3'])); line([[c - 36, 426], [c - 36, 341], [c + 37, 341]], 'rgba(255,255,255,.5)', 3);
+  if (fine) [[-20, 319], [28, 319], [-20, 440], [28, 440]].forEach(q => { circ(c + q[0], q[1], 7, '#c6ccd1', lw * .7); circ(c + q[0], q[1], 3, '#59626b', lw * .4); });
+  // thanh truyền: hai đầu khoen, rãnh lõm ở giữa, bạc lót vàng
+  { const px = 265 + U, py = 383 - R * Math.sin(th), a = Math.atan2(383 - py, c - px), D = Math.hypot(c - px, 383 - py);
+    const shape = () => { g.beginPath(); g.arc(0, 0, 33, .68, TAU - .68); g.quadraticCurveTo(40, -25, 62, -24); g.lineTo(D - 50, -17); g.quadraticCurveTo(D - 34, -16, D - 22, -20); g.arc(D, 0, 30, Math.PI + .74, Math.PI * 3 - .74); g.quadraticCurveTo(D - 34, 16, D - 50, 17); g.lineTo(62, 24); g.quadraticCurveTo(40, 25, 25.6, 20.7); g.closePath(); };
+    g.save(); g.translate(px + 3, py + 9); g.rotate(a); shape(); g.fillStyle = 'rgba(15,22,30,.28)'; g.fill(); g.restore();
+    g.save(); g.translate(px, py); g.rotate(a); shape(); fs(mLin(0, -32, 0, 32, ['#e6eaec', '#cfd5d9', '#b9c0c6', '#a3abb2']));
+    g.beginPath(); g.moveTo(58, -13); g.lineTo(D - 48, -8.5); g.quadraticCurveTo(D - 38, 0, D - 48, 8.5); g.lineTo(58, 13); g.quadraticCurveTo(46, 12, 46, 0); g.quadraticCurveTo(46, -12, 58, -13); g.closePath(); fs(mLin(0, -13, 0, 13, ['#a6aeb5', '#bcc3c9', '#c9cfd3']), lw * .8);
+    g.rotate(-a); const ex = c - px, ey = 383 - py;
+    circ(0, 0, 24, '#c9a15a'); circ(0, 0, 18.5, brush(0, 0, '#b4bbc1', '#f1f4f5'), lw * .8);
+    circ(ex, ey, 21, '#c9a15a'); circ(ex, ey, 15, '#7d868e', lw * .7); circ(ex, ey, 11, brush(ex, ey, '#b4bbc1', '#f1f4f5'), lw * .7); if (fine) { g.fillStyle = '#4a535c'; g.fillRect(ex - 2.5, ey - 20, 5, 9); g.fillRect(ex - 2.5, ey + 11, 5, 9); }
+    g.restore(); }
+  // gối đỡ
+  poly([[933, 262], [936, 254], [962, 235], [1018, 235], [990, 262]], mLin(936, 255, 1018, 235, ['#ccd2d6', '#dde1e4'])); poly([[990, 262], [1018, 235], [1018, bt - 30], [990, bt]], mLin(990, 0, 1018, 0, ['#a6aeb5', '#8b939b']));
+  poly([[933, 262], [990, 262], [990, bt], [933, bt]], mLin(933, 262, 990, bt, ['#d3d8dc', '#bcc3c9', '#d0d6d9', '#b3bac0'])); line([[937, bt - 4], [937, 266], [987, 266]], 'rgba(255,255,255,.5)', 3); bolt(961, 291, 13.5); bolt(961, bt - 28, 13.5);
+  if (fine) [291, bt - 36].forEach(y => ell(1004, y, 4, 11, '#5d666f', lw * .6));
+  ell(1005, 383, 10, 36, '#59626b'); ell(1006, 383, 8, 27, '#343c45', lw * .6);
+  // thanh đẩy phía ngoài, đầu tròn nối lò xo
+  bar(1005, 1300 + U, 383, 34); ell(1300 + U, 383, 6.5, 17, '#c0c7cc');
+  g.restore();
+  return U * k;
 }
 // vật hình khối màu ngọc, có mặt trên, mặt bên và bóng đổ
 function cube2(x, y, w, h, shadow) {
@@ -1616,7 +1669,7 @@ function draw2D() {
 }
 function draw2DSpring() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, w0 = Phys.w0(p), fr = S.mode === 'free';
-  const fc = S.mode === 'forced', bw = fc ? Math.max(34, Math.min(104, W * .095, (H - G2.top - G2.bot) * .24)) : Math.max(30, Math.min(58, W * .085)), bh = bw * .82, Mw = fc ? Math.max(100, Math.min(330, W * .3, bw * 3.6)) : 0, rMax = Mw * .07, wallX = fc ? 16 + Mw : 16, XV = fc ? forcedXV() : XLIM;
+  const fc = S.mode === 'forced', bw = fc ? Math.max(34, Math.min(120, W * .11, (H - G2.top - G2.bot) * .27)) : Math.max(30, Math.min(58, W * .085)), bh = bw * .82, Mw = fc ? Math.max(100, Math.min(410, W * .37, bw * 3.6)) : 0, rMax = Mw * .07, wallX = fc ? 16 + Mw : 16, XV = fc ? forcedXV() : XLIM;
   const xmin = wallX + 34 + rMax + bw / 2, xmax = W - 18 - bw / 2 - (S.show.ebar && !S.predict ? 30 : 0), s = (xmax - xmin) / (2 * XV), cx = xmin + XV * s;
   const X = x => cx + Math.max(-XV, Math.min(XV, x)) * s;
   const envA = envAmp(), ghostOn = sh.ghost && fr, ampM = S.mode === 'forced' ? circRef() : envA != null ? Math.min(XV, envA) : p.A, forced = S.mode === 'forced';
@@ -1638,12 +1691,10 @@ function draw2DSpring() {
   const bx = X(sim.y), ink2 = C.ink2;
   // tường, sàn
   let tipX = wallX;
-  if (fc) {   // máy tạo dao động thay cho bức tường: đầu lò xo đi u = (F₀/k)·cos(Ωt + φF) nên lò xo tác dụng thêm lên vật lực k·u = F₀·cos(Ωt + φF)
-    const r = p.F0 > 0 ? Math.max(3, Math.min(rMax, p.F0 / p.k * s)) : 0, h = bh / 2, x0 = wallX - Mw;
-    // mặt bàn kim loại và tấm gắn tường
-    const xe = X(XV) + bw / 2 + 12, tg = g.createLinearGradient(0, yF, 0, yF + 8); tg.addColorStop(0, S.proj ? '#eef2f6' : '#9fb0c2'); tg.addColorStop(.25, S.proj ? '#b9c5d2' : '#4a5c72'); tg.addColorStop(1, S.proj ? '#8a98a8' : '#1c2a3c'); g.fillStyle = tg; g.fillRect(x0 - 8, yF, xe - x0 + 8, 8);
-    const pg = g.createLinearGradient(x0 - 12, 0, x0, 0); pg.addColorStop(0, '#767e88'); pg.addColorStop(.5, '#dde2e7'); pg.addColorStop(1, '#8a929c'); g.fillStyle = pg; g.strokeStyle = '#0a0f16'; g.lineWidth = 1; g.beginPath(); g.roundRect(x0 - 12, yF - bh * 1.5, 11, bh * 1.5 + 16, 2); g.fill(); g.stroke(); [yF - bh * 1.32, yF - bh * .12].forEach(q => { g.fillStyle = '#3c444e'; g.beginPath(); g.arc(x0 - 6.5, q, 2.4, 0, TAU); g.fill(); });
-    tipX = wallX + motor2(wallX, yF - h, Mw, h, r, motorTh(), yF);
+  if (fc) {   // máy tạo dao động thay cho bức tường: đầu lò xo đi cùng pha với F = F₀·cos(Ωt + φF); độ dài hành trình vẽ theo hình mẫu, không theo tỉ lệ thước
+    const h = bh / 2, x0 = wallX - Mw;
+    bench2(x0, Mw / MK, yF, X(XV) + bw / 2 + 12);
+    tipX = wallX + motor2(wallX, yF - h, Mw, yF);
   } else {
   g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(wallX - 8, yF - bh - 16, 8, (ghost ? yG : yF) - (yF - bh - 16) + 4);
   hatch2(wallX - 14, yF - bh - 16, 6, (ghost ? yG : yF) - (yF - bh - 16) + 4, ink2);
@@ -1809,16 +1860,16 @@ function draw2DVert() {
   const g = g2, W = G2.W, H = G2.H, p = S.sp, sh = S.show, forced = S.mode === 'forced', dl = dl0(), env = envAmp();
   const ampM = forced ? circRef() : env != null ? env : p.A;
   const XV = forced ? forcedXV() : drag && G2.XV ? G2.XV : (G2.XV = p.A > .055 ? .11 : .06), L0 = XV + .02;
-  const mh = W < 440 ? 14 : Math.max(16, Math.min(34, H * .05)), ay = G2.top + mh * 1.6 + 8, sy = ay + mh * 1.4, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(32, Math.min(forced ? 74 : 60, W * .07, H * .13)), bh = bw, fs = W < 440 ? 12 : 14;   // vật là quả cầu đường kính bw
+  const mh = W < 440 ? 14 : Math.max(16, Math.min(40, forced ? Math.min(H * .078, W * .038) : H * .05)), ay = G2.top + mh * 1.9 + 4, sy = ay + mh * .95, top = forced ? sy + 14 : G2.top + 12, bot = H - G2.bot, bw = Math.max(32, Math.min(forced ? 74 : 60, W * .07, H * .13)), bh = bw, fs = W < 440 ? 12 : 14;   // vật là quả cầu đường kính bw
   const s = (bot - top - bh / 2 - 14) / (L0 + dl + XV), yN = top + L0 * s, yO = yN + dl * s, Y = x => yO + Math.max(-XV, Math.min(XV, x)) * s;
   const xt = xtOn(), cx = !xt ? W * .44 : forced ? Math.min(W * .44, Math.max(W * .3, mh * 8.5 + 80)) : 110 + bw / 2, y = Y(sim.y), rx = cx + bw / 2 + (W < 440 ? 58 : xt ? 66 : 110);   // rx: trục Ox và thước
   // giá treo
   let uy = 0;
   if (forced) {   // máy ở bên trái kéo dây vắt qua ròng rọc: thanh đẩy sang phải bao nhiêu thì đầu trên lò xo hạ xuống bấy nhiêu
-    const rp = W < 440 ? 8 : Math.max(12, mh * .6), qx = cx - rp, tip = qx - rp - 14, Mw = Math.min(mh * 8.5, tip - 18), x0 = tip - Mw, r = p.F0 > 0 ? Math.max(3, Math.min(Mw * .07, p.F0 / p.k * s)) : 0, col = S.proj ? '#3a4c63' : '#e6edf5';
-    g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(x0 - 6, sy, qx - x0 + 8, 7); g.fillRect(x0 - 12, sy - 26, 6, 52); hatch2(x0 - 18, sy - 26, 6, 52, C.ink2);
-    uy = motor2(tip, ay, Mw, mh, r, motorTh(), sy);
-    g.strokeStyle = C.ink2; g.lineWidth = 4; g.beginPath(); g.moveTo(qx, sy + 3); g.lineTo(qx, ay + rp); g.stroke();
+    const rp = Math.max(6.5, mh * .42), qx = cx - rp, tip = qx - rp - 14, Mw = Math.min(mh * 8.58, tip - 18), x0 = tip - Mw, col = S.proj ? '#3a4c63' : '#e6edf5';
+    bench2(x0, Mw / MK, sy, qx + 3);
+    uy = motor2(tip, ay, Mw, sy);
+    g.strokeStyle = C.ink2; g.lineWidth = 3; g.beginPath(); g.moveTo(qx, sy + 3); g.lineTo(qx, ay + rp); g.stroke();
     g.fillStyle = S.proj ? '#aab4c0' : '#8e98a4'; g.strokeStyle = S.proj ? '#3a4452' : '#0d1218'; g.lineWidth = 1.4; g.beginPath(); g.arc(qx, ay + rp, rp - 1, 0, TAU); g.fill(); g.stroke();
     g.strokeStyle = '#2d343d'; g.lineWidth = 1.6; const pa = uy / rp; [0, 1].forEach(i => { const c = Math.cos(pa + i * Math.PI / 2) * rp * .65, d = Math.sin(pa + i * Math.PI / 2) * rp * .65; g.beginPath(); g.moveTo(qx - c, ay + rp - d); g.lineTo(qx + c, ay + rp + d); g.stroke(); });
     g.strokeStyle = col; g.lineWidth = 1.8; g.beginPath(); g.moveTo(tip + uy, ay); g.lineTo(qx, ay); g.arc(qx, ay + rp, rp, -Math.PI / 2, 0); g.lineTo(cx, top + uy); g.stroke();
@@ -1878,10 +1929,9 @@ function draw2DPend() {
   line2(S.proj ? '#3a4c63' : '#cfdced', C.ink, ink2);
   // máy bên trái đẩy kéo dây qua một lò xo nhẹ, tạo mômen tuần hoàn τ quanh điểm treo
   if (forced) {
-    const d = Lpx * .5, ay = py + d, mh = Math.max(12, Math.min(36, Lpx * .085, W * .05)), gap = Math.max(34, Math.min(80, W * .1)), tip = Math.max(96, px - d * Math.sin(Math.min(ampD, 35 * D)) - gap), Mw = Math.min(mh * 8.5, tip - 20), x0 = tip - Mw, sy = ay + mh * 1.4;
-    const r = p.tau0 > 0 ? Mw * (.025 + .045 * Math.min(1, p.tau0 / .05)) : 0;
-    g.fillStyle = S.proj ? '#c9d6e3' : '#1b2c44'; g.fillRect(x0 - 6, sy, Mw + 2, 7); g.fillRect(x0 - 12, sy - 34, 6, 68); hatch2(x0 - 18, sy - 34, 6, 68, ink2);
-    const ex = tip + motor2(tip, ay, Mw, mh, r, motorTh(), sy), qx = px + d * Math.sin(th), qy = py + d * Math.cos(th), L = Math.hypot(qx - ex, qy - ay);
+    const d = Lpx * .5, ay = py + d, mh = Math.max(12, Math.min(36, Lpx * .085, W * .05)), gap = Math.max(34, Math.min(80, W * .1)), tip = Math.max(96, px - d * Math.sin(Math.min(ampD, 35 * D)) - gap), Mw = Math.min(mh * 12, tip - 24), x0 = tip - Mw, sy = ay + Mw * MH / MK;
+    bench2(x0, Mw / MK, sy, x0 + Mw * .8);
+    const ex = tip + motor2(tip, ay, Mw, sy), qx = px + d * Math.sin(th), qy = py + d * Math.cos(th), L = Math.hypot(qx - ex, qy - ay);
     g.save(); g.translate(ex, ay); g.rotate(Math.atan2(qy - ay, qx - ex)); metal2(0, Math.max(8, L), 0, mh * .42, 7, 2); g.restore();
     g.fillStyle = ink2; g.beginPath(); g.arc(qx, qy, 3, 0, TAU); g.fill();
   }
